@@ -24,9 +24,7 @@ export function ThemeToggle() {
         ? saved
         : serverTheme === "light" || serverTheme === "dark"
           ? serverTheme
-          : window.matchMedia("(prefers-color-scheme: light)").matches
-            ? "light"
-            : "dark";
+          : "light";
     document.documentElement.dataset.theme = active;
     document.documentElement.style.colorScheme = active;
     persistTheme(active);

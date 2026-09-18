@@ -45,13 +45,13 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const cookieStore = await cookies();
   const themeCookie = cookieStore.get("scrum-poker-theme")?.value;
-  const initialTheme = themeCookie === "light" ? "light" : themeCookie === "dark" ? "dark" : undefined;
+  const initialTheme = themeCookie === "dark" ? "dark" : "light";
 
   return (
     <html
       data-theme={initialTheme}
       lang={locale}
-      style={initialTheme ? { colorScheme: initialTheme } : undefined}
+      style={{ colorScheme: initialTheme }}
       suppressHydrationWarning
     >
       <head />

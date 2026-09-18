@@ -1,6 +1,21 @@
 @import "tailwindcss";
 
 :root {
+  --background: #f7f8fc;
+  --foreground: #111827;
+  --panel: rgba(255, 255, 255, 0.88);
+  --input: rgba(30, 41, 59, 0.045);
+  --subtle: rgba(30, 41, 59, 0.07);
+  --border: rgba(30, 41, 59, 0.13);
+  --muted: #526077;
+  --accent-strong: #4f46e5;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.24);
+  --feature-band: rgba(30, 41, 59, 0.055);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
   --background: #080b17;
   --foreground: #f8fafc;
   --panel: rgba(15, 23, 42, 0.72);
@@ -12,6 +27,7 @@
   --accent-soft: rgba(99, 102, 241, 0.14);
   --accent-border: rgba(129, 140, 248, 0.32);
   --feature-band: rgba(0, 0, 0, 0.1);
+  color-scheme: dark;
 }
 
 :root[data-theme="light"] {
@@ -26,23 +42,7 @@
   --accent-soft: rgba(79, 70, 229, 0.09);
   --accent-border: rgba(79, 70, 229, 0.24);
   --feature-band: rgba(30, 41, 59, 0.055);
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --background: #f7f8fc;
-    --foreground: #111827;
-    --panel: rgba(255, 255, 255, 0.88);
-    --input: rgba(30, 41, 59, 0.045);
-    --subtle: rgba(30, 41, 59, 0.07);
-    --border: rgba(30, 41, 59, 0.13);
-    --muted: #526077;
-    --accent-strong: #4f46e5;
-    --accent-soft: rgba(79, 70, 229, 0.09);
-    --accent-border: rgba(79, 70, 229, 0.24);
-    --feature-band: rgba(30, 41, 59, 0.055);
-    color-scheme: light;
-  }
+  color-scheme: light;
 }
 
 * {
@@ -113,27 +113,39 @@ textarea {
     inset 0 0 0 3px rgba(255, 255, 255, 0.22);
 }
 
+:root:not([data-theme="dark"]) .noise,
 [data-theme="light"] .noise {
   background-color: transparent;
 }
 
+:root:not([data-theme="dark"]) .text-slate-300,
+:root:not([data-theme="dark"]) .text-slate-400,
+:root:not([data-theme="dark"]) .text-slate-500,
 [data-theme="light"] .text-slate-300,
 [data-theme="light"] .text-slate-400,
 [data-theme="light"] .text-slate-500 {
   color: #526077 !important;
 }
 
+:root:not([data-theme="dark"]) header,
 [data-theme="light"] header {
   background-color: rgba(247, 248, 252, 0.84) !important;
   border-color: var(--border) !important;
 }
 
+:root:not([data-theme="dark"]) .border-white\/10,
+:root:not([data-theme="dark"]) .border-white\/8,
+:root:not([data-theme="dark"]) .border-white\/7,
 [data-theme="light"] .border-white\/10,
 [data-theme="light"] .border-white\/8,
 [data-theme="light"] .border-white\/7 {
   border-color: var(--border) !important;
 }
 
+:root:not([data-theme="dark"]) .bg-white\/5,
+:root:not([data-theme="dark"]) .bg-white\/4,
+:root:not([data-theme="dark"]) .bg-white\/7,
+:root:not([data-theme="dark"]) .bg-white\/8,
 [data-theme="light"] .bg-white\/5,
 [data-theme="light"] .bg-white\/4,
 [data-theme="light"] .bg-white\/7,
