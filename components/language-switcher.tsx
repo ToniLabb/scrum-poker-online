@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { useLocale } from "next-intl";
+import { useParams } from "next/navigation";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 
@@ -18,6 +19,7 @@ const languages: Array<{ locale: Locale; flag: string; label: string }> = [
 export function LanguageSwitcher() {
   const locale = useLocale() as Locale;
   const pathname = usePathname();
+  const params = useParams<{ code?: string }>();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -32,7 +34,11 @@ export function LanguageSwitcher() {
   }, []);
 
   function select(nextLocale: Locale) {
-    router.replace(pathname, { locale: nextLocale });
+    if (pathname === "/room/[code]" && params.code) {
+      router.replace({ pathname, params: { code: params.code } }, { locale: nextLocale });
+    } else {
+      router.replace(pathname as "/" | "/privacy" | "/cookies", { locale: nextLocale });
+    }
     setOpen(false);
   }
 

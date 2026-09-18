@@ -33,7 +33,7 @@ export function HomeClient() {
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "No se pudo crear la sala");
-      router.push(`/room/${result.code}`);
+      router.push({ pathname: "/room/[code]", params: { code: result.code } });
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Ha ocurrido un error");
       setLoading(null);
@@ -47,7 +47,7 @@ export function HomeClient() {
       .toUpperCase()
       .replace(/[^A-Z0-9]/g, "");
     if (!code) return;
-    router.push(`/room/${code}`);
+    router.push({ pathname: "/room/[code]", params: { code } });
   }
 
   return (

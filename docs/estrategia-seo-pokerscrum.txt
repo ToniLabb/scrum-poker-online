@@ -1,0 +1,833 @@
+ESTRATEGIA SEO — ScrumPoker / Scrum Poker
+
+Fecha: septiembre de 2026
+
+OBJETIVO
+
+Posicionar ScrumPoker inicialmente alrededor de la intención de búsqueda
+“Scrum Poker”, aprovechando también las búsquedas relacionadas con
+Planning Poker, Story Points y Agile Estimation.
+
+La estrategia prioriza:
+
+-   Pocas URLs.
+-   Una intención principal por URL.
+-   Evitar canibalización.
+-   Herramienta primero, contenido después.
+-   Expandir URLs sólo cuando Search Console demuestre que existe una
+    intención diferenciada.
+-   Convertir tráfico informacional en usuarios de la herramienta.
+
+1. POSICIONAMIENTO
+
+Marca:
+
+    ScrumPoker
+
+Categoría / keyword principal:
+
+    Scrum Poker
+
+Descripción del producto:
+
+    Free Scrum Poker Online
+    Planning Poker for Agile Teams
+
+ScrumPoker puede mantenerse como marca, mientras que “Scrum Poker” y
+“Planning Poker” se utilizan como términos SEO principales.
+
+Ejemplo:
+
+    ScrumPoker
+    Free Scrum Poker Online
+    Planning Poker for Agile Teams
+
+2. ARQUITECTURA SEO INICIAL
+
+Empezar únicamente con cuatro URLs importantes:
+
+    /
+    /planning-poker/
+    /story-points/
+    /agile-estimation/
+
+No crear un blog con decenas de artículos al principio.
+
+Cada URL debe cubrir un cluster completo de búsquedas relacionadas.
+
+3. HOME — SCRUM POKER
+
+URL:
+
+    /
+
+Esta será la principal página transaccional.
+
+INTENCIÓN
+
+Usuario que quiere utilizar una herramienta de Scrum Poker.
+
+KEYWORDS A AGRUPAR
+
+    scrum poker
+    scrum poker online
+    online scrum poker
+    free scrum poker
+    scrum poker free
+    scrum poker tool
+    scrum poker app
+    scrum poker cards
+    scrum poker fibonacci
+    scrum poker story points
+
+No crear URLs independientes para estas variantes.
+
+Evitar:
+
+    /scrum-poker/
+    /scrum-poker-online/
+    /free-scrum-poker/
+    /scrum-poker-tool/
+
+La home debe absorber todas estas búsquedas.
+
+TITLE PROPUESTO
+
+    Free Scrum Poker Online – Planning Poker for Agile Teams | ScrumPoker
+
+H1
+
+    Free Scrum Poker Online
+
+HERO
+
+    Free Scrum Poker Online
+
+    Estimate story points together.
+    Vote privately. Reveal at once. Reach consensus.
+
+    [ Create a room ]
+
+    ✓ Free
+    ✓ No registration
+    ✓ Real-time
+
+ESTRUCTURA DE CONTENIDO
+
+La herramienta debe aparecer antes que el contenido SEO.
+
+Después:
+
+    How Scrum Poker Works
+
+    1. Create a room
+    2. Invite your team
+    3. Vote privately
+    4. Reveal together
+    5. Discuss and estimate
+
+Después desarrollar:
+
+    What is Scrum Poker?
+    Scrum Poker vs Planning Poker
+    How to play Scrum Poker
+    Story Points
+    Why Fibonacci?
+    Scrum Poker cards
+    Scrum Poker for remote teams
+    When to use Scrum Poker
+    FAQ
+
+No crear artículos independientes para estos temas inicialmente.
+
+4. PLANNING POKER
+
+URL:
+
+    /planning-poker/
+
+Planning Poker y Scrum Poker describen esencialmente la misma técnica,
+por lo que existe riesgo de canibalización.
+
+La diferenciación será:
+
+    /                   → herramienta principal Scrum Poker
+    /planning-poker/    → guía completa + acceso a la herramienta
+
+KEYWORDS
+
+    planning poker
+    planning poker online
+    online planning poker
+    free planning poker
+    planning poker free
+    planning poker tool
+    planning poker app
+    planning poker scrum
+    planning poker agile
+
+NO CREAR
+
+    /planning-poker-online/
+    /free-planning-poker/
+    /online-planning-poker/
+    /planning-poker-tool/
+
+H1 PROPUESTO
+
+    Planning Poker: Free Online Tool & Guide
+
+CONTENIDO
+
+    What is Planning Poker?
+    How does Planning Poker work?
+    Planning Poker rules
+    Planning Poker cards
+    Why Fibonacci?
+    Example Planning Poker session
+    Planning Poker and Story Points
+    Planning Poker in Sprint Planning
+    Planning Poker in Backlog Refinement
+    Remote Planning Poker
+    FAQ
+
+CTA principal:
+
+    Start Scrum Poker →
+
+5. STORY POINTS
+
+URL:
+
+    /story-points/
+
+Esta será la principal página informacional del proyecto.
+
+KEYWORDS
+
+    story points
+    scrum story points
+    agile story points
+    story point estimation
+    how to estimate story points
+    fibonacci story points
+    story points fibonacci
+    story points vs hours
+    story point scale
+    story points 1 2 3 5 8 13
+
+NO CREAR INICIALMENTE
+
+    /what-are-story-points/
+    /story-points-fibonacci/
+    /fibonacci-story-points/
+    /story-points-vs-hours/
+    /how-to-estimate-story-points/
+    /story-point-examples/
+
+Todo debe consolidarse inicialmente en:
+
+    /story-points/
+
+ESTRUCTURA
+
+    Story Points in Scrum
+
+    What are Story Points?
+    How Story Points work
+    Story Points vs hours
+    How to estimate Story Points
+    Fibonacci Story Points
+    What 1, 2, 3, 5, 8 and 13 mean
+    Story Point examples
+    Story Points and complexity
+    Story Points and velocity
+    Common mistakes
+    FAQ
+
+CTA:
+
+    Estimate Story Points with Scrum Poker
+                    ↓
+               START ROOM
+
+FUNNEL
+
+    Google
+
+        ↓
+
+    "how to estimate story points"
+
+        ↓
+
+    /story-points/
+
+        ↓
+
+    Scrum Poker
+
+        ↓
+
+    Create Room
+
+6. AGILE ESTIMATION
+
+URL:
+
+    /agile-estimation/
+
+Esta página será el hub de técnicas de estimación.
+
+KEYWORDS
+
+    agile estimation
+    agile estimation techniques
+    scrum estimation techniques
+    agile estimation methods
+    scrum estimation methods
+    story estimation techniques
+    planning poker alternatives
+
+CONTENIDO
+
+    Agile Estimation Techniques
+
+    What is Agile Estimation?
+
+    Planning Poker
+    T-Shirt Sizing
+    Affinity Estimation
+    Bucket System
+    Three-Point Estimation
+    Dot Voting
+
+    Comparison of estimation methods
+    When to use each technique
+
+No crear inicialmente una URL para cada técnica.
+
+Esta página permitirá ampliar el proyecto posteriormente hacia otras
+herramientas Scrum.
+
+7. FIBONACCI
+
+Fibonacci es un cluster especialmente relacionado con Story Points y
+Planning Poker.
+
+Trabajar inicialmente:
+
+    fibonacci scrum poker
+    scrum poker fibonacci
+    planning poker fibonacci
+    fibonacci story points
+    fibonacci agile
+
+Dentro de:
+
+    /
+    /planning-poker/
+    /story-points/
+
+NO crear todavía:
+
+    /fibonacci-story-points/
+
+Sólo crear esa página si Search Console demuestra posteriormente:
+
+1.  Muchas impresiones relacionadas con Fibonacci.
+
+2.  Posiciones insuficientes de /story-points/.
+
+3.  Una SERP claramente diferenciada.
+
+4.  Contenido suficiente para satisfacer una intención independiente.
+
+5.  REMOTE SCRUM POKER
+
+Trabajar búsquedas como:
+
+    remote scrum poker
+    remote planning poker
+    planning poker remote teams
+    scrum poker remote teams
+    planning poker distributed teams
+
+Inicialmente dentro de la home y /planning-poker/.
+
+Ejemplo de sección:
+
+    Scrum Poker for Remote Teams
+
+    Browser based
+    No installation
+    Shareable room link
+    Real-time voting
+    Private votes
+    Mobile and desktop
+
+NO crear inicialmente:
+
+    /remote-planning-poker/
+
+Search Console decidirá posteriormente si esta intención merece una
+landing independiente.
+
+9. MAPA SEMÁNTICO
+
+                         SCRUM POKER
+                              |
+                +-------------+-------------+
+                |             |             |
+                v             v             v
+          Planning Poker  Story Points  Agile Estimation
+                |             |             |
+                |        Fibonacci          |
+                |        Complexity         |
+                |        vs Hours           |
+                |             |             |
+                +-------------+-------------+
+                              |
+                         CREATE ROOM
+
+10. ENLAZADO INTERNO
+
+HOME
+
+Enlaza a:
+
+    /planning-poker/
+    /story-points/
+    /agile-estimation/
+
+PLANNING POKER
+
+Enlaza a:
+
+    /
+    /story-points/
+    /agile-estimation/
+
+STORY POINTS
+
+Enlaza principalmente a:
+
+    /
+    /planning-poker/
+
+AGILE ESTIMATION
+
+Enlaza a:
+
+    /
+    /planning-poker/
+    /story-points/
+
+El anchor text debe ser natural.
+
+Ejemplos:
+
+    try our free Scrum Poker
+    learn how Planning Poker works
+    understand Story Points
+    Agile estimation techniques
+
+11. CONTENIDO QUE NO PUBLICAR
+
+Evitar:
+
+    /blog/what-is-scrum-poker/
+    /blog/how-to-play-scrum-poker/
+    /blog/scrum-poker-rules/
+    /blog/scrum-poker-online/
+    /blog/free-scrum-poker/
+    /blog/scrum-poker-fibonacci/
+    /blog/scrum-poker-for-remote-teams/
+
+Todo este contenido debe enriquecer la home.
+
+Evitar también:
+
+    /planning-poker-free/
+    /planning-poker-online/
+    /online-planning-poker/
+    /planning-poker-tool/
+
+Todo:
+
+    → /planning-poker/
+
+Y evitar inicialmente:
+
+    /what-are-story-points/
+    /story-points-fibonacci/
+    /story-points-vs-hours/
+    /story-point-examples/
+    /how-to-estimate-story-points/
+
+Todo:
+
+    → /story-points/
+
+12. ESTRATEGIA DE EXPANSIÓN
+
+Primera fase:
+
+    Scrum Poker
+         ↓
+    Planning Poker
+         ↓
+    Story Points
+         ↓
+    Agile Estimation
+
+No ampliar por keywords.
+
+Ampliar por:
+
+    intención diferenciada
+            +
+    herramienta real
+            +
+    datos de Search Console
+
+SEGUNDA HERRAMIENTA
+
+Una candidata natural:
+
+    T-Shirt Sizing
+
+Cuando exista la herramienta:
+
+    /t-shirt-sizing/
+
+La página debe incluir:
+
+    herramienta interactiva
+    explicación
+    ejemplos
+    cuándo utilizarla
+    comparación con Planning Poker
+    FAQ
+
+SIGUIENTES HERRAMIENTAS POSIBLES
+
+    /retrospective/
+    /sprint-planning/
+    /backlog-refinement/
+
+Pero sólo cuando ScrumPoker tenga una funcionalidad real asociada.
+
+La estrategia es evolucionar progresivamente:
+
+    ScrumPoker
+
+    Tools
+    ├── Scrum Poker
+    ├── T-Shirt Sizing
+    ├── Retrospective
+    └── Sprint Planning
+
+    Resources
+    ├── Planning Poker
+    ├── Story Points
+    └── Agile Estimation
+
+13. METADATA PRINCIPAL
+
+HOME
+
+Title:
+
+    Free Scrum Poker Online – Planning Poker for Agile Teams | ScrumPoker
+
+Description propuesta:
+
+    Free online Scrum Poker for Agile teams. Estimate story points together with private voting, Fibonacci cards and real-time reveals. No registration required.
+
+PLANNING POKER
+
+Title:
+
+    Planning Poker: Free Online Tool & Guide | ScrumPoker
+
+STORY POINTS
+
+Title:
+
+    Story Points in Scrum: Estimation, Fibonacci & Examples | ScrumPoker
+
+AGILE ESTIMATION
+
+Title:
+
+    Agile Estimation Techniques for Scrum Teams | ScrumPoker
+
+14. SEARCH CONSOLE
+
+Configurar Google Search Console desde el lanzamiento.
+
+Monitorizar especialmente:
+
+SCRUM POKER
+
+    scrum poker
+    scrum poker online
+    free scrum poker
+    scrum poker app
+    scrum poker tool
+
+PLANNING POKER
+
+    planning poker
+    planning poker online
+    free planning poker
+    planning poker tool
+
+STORY POINTS
+
+    story points
+    fibonacci story points
+    story point estimation
+    how to estimate story points
+    story points vs hours
+
+15. REGLA PARA CREAR NUEVAS URLs
+
+Antes de crear una nueva página preguntar:
+
+    ¿Google considera esta búsqueda una intención diferente
+    de alguna página que ya tenemos?
+
+Si la respuesta parece NO:
+
+    mejorar la URL existente.
+
+Si parece SÍ:
+
+    analizar la SERP y los datos de Search Console.
+
+SEÑALES PARA SEPARAR UNA INTENCIÓN
+
+Considerar una nueva URL cuando:
+
+-   existe un volumen relevante de impresiones;
+-   la página actual aparece pero no consigue avanzar;
+-   la SERP devuelve contenidos especializados;
+-   podemos ofrecer una respuesta/herramienta claramente distinta;
+-   la nueva URL no sería simplemente una reescritura de otra.
+
+16. SEO TÉCNICO
+
+Las salas de ScrumPoker no deben indexarse.
+
+Ejemplos:
+
+    /room/ABC123
+    /join/ABC123
+
+Mantenerlas fuera del sitemap.
+
+Aplicar noindex cuando corresponda.
+
+El sitemap debe incluir exclusivamente páginas públicas SEO.
+
+Inicialmente:
+
+    /
+    /planning-poker/
+    /story-points/
+    /agile-estimation/
+
+Cada página pública debe tener:
+
+-   canonical.
+-   title único.
+-   meta description propia.
+-   un H1 claro.
+-   Open Graph.
+-   contenido indexable.
+-   buen rendimiento móvil.
+-   Core Web Vitals cuidados.
+-   enlaces internos.
+-   contenido útil antes de pensar en densidad de keywords.
+
+17. PRINCIPIO TOOL-FIRST
+
+La ventaja de ScrumPoker frente a un blog tradicional:
+
+    el usuario puede HACER lo que está aprendiendo.
+
+Por eso:
+
+    TOOL FIRST
+    CONTENT SECOND
+
+Especialmente en la home.
+
+No:
+
+    artículo de 2.000 palabras
+          ↓
+    CTA al final
+
+Sí:
+
+    Free Scrum Poker Online
+          ↓
+    CREATE ROOM
+          ↓
+    explicación completa
+
+18. OBJETIVO DE CONVERSIÓN
+
+Cada cluster debe terminar llevando al producto.
+
+Ejemplo:
+
+    Story Points
+        ↓
+    How to estimate them
+        ↓
+    Planning Poker
+        ↓
+    ScrumPoker
+        ↓
+    Create Room
+
+Otro:
+
+    Agile Estimation
+        ↓
+    Planning Poker
+        ↓
+    Try Scrum Poker
+        ↓
+    Create Room
+
+19. ROADMAP
+
+FASE 1 — LANZAMIENTO
+
+1.  Optimizar la home para Scrum Poker.
+2.  Publicar /planning-poker/.
+3.  Publicar /story-points/.
+4.  Publicar /agile-estimation/.
+5.  Crear sitemap.
+6.  Configurar Search Console.
+7.  Solicitar indexación.
+8.  Comprobar Core Web Vitals.
+
+FASE 2 — DATOS
+
+Esperar datos reales.
+
+Analizar:
+
+    impresiones
+    queries
+    CTR
+    posición
+    páginas
+    países
+    dispositivos
+
+Buscar especialmente queries donde:
+
+    hay muchas impresiones
+    +
+    posición 5-20
+    +
+    la intención encaja con el producto
+
+FASE 3 — OPTIMIZACIÓN
+
+Actualizar las cuatro páginas según las queries reales.
+
+Añadir:
+
+    nuevos H2
+    ejemplos
+    FAQs
+    comparaciones
+    contenido que responda a búsquedas emergentes
+
+SIN crear necesariamente una nueva URL.
+
+FASE 4 — EXPANSIÓN
+
+Cuando exista evidencia:
+
+    /t-shirt-sizing/
+
+Después estudiar:
+
+    /retrospective/
+    /sprint-planning/
+    /backlog-refinement/
+
+ScrumPoker puede evolucionar hacia un conjunto de herramientas Scrum
+manteniendo Scrum Poker como su principal canal inicial de adquisición.
+
+20. HIPÓTESIS SEO CENTRAL
+
+La estrategia no es:
+
+    100 keywords
+        =
+    100 URLs
+
+La estrategia es:
+
+    muchas keywords relacionadas
+        ↓
+    una intención
+        ↓
+    una URL excelente
+
+Arquitectura inicial:
+
+    4 URLs SEO
+
+    /
+    /planning-poker/
+    /story-points/
+    /agile-estimation/
+
+Objetivo:
+
+    máxima autoridad temática
+    mínima canibalización
+    máxima utilidad
+    máxima conversión hacia Create Room
+
+RESUMEN
+
+ScrumPoker debe comenzar especializándose fuertemente en Scrum Poker.
+
+La home será la página transaccional principal para:
+
+    Scrum Poker
+    Scrum Poker Online
+    Free Scrum Poker
+
+Planning Poker tendrá una segunda URL fuerte:
+
+    /planning-poker/
+
+Story Points concentrará el gran cluster informacional:
+
+    /story-points/
+
+Agile Estimation permitirá ampliar semánticamente el dominio:
+
+    /agile-estimation/
+
+No se crearán nuevas URLs simplemente porque exista una variante de
+keyword.
+
+Search Console y las SERPs decidirán cuándo una intención merece
+separarse.
+
+La expansión futura debe estar vinculada preferentemente a nuevas
+herramientas reales, no a producción masiva de artículos SEO.

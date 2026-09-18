@@ -15,6 +15,9 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   applicationName: siteName,
+  verification: {
+    google: "LrvdBTxyl61g4xROUcyU5LyGYJkTq63yjY6yyI6ldBM",
+  },
   robots: {
     index: true,
     follow: true,
