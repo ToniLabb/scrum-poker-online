@@ -22,7 +22,7 @@ export function TicketPanel({
   busy: boolean;
   onAdd: (title: string) => Promise<boolean>;
   onFreeVote: () => Promise<unknown>;
-  onLeave: () => void;
+  onLeave: () => Promise<void>;
 }) {
   const t = useTranslations("Room");
   const [title, setTitle] = useState("");
@@ -65,7 +65,7 @@ export function TicketPanel({
           </Button>
         )}
       </Card>
-      <Button className="mt-3 w-full text-slate-500" variant="ghost" onClick={onLeave}>
+      <Button className="mt-3 w-full text-slate-500" variant="ghost" onClick={() => void onLeave()}>
         <LogOut className="size-4" /> {t("leave")}
       </Button>
     </aside>

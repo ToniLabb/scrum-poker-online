@@ -108,10 +108,12 @@ function ActiveRound({
 }) {
   const t = useTranslations("Room");
   const revealed = round.status === "revealed";
+  const visibleMembers = room.members.slice(0, 20);
   return (
     <>
-      <div className="relative mx-auto mt-9 h-[350px] w-full max-w-[820px] sm:h-[400px]">
-        <div className="absolute inset-[12%_8%] rounded-[50%] border-[10px] border-[#281d16] bg-[radial-gradient(circle_at_50%_35%,#17684c,#0b3b2d_72%)] shadow-[inset_0_0_0_2px_rgba(255,255,255,.11),inset_0_0_70px_rgba(0,0,0,.45),0_30px_70px_rgba(0,0,0,.45)]">
+      <ParticipantRail members={visibleMembers} revealed={revealed} />
+      <div className="relative mx-auto mt-5 h-[260px] w-full max-w-[900px] sm:mt-9 sm:h-[440px]">
+        <div className="absolute inset-[10%_2%] rounded-[50%] border-[8px] border-[#281d16] bg-[radial-gradient(circle_at_50%_35%,#17684c,#0b3b2d_72%)] shadow-[inset_0_0_0_2px_rgba(255,255,255,.11),inset_0_0_70px_rgba(0,0,0,.45),0_30px_70px_rgba(0,0,0,.45)] sm:inset-[13%_8%] sm:border-[10px]">
           <div className="absolute inset-5 rounded-[50%] border border-white/12" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-[18%] text-center">
             <span className="text-[10px] font-bold tracking-[.25em] text-cyan-100/80 uppercase">
@@ -132,7 +134,7 @@ function ActiveRound({
             )}
           </div>
         </div>
-        {room.members.slice(0, 12).map((member, index, members) => (
+        {visibleMembers.map((member, index, members) => (
           <PokerSeat
             key={member.id}
             member={member}
@@ -227,40 +229,61 @@ function PokerSeat({
   revealed: boolean;
 }) {
   const angle = (Math.PI * 2 * index) / Math.max(total, 1) - Math.PI / 2;
-  const left = 50 + Math.cos(angle) * 44;
-  const top = 50 + Math.sin(angle) * 43;
+  const left = 50 + Math.cos(angle) * 42;
+  const top = 50 + Math.sin(angle) * 39;
   return (
     <div
-      className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+      className="absolute z-10 hidden -translate-x-1/2 -translate-y-1/2 flex-col items-center sm:flex"
       style={{ left: `${left}%`, top: `${top}%` }}
     >
-      <div
-        className={cn(
-          "relative grid h-16 w-11 place-items-center overflow-hidden rounded-[9px] border text-lg font-black shadow-xl transition-all",
-          revealed && member.vote
-            ? "border-white/90 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_24px_rgba(0,0,0,.35)]"
-            : member.hasVoted
-              ? "poker-card-back border-indigo-200/80 text-white shadow-[0_10px_24px_rgba(49,46,129,.55)]"
-              : "border-white/25 bg-gradient-to-br from-[#1b2540] to-[#0f172a] text-slate-300",
-        )}
-      >
-        {revealed && member.vote ? (
-          member.vote === "coffee" ? (
-            <Coffee className="size-4" />
-          ) : (
-            member.vote
-          )
-        ) : member.hasVoted ? (
-          <span className="relative z-10 grid size-6 place-items-center rounded-full border border-white/45 bg-white/12 text-sm text-white shadow-inner">
-            ♠
-          </span>
-        ) : (
-          "?"
-        )}
-      </div>
+      <PlayerCard member={member} revealed={revealed} />
       <span className="mt-1 max-w-24 truncate rounded-full bg-[#080b17]/95 px-2 py-1 text-[10px] font-semibold text-slate-200 shadow">
         {member.displayName}
       </span>
+    </div>
+  );
+}
+
+function ParticipantRail({ members, revealed }: { members: RoomState["members"]; revealed: boolean }) {
+  return (
+    <div className="mt-6 flex w-full snap-x gap-3 overflow-x-auto px-1 pb-3 sm:hidden">
+      {members.map((member) => (
+        <div className="flex w-16 shrink-0 snap-start flex-col items-center" key={member.id}>
+          <PlayerCard member={member} revealed={revealed} />
+          <span className="mt-1 w-full truncate text-center text-[10px] font-semibold text-slate-300">
+            {member.displayName}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PlayerCard({ member, revealed }: { member: RoomState["members"][number]; revealed: boolean }) {
+  return (
+    <div
+      className={cn(
+        "relative grid h-16 w-11 place-items-center overflow-hidden rounded-[9px] border text-lg font-black shadow-xl transition-all",
+        revealed && member.vote
+          ? "border-white/90 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_24px_rgba(0,0,0,.35)]"
+          : member.hasVoted
+            ? "poker-card-back border-indigo-200/80 text-white shadow-[0_10px_24px_rgba(49,46,129,.55)]"
+            : "border-white/25 bg-gradient-to-br from-[#1b2540] to-[#0f172a] text-slate-300",
+      )}
+    >
+      {revealed && member.vote ? (
+        member.vote === "coffee" ? (
+          <Coffee className="size-4" />
+        ) : (
+          member.vote
+        )
+      ) : member.hasVoted ? (
+        <span className="relative z-10 grid size-6 place-items-center rounded-full border border-white/45 bg-white/12 text-sm text-white shadow-inner">
+          ♠
+        </span>
+      ) : (
+        "?"
+      )}
     </div>
   );
 }

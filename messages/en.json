@@ -172,6 +172,7 @@
     "watchRoleBody": "Read only",
     "entering": "Joining…",
     "enter": "Join room",
+    "roomFull": "This room has reached its limit of 20 participants.",
     "atTable": "{count} at the table",
     "activeTicket": "Active ticket",
     "freeVote": "Free voting",

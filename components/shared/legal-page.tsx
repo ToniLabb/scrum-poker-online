@@ -2,7 +2,6 @@ import { Logo } from "@/components/shared/logo";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { SiteFooter } from "@/components/shared/site-footer";
-import { Link } from "@/i18n/navigation";
 
 export function LegalPage({
   title,
@@ -17,9 +16,7 @@ export function LegalPage({
     <main className="noise min-h-screen">
       <header className="border-b border-[var(--border)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-          <Link href="/">
-            <Logo />
-          </Link>
+          <Logo />
           <div className="flex gap-2">
             <LanguageSwitcher />
             <ThemeToggle />

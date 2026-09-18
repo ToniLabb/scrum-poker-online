@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent } from "react";
-import { ArrowRight, Check, Coffee, Sparkles } from "lucide-react";
+import { ArrowRight, Coffee, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRoomEntry } from "@/hooks/use-room-entry";
 import { Button } from "@/components/ui/button";
@@ -20,21 +20,19 @@ export function HomeHero() {
   return (
     <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pt-12 pb-20 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pt-24 lg:pb-28">
       <div>
-        <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-strong)]">
+        <h1 className="dev-badge mb-6 inline-flex items-center gap-2 border bg-[var(--accent-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-strong)]">
           <Sparkles className="size-4 shrink-0" strokeWidth={2.4} /> {t("badge")}
-        </p>
-        <h1 className="max-w-3xl text-5xl leading-[.98] font-black tracking-[-.045em] sm:text-6xl lg:text-7xl">
+        </h1>
+        <h2 className="max-w-3xl text-5xl leading-[.98] font-black tracking-[-.045em] sm:text-6xl lg:text-7xl">
           {t("heroTitleLine1")}
           <br />
           <span className="text-indigo-400">{t("heroTitleLine2")}</span>
-        </h1>
+        </h2>
         <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">{t("intro")}</p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-300">
+        <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-slate-300">
           {[t("benefit1"), t("benefit2"), t("benefit3")].map((item) => (
-            <span className="inline-flex items-center gap-2" key={item}>
-              <span className="grid size-5 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
-                <Check className="size-3.5" strokeWidth={2.8} />
-              </span>
+            <span className="mac-browser-tab inline-flex items-center gap-2.5 px-3.5 py-2.5" key={item}>
+              <span className="mac-window-dot" aria-hidden="true" />
               {item}
             </span>
           ))}

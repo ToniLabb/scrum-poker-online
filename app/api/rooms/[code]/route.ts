@@ -17,6 +17,8 @@ const actionSchema = z.discriminatedUnion("action", [
   z.object({ action: z.literal("reveal") }),
   z.object({ action: z.literal("reset") }),
   z.object({ action: z.literal("quick") }),
+  z.object({ action: z.literal("heartbeat") }),
+  z.object({ action: z.literal("leave") }),
 ]);
 
 interface Context {
@@ -79,6 +81,12 @@ export async function POST(request: Request, context: Context) {
         break;
       case "quick":
         result = await supabase.rpc("start_quick_round", { room_code_input: code.toUpperCase() });
+        break;
+      case "heartbeat":
+        result = await supabase.rpc("touch_room_presence", { room_code_input: code.toUpperCase() });
+        break;
+      case "leave":
+        result = await supabase.rpc("leave_room", { room_code_input: code.toUpperCase() });
         break;
     }
     if (result.error) throw result.error;

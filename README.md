@@ -28,6 +28,10 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 Activa **Anonymous Sign-Ins** en Supabase y ejecuta, en orden, los archivos de `supabase/migrations/` desde el SQL Editor.
 
+La migración `202609180005_ephemeral_rooms.sql` activa la presencia y limpieza de salas: una sala sin
+usuarios conectados conserva una hora de gracia y se elimina después junto con todos sus datos. Como
+protección adicional, cualquier sala sin actividad durante 24 horas también caduca.
+
 ## Comprobaciones
 
 ```bash

@@ -172,6 +172,7 @@
     "watchRoleBody": "Nur lesen",
     "entering": "Beitritt…",
     "enter": "Raum beitreten",
+    "roomFull": "Dieser Raum hat das Limit von 20 Teilnehmenden erreicht.",
     "atTable": "{count} am Tisch",
     "activeTicket": "Aktives Ticket",
     "freeVote": "Freie Abstimmung",

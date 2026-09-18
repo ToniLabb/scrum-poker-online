@@ -172,6 +172,7 @@
     "watchRoleBody": "Lecture seule",
     "entering": "Connexion…",
     "enter": "Rejoindre la salle",
+    "roomFull": "Cette salle a atteint la limite de 20 participants.",
     "atTable": "{count} à la table",
     "activeTicket": "Ticket actif",
     "freeVote": "Vote libre",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { ensureAnonymousSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/browser";
 import type { MemberRole, RoomState } from "@/lib/types";
@@ -20,6 +21,7 @@ async function parseResponse(response: Response) {
 }
 
 export function useRoom(code: string) {
+  const t = useTranslations("Room");
   const [screen, setScreen] = useState<RoomScreen>("loading");
   const [room, setRoom] = useState<RoomState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -86,6 +88,26 @@ export function useRoom(code: string) {
     return () => void supabase.removeChannel(channel);
   }, [room?.id, loadRoom]);
 
+  useEffect(() => {
+    if (!room?.id) return;
+    const heartbeat = () => {
+      if (document.visibilityState !== "visible") return;
+      void fetch(`/api/rooms/${code}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "heartbeat" }),
+        keepalive: true,
+      });
+    };
+    heartbeat();
+    const interval = window.setInterval(heartbeat, 45_000);
+    document.addEventListener("visibilitychange", heartbeat);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", heartbeat);
+    };
+  }, [code, room?.id]);
+
   const canFacilitate = room?.currentRole === "host" || room?.currentRole === "moderator";
   const canVote = room?.currentRole !== "spectator" && room?.round?.status === "voting";
   const serverVote = room?.members.find((member) => member.id === room.currentMemberId)?.vote ?? null;
@@ -109,13 +131,14 @@ export function useRoom(code: string) {
         await loadRoom();
         return true;
       } catch (cause) {
-        setError(cause instanceof Error ? cause.message : fallbackError);
+        const message = cause instanceof Error ? cause.message : fallbackError;
+        setError(message.includes("ROOM_FULL") ? t("roomFull") : message);
         return false;
       } finally {
         setBusy(false);
       }
     },
-    [code, loadRoom],
+    [code, loadRoom, t],
   );
 
   const vote = useCallback(
@@ -167,6 +190,19 @@ export function useRoom(code: string) {
     [canVote, code, loadRoom, selectedVote],
   );
 
+  const leave = useCallback(async () => {
+    try {
+      await fetch(`/api/rooms/${code}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action: "leave" }),
+        keepalive: true,
+      });
+    } catch {
+      // Cleanup still removes abandoned membership after heartbeats stop.
+    }
+  }, [code]);
+
   const stats = useMemo(() => {
     const votes =
       room?.members.map((member) => member.vote).filter((value): value is string => Boolean(value)) ?? [];
@@ -184,5 +220,5 @@ export function useRoom(code: string) {
     };
   }, [room]);
 
-  return { screen, room, busy, error, canFacilitate, canVote, selectedVote, stats, command, vote };
+  return { screen, room, busy, error, canFacilitate, canVote, selectedVote, stats, command, vote, leave };
 }

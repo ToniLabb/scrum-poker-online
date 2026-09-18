@@ -53,7 +53,7 @@ export function SeoArticle({
   return (
     <main className="noise min-h-screen">
       <div className="border-b border-[var(--border)]">
-        <SiteHeader linkedLogo />
+        <SiteHeader />
       </div>
 
       <section className="mx-auto max-w-7xl px-6 pt-14 pb-12 lg:px-10 lg:pt-20">
@@ -93,14 +93,14 @@ export function SeoArticle({
           </div>
 
           <aside className="lg:sticky lg:top-8 lg:self-start">
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5">
+            <div className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5">
               <p className="text-sm font-bold tracking-[.14em] text-[var(--accent-strong)] uppercase">
                 {relatedTitle}
               </p>
               <nav className="mt-4 space-y-4">
                 {relatedLinks.map((item) => (
                   <Link
-                    className="block rounded-xl border border-[var(--border)] bg-[var(--subtle)] p-4 transition hover:border-[var(--accent-border)]"
+                    className="surface-card block rounded-xl border border-[var(--border)] bg-[var(--subtle)] p-4 transition hover:border-[var(--accent-border)]"
                     href={item.href}
                     key={item.href}
                   >

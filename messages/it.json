@@ -172,6 +172,7 @@
     "watchRoleBody": "Sola lettura",
     "entering": "Accesso…",
     "enter": "Entra nella stanza",
+    "roomFull": "Questa stanza ha raggiunto il limite di 20 partecipanti.",
     "atTable": "{count} al tavolo",
     "activeTicket": "Ticket attivo",
     "freeVote": "Voto libero",

@@ -43,14 +43,14 @@ function FeatureBand() {
   ] as const;
   return (
     <section className="border-y border-[var(--border)] bg-[var(--feature-band)]">
-      <div className="mx-auto grid max-w-7xl gap-px px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:px-10 lg:py-20">
         {items.map(([Icon, title, body]) => (
-          <div className="p-5" key={title}>
-            <span className="mb-4 grid size-11 place-items-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-sm">
-              <Icon className="size-5" strokeWidth={2.4} />
+          <div className="flex flex-col items-center px-3 py-5 text-center" key={title}>
+            <span className="mb-5 grid size-14 place-items-center rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-sm lg:size-16">
+              <Icon className="size-6 lg:size-7" strokeWidth={2.2} />
             </span>
-            <h2 className="font-semibold">{title}</h2>
-            <p className="mt-1 text-sm leading-6 text-slate-500">{body}</p>
+            <h2 className="text-lg font-bold lg:text-xl">{title}</h2>
+            <p className="mt-2 max-w-64 text-sm leading-6 text-slate-500 lg:text-base">{body}</p>
           </div>
         ))}
       </div>
@@ -74,7 +74,10 @@ function HowItWorks() {
         </div>
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step) => (
-            <li className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6" key={step.number}>
+            <li
+              className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6"
+              key={step.number}
+            >
               <span className="text-sm font-black text-[var(--accent-strong)]">{step.number}</span>
               <h3 className="mt-5 text-lg font-bold">{step.title}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{step.body}</p>
@@ -94,7 +97,10 @@ function TopicCards() {
         [t("vsTitle"), t("vsBody"), t("vsLink"), "/planning-poker"],
         [t("fibTitle"), t("fibBody"), t("fibLink"), "/story-points"],
       ].map(([title, body, label, href]) => (
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--panel)] p-8" key={href}>
+        <div
+          className="surface-card rounded-3xl border border-[var(--border)] bg-[var(--panel)] p-8"
+          key={href}
+        >
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
           <p className="mt-4 leading-8 text-[var(--muted)]">{body}</p>
           <Link
@@ -122,7 +128,10 @@ function Audience() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {[1, 2, 3, 4].map((number) => (
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5" key={number}>
+            <div
+              className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5"
+              key={number}
+            >
               <Check className="size-5 text-[var(--accent-strong)]" strokeWidth={2.6} />
               <h3 className="mt-4 font-bold">{t(`value${number}Title`)}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{t(`value${number}Body`)}</p>
@@ -150,7 +159,7 @@ function Resources() {
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {resources.map(([href, title, body]) => (
           <Link
-            className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 transition hover:border-[var(--accent-border)]"
+            className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--accent-border)]"
             href={href}
             key={href}
           >

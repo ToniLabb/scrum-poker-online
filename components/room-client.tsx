@@ -12,6 +12,10 @@ export function RoomClient({ code }: { code: string }) {
   const roomState = useRoom(code);
   const { screen, room, busy, error, command } = roomState;
   const goHome = () => router.push("/");
+  const leaveRoom = async () => {
+    await roomState.leave();
+    goHome();
+  };
 
   if (screen === "loading") return <LoadingRoom />;
   if (screen === "missing") return <MissingRoom error={error} onBack={goHome} />;
@@ -48,7 +52,7 @@ export function RoomClient({ code }: { code: string }) {
           busy={busy}
           onAdd={(title) => command({ action: "story", title })}
           onFreeVote={() => command({ action: "quick" })}
-          onLeave={goHome}
+          onLeave={leaveRoom}
         />
       </div>
     </main>
