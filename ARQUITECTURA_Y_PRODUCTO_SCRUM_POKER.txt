@@ -1,4 +1,4 @@
-POKER SCRUM ONLINE - STACK, ARQUITECTURA Y PLAN DE PRODUCTO
+SCRUMPOKER ONLINE - STACK, ARQUITECTURA Y PLAN DE PRODUCTO
 Fecha del análisis: 18 de septiembre de 2026
 
 ======================================================================
@@ -431,7 +431,7 @@ https://www.parabol.co/agile/sprint-poker/
 https://www.parabol.co/resources/sprint-poker-meetings/
 https://www.parabol.co/features/
 
-9.4 Scrum Poker Online, PlanITPoker y herramientas ligeras
+9.4 ScrumPoker Online, PlanITPoker y herramientas ligeras
 
 Los resultados de búsqueda actuales repiten como atributos relevantes:
 

@@ -9,11 +9,11 @@ export function Logo({ className }: { className?: string }) {
         className="size-10 rounded-xl shadow-lg shadow-indigo-500/20"
         height={40}
         priority
-        src="/brand/pokerscrum-indigo-192.png"
+        src="/brand/scrum-poker-indigo-192.png"
         width={40}
       />
       <span>
-        Poker<span className="text-[var(--accent-strong)]">Scrum</span>
+        Scrum<span className="text-[var(--accent-strong)]">Poker</span>
       </span>
     </div>
   );

@@ -8,7 +8,7 @@
     "english": "English"
   },
   "Home": {
-    "badge": "Free online Scrum Poker with no sign-up.",
+    "badge": "Free online ScrumPoker with no sign-up.",
     "heroTitleLine1": "Real-time Planning Poker",
     "heroTitleLine2": "for agile teams",
     "intro": "Open a room, share the link or code, vote with a Fibonacci deck and reveal every card at once to reach consensus.",
@@ -33,8 +33,8 @@
     "featureMove": "Move forward",
     "featureMoveBody": "Fast rounds that keep meetings moving.",
     "whatEyebrow": "Agile estimation, without the overhead",
-    "whatTitle": "What is Scrum Poker?",
-    "whatP1": "Scrum Poker, also known as Planning Poker, is a collaborative technique for estimating the effort or complexity of a user story. Each team member chooses a card independently and every estimate is revealed at the same time.",
+    "whatTitle": "What is ScrumPoker?",
+    "whatP1": "ScrumPoker, also known as Planning Poker, is a collaborative technique for estimating the effort or complexity of a user story. Each team member chooses a card independently and every estimate is revealed at the same time.",
     "whatP2": "Different votes reveal assumptions, risks and details worth discussing. After sharing context, the team can vote again until everyone understands the final estimate.",
     "howEyebrow": "How it works",
     "howTitle": "From a new room to consensus in four steps",
@@ -59,7 +59,7 @@
     "value4Body": "The experience adapts to desktop, tablet and mobile.",
     "faqEyebrow": "Frequently asked questions",
     "faqTitle": "Before you start a session",
-    "faq1Q": "Is this online Scrum Poker free?",
+    "faq1Q": "Is this online ScrumPoker free?",
     "faq1A": "Yes. You can create a room and run a complete estimation session without paying or entering a credit card.",
     "faq2Q": "Can my team join without signing up?",
     "faq2A": "Yes. No account is required. Participants open the room link, enter their name and choose whether to vote or observe.",
@@ -69,7 +69,7 @@
     "faq4A": "The default deck uses a modified Fibonacci scale plus cards for uncertainty and a coffee break.",
     "faq5Q": "Why are estimates hidden?",
     "faq5A": "Private voting prevents the first number from anchoring the team. Cards only become visible when the facilitator reveals them.",
-    "ctaTitle": "Free online Scrum Poker, ready to play",
+    "ctaTitle": "Free online ScrumPoker, ready to play",
     "ctaBody": "Create a room without signing up, share the link and start the first round in seconds.",
     "cta": "Create a free room",
     "footer": "Simple, real-time online Planning Poker."

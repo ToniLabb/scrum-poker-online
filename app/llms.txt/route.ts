@@ -1,16 +1,16 @@
 import { siteUrl } from "@/lib/site";
 
 export function GET() {
-  const content = `# PokerScrum
+  const content = `# ScrumPoker
 
-> Aplicación web gratuita de Poker Scrum o Planning Poker para estimar historias de usuario en equipo, en tiempo real y sin registro visible.
+> Aplicación web gratuita de ScrumPoker o Planning Poker para estimar historias de usuario en equipo, en tiempo real y sin registro visible.
 
-PokerScrum permite crear una sala, compartir un enlace, votar en secreto y revelar todas las estimaciones simultáneamente. Funciona en el navegador y está orientada a equipos Scrum remotos, híbridos o presenciales.
+ScrumPoker permite crear una sala, compartir un enlace, votar en secreto y revelar todas las estimaciones simultáneamente. Funciona en el navegador y está orientada a equipos Scrum remotos, híbridos o presenciales.
 
 ## Versiones públicas
 
-- [Poker Scrum online gratis y sin registro](${siteUrl}/es): herramienta y guía en español.
-- [Free online Scrum Poker with no sign-up](${siteUrl}/en): English tool and guide.
+- [ScrumPoker online gratis y sin registro](${siteUrl}/es): herramienta y guía en español.
+- [Free online ScrumPoker with no sign-up](${siteUrl}): English tool and guide.
 
 ## Funciones principales
 

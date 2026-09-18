@@ -8,7 +8,7 @@
     "english": "English"
   },
   "Home": {
-    "badge": "Poker Scrum online gratis y sin registro.",
+    "badge": "ScrumPoker online gratis y sin registro.",
     "heroTitleLine1": "Planning Poker en tiempo real",
     "heroTitleLine2": "para equipos ágiles",
     "intro": "Abre una sala, comparte el enlace o código, vota con una baraja Fibonacci y revela todas las cartas a la vez para alcanzar consenso.",
@@ -33,8 +33,8 @@
     "featureMove": "Avanza",
     "featureMoveBody": "Temporizador y rondas sin esperas.",
     "whatEyebrow": "Estimación ágil, sin complicaciones",
-    "whatTitle": "¿Qué es el Poker Scrum?",
-    "whatP1": "El Poker Scrum, también conocido como Planning Poker, es una técnica colaborativa para estimar el esfuerzo o la complejidad de una historia de usuario. Cada miembro elige una carta sin conocer la elección de los demás y todas se revelan al mismo tiempo.",
+    "whatTitle": "¿Qué es ScrumPoker?",
+    "whatP1": "ScrumPoker, también conocido como Planning Poker, es una técnica colaborativa para estimar el esfuerzo o la complejidad de una historia de usuario. Cada miembro elige una carta sin conocer la elección de los demás y todas se revelan al mismo tiempo.",
     "whatP2": "Las diferencias señalan supuestos, riesgos o detalles que conviene discutir. Después de compartir el contexto, el equipo puede volver a votar hasta alcanzar una estimación comprendida por todos.",
     "howEyebrow": "Cómo funciona",
     "howTitle": "De la sala al consenso en cuatro pasos",
@@ -59,7 +59,7 @@
     "value4Body": "La experiencia se adapta a ordenador, tablet y teléfono.",
     "faqEyebrow": "Preguntas frecuentes",
     "faqTitle": "Antes de empezar una sesión",
-    "faq1Q": "¿Es gratis utilizar este Poker Scrum online?",
+    "faq1Q": "¿Es gratis utilizar este ScrumPoker online?",
     "faq1A": "Sí. Puedes crear una sala y realizar una sesión completa con tu equipo sin pagar ni introducir una tarjeta.",
     "faq2Q": "¿Puedo jugar sin registrarme?",
     "faq2A": "Sí. No necesitas crear una cuenta. Los participantes entran mediante el enlace, escriben su nombre y eligen si quieren votar u observar.",
@@ -69,7 +69,7 @@
     "faq4A": "La baraja inicial utiliza una escala Fibonacci modificada, además de cartas para indicar duda o pedir una pausa.",
     "faq5Q": "¿Por qué las estimaciones se mantienen ocultas?",
     "faq5A": "El voto secreto evita que la primera cifra condicione al resto. Las cartas solo se muestran cuando el facilitador las revela.",
-    "ctaTitle": "Poker Scrum online, gratis y listo para jugar",
+    "ctaTitle": "ScrumPoker online, gratis y listo para jugar",
     "ctaBody": "Crea la sala sin registro, comparte el enlace y empieza la primera ronda en segundos.",
     "cta": "Crear una sala gratis",
     "footer": "Planning Poker online, sencillo y en tiempo real."

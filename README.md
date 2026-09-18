@@ -1,6 +1,6 @@
-# PokerScrum
+# ScrumPoker
 
-![PokerScrum logo](./public/brand/pokerscrum-icon-master.png)
+![ScrumPoker logo](./public/brand/scrum-poker-icon-master.png)
 
 Planning Poker online para equipos Scrum. Permite crear salas sin registro visible, votar en secreto y revelar las estimaciones en tiempo real.
 

@@ -6,17 +6,17 @@ import type { Locale } from "@/i18n/routing";
 
 const seo = {
   es: {
-    title: "Poker Scrum Online Gratis y Sin Registro | Planning Poker",
+    title: "ScrumPoker Online Gratis y Sin Registro | Planning Poker",
     description:
-      "Poker Scrum online gratis y sin registro. Crea una sala de Planning Poker, comparte el enlace, vota en secreto y revela las estimaciones en tiempo real.",
-    ogTitle: "Poker Scrum online gratis y sin registro",
+      "ScrumPoker online gratis y sin registro. Crea una sala de Planning Poker, comparte el enlace, vota en secreto y revela las estimaciones en tiempo real.",
+    ogTitle: "ScrumPoker online gratis y sin registro",
     ogDescription: "Crea una sala gratis, comparte el enlace y estima con tu equipo en tiempo real.",
   },
   en: {
-    title: "Free Online Scrum Poker – No Sign-Up | Planning Poker",
+    title: "Free Online ScrumPoker – No Sign-Up | Planning Poker",
     description:
-      "Free online Scrum Poker with no sign-up. Create a Planning Poker room, share the link, vote privately and reveal estimates in real time.",
-    ogTitle: "Free online Scrum Poker with no sign-up",
+      "Free online ScrumPoker with no sign-up. Create a Planning Poker room, share the link, vote privately and reveal estimates in real time.",
+    ogTitle: "Free online ScrumPoker with no sign-up",
     ogDescription: "Create a free room, share the link and estimate with your team in real time.",
   },
 } as const;
@@ -40,15 +40,15 @@ export async function generateMetadata({
       type: "website",
       locale: locale === "es" ? "es_ES" : "en_US",
       url: pathname,
-      siteName: "PokerScrum",
+      siteName: "ScrumPoker",
       title: content.ogTitle,
       description: content.ogDescription,
       images: [
         {
-          url: "/brand/pokerscrum-icon-master.png",
+          url: "/brand/scrum-poker-icon-master.png",
           width: 1254,
           height: 1254,
-          alt: "PokerScrum online",
+          alt: "ScrumPoker online",
         },
       ],
     },
@@ -56,7 +56,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: content.ogTitle,
       description: content.ogDescription,
-      images: ["/brand/pokerscrum-icon-master.png"],
+      images: ["/brand/scrum-poker-icon-master.png"],
     },
   };
 }
@@ -66,12 +66,12 @@ function getStructuredData(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "PokerScrum",
+    name: "ScrumPoker",
     url: isSpanish ? `${siteUrl}/es` : siteUrl,
     inLanguage: locale,
     description: isSpanish
-      ? "Poker Scrum online gratis y sin registro para estimar en tiempo real."
-      : "Free online Scrum Poker with no sign-up for real-time estimation.",
+      ? "ScrumPoker online gratis y sin registro para estimar en tiempo real."
+      : "Free online ScrumPoker with no sign-up for real-time estimation.",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Web",
     browserRequirements: "JavaScript and a modern web browser",

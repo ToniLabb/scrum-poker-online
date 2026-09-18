@@ -9,7 +9,7 @@ import { siteName, siteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "PokerScrum",
+    default: "ScrumPoker",
     template: `%s | ${siteName}`,
   },
   applicationName: siteName,
