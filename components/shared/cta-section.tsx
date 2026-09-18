@@ -6,14 +6,17 @@ export function CtaSection({
   body,
   label,
   href = "/#crear-sala",
+  pokerDecor = false,
 }: {
   title: string;
   body: string;
   label: string;
   href?: string;
+  pokerDecor?: boolean;
 }) {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-20 text-center lg:py-28">
+    <section className="relative isolate mx-auto max-w-5xl overflow-hidden px-6 py-20 text-center lg:py-28">
+      {pokerDecor && <span aria-hidden="true" className="cta-card-back" />}
       <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">{title}</h2>
       <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-[var(--muted)]">{body}</p>
       <Button asChild className="mt-8" size="lg">

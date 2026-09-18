@@ -23,10 +23,13 @@ export function HomeHero() {
         <h1 className="dev-badge mb-6 inline-flex items-center gap-2 border bg-[var(--accent-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-strong)]">
           <Sparkles className="size-4 shrink-0" strokeWidth={2.4} /> {t("badge")}
         </h1>
-        <h2 className="max-w-3xl text-5xl leading-[.98] font-black tracking-[-.045em] sm:text-6xl lg:text-7xl">
-          {t("heroTitleLine1")}
-          <br />
-          <span className="text-indigo-400">{t("heroTitleLine2")}</span>
+        <h2 className="max-w-3xl font-black">
+          <span className="block text-5xl leading-[.96] tracking-[-.045em] text-balance sm:max-w-[13ch] sm:text-6xl lg:text-[4.25rem]">
+            {t("heroTitleLine1")}
+          </span>
+          <span className="mt-4 block text-3xl leading-tight tracking-[-.035em] text-indigo-400 sm:text-4xl lg:text-[2.5rem]">
+            {t("heroTitleLine2")}
+          </span>
         </h2>
         <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">{t("intro")}</p>
         <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-slate-300">

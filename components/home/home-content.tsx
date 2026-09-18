@@ -43,9 +43,12 @@ function FeatureBand() {
   ] as const;
   return (
     <section className="border-y border-[var(--border)] bg-[var(--feature-band)]">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:px-10 lg:py-20">
+      <div className="feature-flow mx-auto grid max-w-7xl gap-8 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:px-10 lg:py-20">
         {items.map(([Icon, title, body]) => (
-          <div className="flex flex-col items-center px-3 py-5 text-center" key={title}>
+          <div
+            className="feature-flow__item relative flex flex-col items-center px-3 py-5 text-center"
+            key={title}
+          >
             <span className="mb-5 grid size-14 place-items-center rounded-2xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-sm lg:size-16">
               <Icon className="size-6 lg:size-7" strokeWidth={2.2} />
             </span>
@@ -75,10 +78,12 @@ function HowItWorks() {
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step) => (
             <li
-              className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6"
+              className="surface-card group rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6"
               key={step.number}
             >
-              <span className="text-sm font-black text-[var(--accent-strong)]">{step.number}</span>
+              <span className="step-card relative grid h-12 w-9 place-items-center text-xs font-black text-[var(--accent-strong)] transition-transform duration-200 group-hover:-translate-y-1 group-hover:-rotate-2">
+                {step.number}
+              </span>
               <h3 className="mt-5 text-lg font-bold">{step.title}</h3>
               <p className="mt-2 text-sm leading-6 text-[var(--muted)]">{step.body}</p>
             </li>
@@ -159,7 +164,7 @@ function Resources() {
       <div className="mt-10 grid gap-4 md:grid-cols-3">
         {resources.map(([href, title, body]) => (
           <Link
-            className="surface-card rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--accent-border)]"
+            className="resource-fold surface-card relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--accent-border)]"
             href={href}
             key={href}
           >

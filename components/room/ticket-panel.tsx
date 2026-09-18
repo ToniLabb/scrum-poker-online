@@ -35,14 +35,14 @@ export function TicketPanel({
 
   return (
     <aside>
-      <Card className="p-4">
+      <Card className="ticket-panel p-4">
         <h2 className="flex items-center gap-2 font-semibold">
           <BarChart3 className="size-4 text-indigo-400" /> {t("optionalTicket")}
         </h2>
-        <p className="mt-2 text-xs leading-5 text-slate-500">{t("optionalTicketBody")}</p>
+        <p className="mt-2 text-xs leading-5 text-[var(--muted)]">{t("optionalTicketBody")}</p>
         {story && (
-          <div className="mt-4 rounded-xl border border-indigo-400/20 bg-indigo-400/8 p-3">
-            <Badge className="border-indigo-400/30 text-indigo-200">{t("active")}</Badge>
+          <div className="ticket-active mt-4 rounded-xl border p-3">
+            <Badge className="ticket-active__badge">{t("active")}</Badge>
             <p className="mt-2 text-sm leading-6 font-medium">{story.title}</p>
           </div>
         )}
@@ -65,7 +65,7 @@ export function TicketPanel({
           </Button>
         )}
       </Card>
-      <Button className="mt-3 w-full text-slate-500" variant="ghost" onClick={() => void onLeave()}>
+      <Button className="mt-3 w-full" variant="ghost" onClick={() => void onLeave()}>
         <LogOut className="size-4" /> {t("leave")}
       </Button>
     </aside>

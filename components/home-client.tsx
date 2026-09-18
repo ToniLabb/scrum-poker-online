@@ -20,8 +20,8 @@ export function HomeClient() {
       <SiteHeader />
       <HomeHero />
       <HomeContent />
-      <FaqSection eyebrow={t("faqEyebrow")} title={t("faqTitle")} items={faqs} />
-      <CtaSection title={t("ctaTitle")} body={t("ctaBody")} label={t("cta")} href="#crear-sala" />
+      <FaqSection eyebrow={t("faqEyebrow")} title={t("faqTitle")} items={faqs} pokerDecor />
+      <CtaSection title={t("ctaTitle")} body={t("ctaBody")} label={t("cta")} href="#crear-sala" pokerDecor />
       <SiteFooter />
     </main>
   );

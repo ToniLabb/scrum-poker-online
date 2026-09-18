@@ -6,13 +6,48 @@ import type { PublicPathname } from "@/lib/seo";
 
 const publicPages: Array<{
   pathname: PublicPathname;
+  lastModified: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
+  images?: string[];
 }> = [
-  { pathname: "/", changeFrequency: "weekly", priority: 1 },
-  { pathname: "/planning-poker", changeFrequency: "monthly", priority: 0.9 },
-  { pathname: "/story-points", changeFrequency: "monthly", priority: 0.9 },
-  { pathname: "/agile-estimation", changeFrequency: "monthly", priority: 0.85 },
+  {
+    pathname: "/",
+    lastModified: "2026-09-18",
+    changeFrequency: "weekly",
+    priority: 1,
+    images: [`${siteUrl}/brand/readme-hero.png`],
+  },
+  {
+    pathname: "/planning-poker",
+    lastModified: "2026-09-18",
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    pathname: "/story-points",
+    lastModified: "2026-09-18",
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    pathname: "/agile-estimation",
+    lastModified: "2026-09-18",
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    pathname: "/privacy",
+    lastModified: "2026-09-18",
+    changeFrequency: "yearly",
+    priority: 0.3,
+  },
+  {
+    pathname: "/cookies",
+    lastModified: "2026-09-18",
+    changeFrequency: "yearly",
+    priority: 0.3,
+  },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -29,9 +64,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of routing.locales) {
       entries.push({
         url: urlFor(locale, page.pathname),
+        lastModified: page.lastModified,
         changeFrequency: page.changeFrequency,
         priority: page.priority,
         alternates: { languages },
+        ...(page.images ? { images: page.images } : {}),
       });
     }
   }
