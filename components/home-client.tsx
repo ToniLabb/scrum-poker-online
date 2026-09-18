@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useRouter } from "@/i18n/navigation";
+import { SiteFooter } from "@/components/site-footer";
 
 export function HomeClient() {
   const router = useRouter();
@@ -274,12 +275,7 @@ export function HomeClient() {
         </Button>
       </section>
 
-      <footer className="border-t border-[var(--border)]">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between lg:px-10">
-          <Logo />
-          <p>{t("footer")}</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }
