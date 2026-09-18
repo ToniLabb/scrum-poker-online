@@ -1,6 +1,6 @@
 # PokerScrum
 
-![PokerScrum — Planning Poker made simple](./public/brand/readme-hero.png)
+![PokerScrum logo](./public/brand/pokerscrum-icon-master.png)
 
 Planning Poker online para equipos Scrum. Permite crear salas sin registro visible, votar en secreto y revelar las estimaciones en tiempo real.
 
@@ -23,6 +23,7 @@ Configura estas variables en `.env`:
 ```env
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
 Activa **Anonymous Sign-Ins** en Supabase y ejecuta, en orden, los archivos de `supabase/migrations/` desde el SQL Editor.

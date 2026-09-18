@@ -1,0 +1,78 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown } from "lucide-react";
+import { useLocale } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
+
+const languages: Array<{ locale: Locale; flag: string; label: string }> = [
+  { locale: "en", flag: "🇬🇧", label: "English" },
+  { locale: "es", flag: "🇪🇸", label: "Español" },
+];
+
+export function LanguageSwitcher() {
+  const locale = useLocale() as Locale;
+  const pathname = usePathname();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const current = languages.find((language) => language.locale === locale) ?? languages[0];
+
+  useEffect(() => {
+    function close(event: MouseEvent) {
+      if (ref.current && !ref.current.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
+
+  function select(nextLocale: Locale) {
+    router.replace(pathname, { locale: nextLocale });
+    setOpen(false);
+  }
+
+  return (
+    <div className="relative z-[60]" ref={ref}>
+      <button
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-label="Select language"
+        className="flex size-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--subtle)] text-[var(--foreground)] transition hover:brightness-110"
+        onClick={() => setOpen((value) => !value)}
+        type="button"
+      >
+        <span className="text-lg leading-none">{current.flag}</span>
+        <ChevronDown
+          className={`absolute right-0.5 bottom-0.5 size-2.5 text-[var(--muted)] transition ${open ? "rotate-180" : ""}`}
+        />
+      </button>
+
+      {open && (
+        <div
+          className="absolute top-full right-0 z-[70] mt-2 flex w-12 flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--panel)] p-1 shadow-2xl backdrop-blur-xl"
+          role="listbox"
+        >
+          {languages.map((language) => (
+            <button
+              aria-selected={locale === language.locale}
+              aria-label={language.label}
+              className={`grid size-10 place-items-center rounded-lg text-lg transition ${
+                locale === language.locale
+                  ? "bg-[var(--accent-soft)] text-[var(--accent-strong)]"
+                  : "text-[var(--foreground)] hover:bg-[var(--subtle)]"
+              }`}
+              key={language.locale}
+              onClick={() => select(language.locale)}
+              role="option"
+              type="button"
+            >
+              <span>{language.flag}</span>
+              {locale === language.locale && <Check className="sr-only" />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -6,10 +6,10 @@ export function Logo({ className }: { className?: string }) {
     <div className={cn("flex items-center gap-2.5 font-bold tracking-tight", className)}>
       <Image
         alt=""
-        className="size-10 rounded-xl shadow-lg shadow-emerald-400/20"
+        className="size-10 rounded-xl shadow-lg shadow-indigo-500/20"
         height={40}
         priority
-        src="/brand/icon-192.png"
+        src="/brand/pokerscrum-indigo-192.png"
         width={40}
       />
       <span>

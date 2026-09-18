@@ -7,11 +7,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Planning Poker online, rápido y sin registro visible.",
     start_url: "/",
     display: "standalone",
-    background_color: "#06110e",
-    theme_color: "#06110e",
+    background_color: "#080b17",
+    theme_color: "#4f46e5",
     icons: [
-      { src: "/brand/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/brand/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: "/brand/pokerscrum-indigo-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/brand/pokerscrum-indigo-512.png", sizes: "512x512", type: "image/png" },
     ],
   };
 }

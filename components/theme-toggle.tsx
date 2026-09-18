@@ -2,18 +2,28 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import { useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
 
 type Theme = "dark" | "light";
 
 export function ThemeToggle() {
+  const locale = useLocale();
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
-    const active = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const saved = localStorage.getItem("reveal-theme");
+    const active: Theme =
+      saved === "light" || saved === "dark"
+        ? saved
+        : window.matchMedia("(prefers-color-scheme: light)").matches
+          ? "light"
+          : "dark";
+    document.documentElement.dataset.theme = active;
+    document.documentElement.style.colorScheme = active;
     const timeout = window.setTimeout(() => setTheme(active), 0);
     return () => window.clearTimeout(timeout);
-  }, []);
+  }, [locale]);
 
   function toggleTheme() {
     const next: Theme = theme === "light" ? "dark" : "light";
