@@ -280,14 +280,22 @@ export function RoomClient({ code }: { code: string }) {
                         key={card}
                         onClick={() => command({ action: "vote", card })}
                         className={cn(
-                          "group grid h-20 w-14 place-items-center rounded-xl border text-xl font-black transition-all sm:h-24 sm:w-16",
+                          "group relative flex h-20 w-14 items-center justify-center overflow-hidden rounded-[14px] border text-xl font-black transition-all duration-200 sm:h-24 sm:w-16 sm:text-2xl",
                           selectedVote === card
-                            ? "-translate-y-3 rotate-[-2deg] border-cyan-200 bg-cyan-300 text-slate-950 shadow-xl shadow-cyan-400/25"
-                            : "border-white/20 bg-slate-900 text-slate-100 hover:-translate-y-2 hover:border-indigo-300/70 hover:bg-slate-800",
+                            ? "-translate-y-3 rotate-[-2deg] border-cyan-200 bg-gradient-to-br from-cyan-100 via-white to-indigo-200 text-indigo-950 shadow-[0_18px_35px_rgba(34,211,238,.32),inset_0_0_0_2px_rgba(255,255,255,.8)]"
+                            : "border-indigo-200/80 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_22px_rgba(0,0,0,.28),inset_0_0_0_1px_rgba(255,255,255,.9)] hover:-translate-y-2 hover:border-cyan-200 hover:from-white hover:to-cyan-100 hover:shadow-[0_16px_30px_rgba(99,102,241,.3)]",
                           !canVote && "cursor-not-allowed opacity-45",
                         )}
                       >
-                        {card === "coffee" ? <Coffee className="size-5" /> : card}
+                        <span className="absolute top-1.5 left-2 text-[9px] leading-none text-indigo-500/65 sm:top-2">
+                          ♠
+                        </span>
+                        <span className="drop-shadow-sm">
+                          {card === "coffee" ? <Coffee className="size-6" /> : card}
+                        </span>
+                        <span className="absolute right-2 bottom-1.5 rotate-180 text-[9px] leading-none text-indigo-500/65 sm:bottom-2">
+                          ♠
+                        </span>
                       </button>
                     ))}
                   </div>
@@ -408,10 +416,12 @@ function PokerSeat({
     >
       <div
         className={cn(
-          "grid h-14 w-10 place-items-center rounded-lg border text-lg font-black shadow-lg transition-all",
-          member.hasVoted
-            ? "border-cyan-200/50 bg-cyan-300 text-slate-950"
-            : "border-white/25 bg-[#111a2e] text-slate-300",
+          "relative grid h-16 w-11 place-items-center overflow-hidden rounded-[9px] border text-lg font-black shadow-xl transition-all",
+          revealed && member.vote
+            ? "border-white/90 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_24px_rgba(0,0,0,.35)]"
+            : member.hasVoted
+              ? "poker-card-back border-indigo-200/80 text-white shadow-[0_10px_24px_rgba(49,46,129,.55)]"
+              : "border-white/25 bg-gradient-to-br from-[#1b2540] to-[#0f172a] text-slate-300",
         )}
       >
         {revealed && member.vote ? (
@@ -421,7 +431,9 @@ function PokerSeat({
             member.vote
           )
         ) : member.hasVoted ? (
-          <Check className="size-4" />
+          <span className="relative z-10 grid size-6 place-items-center rounded-full border border-white/45 bg-white/12 text-sm text-white shadow-inner">
+            ♠
+          </span>
         ) : (
           "?"
         )}

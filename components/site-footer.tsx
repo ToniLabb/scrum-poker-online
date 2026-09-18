@@ -15,7 +15,7 @@ export function SiteFooter() {
           <a
             aria-label="GitHub"
             className="transition hover:text-[var(--accent-strong)]"
-            href="https://github.com/ToniLabb/pokerScrum"
+            href="https://github.com/ToniLabb"
             rel="noopener noreferrer"
             target="_blank"
           >

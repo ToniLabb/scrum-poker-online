@@ -16,7 +16,7 @@ create table public.rooms (
   status public.room_status not null default 'open',
   version bigint not null default 1,
   created_at timestamptz not null default now(),
-  expires_at timestamptz not null default now() + interval '24 hours'
+  expires_at timestamptz not null default now() + interval '7 days'
 );
 
 create table public.room_members (
@@ -81,6 +81,8 @@ alter table public.rooms
 
 create index rooms_expires_at_idx on public.rooms(expires_at);
 create index room_members_room_idx on public.room_members(room_id);
+create index room_members_user_idx on public.room_members(user_id);
+create index rooms_host_user_idx on public.rooms(host_user_id);
 create index stories_room_position_idx on public.stories(room_id, position);
 create index rounds_room_sequence_idx on public.rounds(room_id, sequence desc);
 create index room_events_room_id_idx on public.room_events(room_id, id desc);
@@ -379,7 +381,13 @@ end;
 $$;
 
 revoke all on all tables in schema public from anon, authenticated;
+revoke execute on all functions in schema public from public, anon, authenticated;
+
+alter default privileges for role postgres in schema public
+  revoke execute on functions from public, anon, authenticated;
+
 grant select on public.room_events to authenticated;
+grant execute on function public.is_room_member(uuid) to authenticated;
 grant execute on function public.create_room(text, text) to authenticated;
 grant execute on function public.join_room(text, text, public.member_role) to authenticated;
 grant execute on function public.start_quick_round(text) to authenticated;
