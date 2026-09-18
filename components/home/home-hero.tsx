@@ -1,0 +1,115 @@
+"use client";
+
+import { FormEvent } from "react";
+import { ArrowRight, Check, Coffee, Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { useRoomEntry } from "@/hooks/use-room-entry";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+
+export function HomeHero() {
+  const t = useTranslations("Home");
+  const entry = useRoomEntry();
+
+  function join(event: FormEvent) {
+    event.preventDefault();
+    entry.joinRoom();
+  }
+
+  return (
+    <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pt-12 pb-20 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pt-24 lg:pb-28">
+      <div>
+        <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-strong)]">
+          <Sparkles className="size-4 shrink-0" strokeWidth={2.4} /> {t("badge")}
+        </p>
+        <h1 className="max-w-3xl text-5xl leading-[.98] font-black tracking-[-.045em] sm:text-6xl lg:text-7xl">
+          {t("heroTitleLine1")}
+          <br />
+          <span className="text-indigo-400">{t("heroTitleLine2")}</span>
+        </h1>
+        <p className="mt-7 max-w-xl text-lg leading-8 text-slate-400">{t("intro")}</p>
+        <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-slate-300">
+          {[t("benefit1"), t("benefit2"), t("benefit3")].map((item) => (
+            <span className="inline-flex items-center gap-2" key={item}>
+              <span className="grid size-5 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                <Check className="size-3.5" strokeWidth={2.8} />
+              </span>
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="relative mt-14 lg:mt-10">
+        <DecorativeCards />
+        <Card id="crear-sala" className="relative z-10 overflow-hidden p-6 sm:p-8">
+          <div className="absolute -top-24 -right-20 size-64 rounded-full bg-indigo-500/12 blur-3xl" />
+          <div className="relative">
+            <h2 className="text-2xl font-bold tracking-tight">{t("startTitle")}</h2>
+            <p className="mt-2 text-sm leading-6 text-slate-400">{t("startBody")}</p>
+            <label className="mt-7 block text-sm font-medium text-slate-300" htmlFor="name">
+              {t("yourName")}
+            </label>
+            <Input
+              id="name"
+              className="mt-2"
+              value={entry.name}
+              onChange={(event) => entry.setName(event.target.value)}
+              placeholder={t("namePlaceholder")}
+              maxLength={40}
+            />
+            <Button
+              className="mt-4 w-full"
+              size="lg"
+              onClick={() => void entry.createRoom()}
+              disabled={entry.creating}
+            >
+              {entry.creating ? t("creating") : t("create")} <ArrowRight className="size-4" />
+            </Button>
+            <div className="my-6 flex items-center gap-3 text-xs tracking-[.18em] text-slate-600 uppercase">
+              <span className="h-px flex-1 bg-white/8" />
+              {t("orJoin")}
+              <span className="h-px flex-1 bg-white/8" />
+            </div>
+            <form className="flex gap-2" onSubmit={join}>
+              <Input
+                value={entry.roomCode}
+                onChange={(event) => entry.setRoomCode(event.target.value.toUpperCase())}
+                placeholder={t("roomCode")}
+                maxLength={8}
+              />
+              <Button type="submit" variant="secondary">
+                {t("join")}
+              </Button>
+            </form>
+            {entry.error && (
+              <p className="mt-4 text-sm text-rose-400" role="alert">
+                {entry.error}
+              </p>
+            )}
+          </div>
+        </Card>
+      </div>
+    </section>
+  );
+}
+
+function DecorativeCards() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-16 left-1/2 z-0 flex -translate-x-1/2 items-end"
+    >
+      {["3", "5", "coffee", "13", "21"].map((value, index) => (
+        <span
+          className={`-mx-1 grid h-20 w-14 place-items-center rounded-t-xl border border-[var(--border)] text-lg font-black shadow-lg ${value === "coffee" ? "z-10 -translate-y-2 bg-indigo-500 text-white" : "bg-[var(--panel)] text-[var(--foreground)]"}`}
+          key={value}
+          style={{ transform: `rotate(${(index - 2) * 8}deg) translateY(${Math.abs(index - 2) * 4}px)` }}
+        >
+          {value === "coffee" ? <Coffee className="size-6" strokeWidth={2.5} /> : value}
+        </span>
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,266 @@
+"use client";
+
+import { Coffee, Eye, RotateCcw, Users } from "lucide-react";
+import { useTranslations } from "next-intl";
+import type { RoomState } from "@/lib/types";
+import { cn } from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+
+interface RoomStats {
+  revealedVotes: string[];
+  average: string;
+  consensus: boolean;
+  votedCount: number;
+  votersCount: number;
+}
+
+export function PokerTable({
+  room,
+  stats,
+  selectedVote,
+  canVote,
+  canFacilitate,
+  busy,
+  error,
+  onVote,
+  onCommand,
+}: {
+  room: RoomState;
+  stats: RoomStats;
+  selectedVote: string | null;
+  canVote: boolean;
+  canFacilitate: boolean;
+  busy: boolean;
+  error: string;
+  onVote: (card: string) => Promise<void>;
+  onCommand: (action: "reveal" | "reset" | "quick") => Promise<unknown>;
+}) {
+  const t = useTranslations("Room");
+
+  return (
+    <section className="min-w-0">
+      <Card className="poker-room relative min-h-[680px] overflow-hidden border-indigo-400/20 bg-[#0b1020] p-4 text-slate-100 sm:p-7">
+        <div className="absolute top-1/4 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[100px]" />
+        <div className="relative flex min-h-[630px] flex-col">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-sm text-cyan-100/75">
+              <Users className="size-4 text-cyan-400" />
+              {t("atTable", { count: room.members.length })}
+            </div>
+            <Badge className="border-white/15 bg-white/10 text-slate-100">
+              {room.story ? t("activeTicket") : t("freeVote")}
+            </Badge>
+          </div>
+
+          {room.round ? (
+            <ActiveRound
+              room={room}
+              round={room.round}
+              stats={stats}
+              selectedVote={selectedVote}
+              canVote={canVote}
+              canFacilitate={canFacilitate}
+              busy={busy}
+              onVote={onVote}
+              onCommand={onCommand}
+            />
+          ) : (
+            <div className="m-auto text-center">
+              <h1 className="text-3xl font-bold">{t("tableReady")}</h1>
+              {canFacilitate ? (
+                <Button className="mt-5" onClick={() => void onCommand("quick")}>
+                  {t("startFree")}
+                </Button>
+              ) : (
+                <p className="mt-3 text-slate-400">{t("waiting")}</p>
+              )}
+            </div>
+          )}
+          {error && <p className="mt-5 text-center text-sm text-rose-400">{error}</p>}
+        </div>
+      </Card>
+    </section>
+  );
+}
+
+function ActiveRound({
+  room,
+  round,
+  stats,
+  selectedVote,
+  canVote,
+  canFacilitate,
+  busy,
+  onVote,
+  onCommand,
+}: {
+  room: RoomState;
+  round: NonNullable<RoomState["round"]>;
+  stats: RoomStats;
+  selectedVote: string | null;
+  canVote: boolean;
+  canFacilitate: boolean;
+  busy: boolean;
+  onVote: (card: string) => Promise<void>;
+  onCommand: (action: "reveal" | "reset" | "quick") => Promise<unknown>;
+}) {
+  const t = useTranslations("Room");
+  const revealed = round.status === "revealed";
+  return (
+    <>
+      <div className="relative mx-auto mt-9 h-[350px] w-full max-w-[820px] sm:h-[400px]">
+        <div className="absolute inset-[12%_8%] rounded-[50%] border-[10px] border-[#281d16] bg-[radial-gradient(circle_at_50%_35%,#17684c,#0b3b2d_72%)] shadow-[inset_0_0_0_2px_rgba(255,255,255,.11),inset_0_0_70px_rgba(0,0,0,.45),0_30px_70px_rgba(0,0,0,.45)]">
+          <div className="absolute inset-5 rounded-[50%] border border-white/12" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-[18%] text-center">
+            <span className="text-[10px] font-bold tracking-[.25em] text-cyan-100/80 uppercase">
+              {revealed ? t("results") : t("onTable")}
+            </span>
+            <h1 className="mt-2 max-w-md text-xl font-bold tracking-tight text-white sm:text-3xl">
+              {room.story?.title || t("freeVote")}
+            </h1>
+            <p className="mt-2 text-xs text-white/75">
+              {t("voted", { current: stats.votedCount, total: stats.votersCount })}
+            </p>
+            {revealed && (
+              <div className="mt-5 flex gap-2 sm:gap-4">
+                <TableStat label={t("average")} value={stats.average} />
+                <TableStat label={t("votes")} value={String(stats.revealedVotes.length)} />
+                <TableStat label={t("consensus")} value={stats.consensus ? t("yes") : t("no")} />
+              </div>
+            )}
+          </div>
+        </div>
+        {room.members.slice(0, 12).map((member, index, members) => (
+          <PokerSeat
+            key={member.id}
+            member={member}
+            index={index}
+            total={members.length}
+            revealed={revealed}
+          />
+        ))}
+      </div>
+
+      <div className="mt-5 flex flex-wrap justify-center gap-2 sm:gap-3">
+        {room.deck.map((card) => (
+          <VoteCard
+            key={card}
+            card={card}
+            selected={selectedVote === card}
+            disabled={!canVote}
+            onVote={onVote}
+          />
+        ))}
+      </div>
+
+      <div className="mt-7 flex flex-wrap justify-center gap-3">
+        {canFacilitate && round.status === "voting" && (
+          <Button size="lg" onClick={() => void onCommand("reveal")} disabled={!stats.votedCount || busy}>
+            <Eye className="size-4" /> {t("reveal")}
+          </Button>
+        )}
+        {canFacilitate && revealed && (
+          <Button size="lg" onClick={() => void onCommand("reset")} disabled={busy}>
+            <RotateCcw className="size-4" /> {t("voteAgain")}
+          </Button>
+        )}
+      </div>
+    </>
+  );
+}
+
+function VoteCard({
+  card,
+  selected,
+  disabled,
+  onVote,
+}: {
+  card: string;
+  selected: boolean;
+  disabled: boolean;
+  onVote: (card: string) => Promise<void>;
+}) {
+  return (
+    <button
+      aria-label={`Votar ${card}`}
+      aria-pressed={selected}
+      disabled={disabled}
+      type="button"
+      onClick={() => void onVote(card)}
+      className={cn(
+        "group relative flex h-20 w-14 items-center justify-center overflow-hidden rounded-[14px] border text-xl font-black transition-transform duration-150 ease-out will-change-transform sm:h-24 sm:w-16 sm:text-2xl",
+        selected
+          ? "-translate-y-3 scale-105 rotate-[-2deg] border-cyan-200 bg-gradient-to-br from-cyan-100 via-white to-indigo-200 text-indigo-950 shadow-[0_18px_35px_rgba(34,211,238,.32),inset_0_0_0_2px_rgba(255,255,255,.8)]"
+          : "border-indigo-200/80 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_22px_rgba(0,0,0,.28),inset_0_0_0_1px_rgba(255,255,255,.9)] hover:-translate-y-2 hover:border-cyan-200 hover:from-white hover:to-cyan-100 hover:shadow-[0_16px_30px_rgba(99,102,241,.3)] active:scale-95",
+        disabled && "cursor-not-allowed opacity-45",
+      )}
+    >
+      <span className="absolute top-1.5 left-2 text-[9px] leading-none text-indigo-500/65 sm:top-2">♠</span>
+      <span className="drop-shadow-sm">{card === "coffee" ? <Coffee className="size-6" /> : card}</span>
+      <span className="absolute right-2 bottom-1.5 rotate-180 text-[9px] leading-none text-indigo-500/65 sm:bottom-2">
+        ♠
+      </span>
+    </button>
+  );
+}
+
+function TableStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-w-14 rounded-lg bg-black/20 px-2 py-1.5">
+      <span className="block text-[8px] tracking-wider text-cyan-100/55 uppercase">{label}</span>
+      <b className="text-sm text-white sm:text-lg">{value}</b>
+    </div>
+  );
+}
+
+function PokerSeat({
+  member,
+  index,
+  total,
+  revealed,
+}: {
+  member: RoomState["members"][number];
+  index: number;
+  total: number;
+  revealed: boolean;
+}) {
+  const angle = (Math.PI * 2 * index) / Math.max(total, 1) - Math.PI / 2;
+  const left = 50 + Math.cos(angle) * 44;
+  const top = 50 + Math.sin(angle) * 43;
+  return (
+    <div
+      className="absolute z-10 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center"
+      style={{ left: `${left}%`, top: `${top}%` }}
+    >
+      <div
+        className={cn(
+          "relative grid h-16 w-11 place-items-center overflow-hidden rounded-[9px] border text-lg font-black shadow-xl transition-all",
+          revealed && member.vote
+            ? "border-white/90 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_24px_rgba(0,0,0,.35)]"
+            : member.hasVoted
+              ? "poker-card-back border-indigo-200/80 text-white shadow-[0_10px_24px_rgba(49,46,129,.55)]"
+              : "border-white/25 bg-gradient-to-br from-[#1b2540] to-[#0f172a] text-slate-300",
+        )}
+      >
+        {revealed && member.vote ? (
+          member.vote === "coffee" ? (
+            <Coffee className="size-4" />
+          ) : (
+            member.vote
+          )
+        ) : member.hasVoted ? (
+          <span className="relative z-10 grid size-6 place-items-center rounded-full border border-white/45 bg-white/12 text-sm text-white shadow-inner">
+            ♠
+          </span>
+        ) : (
+          "?"
+        )}
+      </div>
+      <span className="mt-1 max-w-24 truncate rounded-full bg-[#080b17]/95 px-2 py-1 text-[10px] font-semibold text-slate-200 shadow">
+        {member.displayName}
+      </span>
+    </div>
+  );
+}

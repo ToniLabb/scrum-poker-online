@@ -1,0 +1,188 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ensureAnonymousSession } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/browser";
+import type { MemberRole, RoomState } from "@/lib/types";
+
+export type RoomScreen = "loading" | "join" | "room" | "missing";
+export type RoomCommand =
+  | { action: "join"; displayName: string; role: Extract<MemberRole, "voter" | "spectator"> }
+  | { action: "story"; title: string }
+  | { action: "reveal" | "reset" | "quick" };
+
+const fallbackError = "Ha ocurrido un error";
+
+async function parseResponse(response: Response) {
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error || fallbackError);
+  return result;
+}
+
+export function useRoom(code: string) {
+  const [screen, setScreen] = useState<RoomScreen>("loading");
+  const [room, setRoom] = useState<RoomState | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [pendingVote, setPendingVote] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const voteRequestId = useRef(0);
+  const pendingVoteRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    pendingVoteRef.current = pendingVote;
+  }, [pendingVote]);
+
+  const loadRoom = useCallback(async () => {
+    await ensureAnonymousSession();
+    const response = await fetch(`/api/rooms/${code}`, { cache: "no-store" });
+    if (response.status === 403) return setScreen("join");
+    if (response.status === 404) return setScreen("missing");
+
+    const nextRoom = (await parseResponse(response)) as RoomState;
+    const confirmedVote = nextRoom.members.find((member) => member.id === nextRoom.currentMemberId)?.vote;
+    if (
+      pendingVoteRef.current &&
+      (nextRoom.round?.status !== "voting" || confirmedVote === pendingVoteRef.current)
+    ) {
+      pendingVoteRef.current = null;
+      setPendingVote(null);
+    }
+    setRoom(() => {
+      const optimisticVote = pendingVoteRef.current;
+      if (!optimisticVote || nextRoom.round?.status !== "voting") return nextRoom;
+      return {
+        ...nextRoom,
+        members: nextRoom.members.map((member) =>
+          member.id === nextRoom.currentMemberId
+            ? { ...member, hasVoted: true, vote: member.vote ?? optimisticVote }
+            : member,
+        ),
+      };
+    });
+    setScreen("room");
+  }, [code]);
+
+  useEffect(() => {
+    const timeout = window.setTimeout(() => {
+      loadRoom().catch((cause) => {
+        setError(cause instanceof Error ? cause.message : "Error de conexión");
+        setScreen("missing");
+      });
+    }, 0);
+    return () => window.clearTimeout(timeout);
+  }, [loadRoom]);
+
+  useEffect(() => {
+    if (!room?.id) return;
+    const supabase = createClient();
+    const channel = supabase
+      .channel(`room:${room.id}`)
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "room_events", filter: `room_id=eq.${room.id}` },
+        () => void loadRoom().catch(() => undefined),
+      )
+      .subscribe();
+    return () => void supabase.removeChannel(channel);
+  }, [room?.id, loadRoom]);
+
+  const canFacilitate = room?.currentRole === "host" || room?.currentRole === "moderator";
+  const canVote = room?.currentRole !== "spectator" && room?.round?.status === "voting";
+  const serverVote = room?.members.find((member) => member.id === room.currentMemberId)?.vote ?? null;
+  const selectedVote = pendingVote ?? serverVote;
+
+  const command = useCallback(
+    async (payload: RoomCommand) => {
+      setBusy(true);
+      setError("");
+      try {
+        const response = await fetch(`/api/rooms/${code}`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        await parseResponse(response);
+        if (["reset", "reveal", "quick"].includes(payload.action)) {
+          pendingVoteRef.current = null;
+          setPendingVote(null);
+        }
+        await loadRoom();
+        return true;
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : fallbackError);
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    },
+    [code, loadRoom],
+  );
+
+  const vote = useCallback(
+    async (card: string) => {
+      if (!canVote || selectedVote === card) return;
+      const previousVote = selectedVote;
+      const requestId = ++voteRequestId.current;
+      setError("");
+      pendingVoteRef.current = card;
+      setPendingVote(card);
+      setRoom((current) =>
+        current
+          ? {
+              ...current,
+              members: current.members.map((member) =>
+                member.id === current.currentMemberId ? { ...member, hasVoted: true, vote: card } : member,
+              ),
+            }
+          : current,
+      );
+
+      try {
+        const response = await fetch(`/api/rooms/${code}`, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ action: "vote", card }),
+        });
+        await parseResponse(response);
+        void loadRoom();
+      } catch (cause) {
+        if (requestId !== voteRequestId.current) return;
+        pendingVoteRef.current = null;
+        setPendingVote(null);
+        setRoom((current) =>
+          current
+            ? {
+                ...current,
+                members: current.members.map((member) =>
+                  member.id === current.currentMemberId
+                    ? { ...member, hasVoted: Boolean(previousVote), vote: previousVote }
+                    : member,
+                ),
+              }
+            : current,
+        );
+        setError(cause instanceof Error ? cause.message : fallbackError);
+      }
+    },
+    [canVote, code, loadRoom, selectedVote],
+  );
+
+  const stats = useMemo(() => {
+    const votes =
+      room?.members.map((member) => member.vote).filter((value): value is string => Boolean(value)) ?? [];
+    const numericVotes = votes.map(Number).filter(Number.isFinite);
+    return {
+      revealedVotes: votes,
+      average: numericVotes.length
+        ? (numericVotes.reduce((total, value) => total + value, 0) / numericVotes.length)
+            .toFixed(1)
+            .replace(".0", "")
+        : "—",
+      consensus: votes.length > 1 && new Set(votes).size === 1,
+      votedCount: room?.members.filter((member) => member.hasVoted).length ?? 0,
+      votersCount: room?.members.filter((member) => member.role !== "spectator").length ?? 0,
+    };
+  }, [room]);
+
+  return { screen, room, busy, error, canFacilitate, canVote, selectedVote, stats, command, vote };
+}

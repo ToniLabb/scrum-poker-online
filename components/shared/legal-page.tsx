@@ -1,7 +1,7 @@
-import { Logo } from "@/components/logo";
-import { LanguageSwitcher } from "@/components/language-switcher";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { SiteFooter } from "@/components/site-footer";
+import { Logo } from "@/components/shared/logo";
+import { LanguageSwitcher } from "@/components/shared/language-switcher";
+import { ThemeToggle } from "@/components/shared/theme-toggle";
+import { SiteFooter } from "@/components/shared/site-footer";
 import { Link } from "@/i18n/navigation";
 
 export function LegalPage({

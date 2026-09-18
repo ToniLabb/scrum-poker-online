@@ -1,79 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Settings2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { useCookieConsent } from "@/hooks/use-cookie-consent";
 import { Button } from "@/components/ui/button";
-
-const CONSENT_KEY = "scrum-poker-cookie-consent";
-export const OPEN_COOKIE_SETTINGS_EVENT = "scrum-poker:open-cookie-settings";
-
-type Consent = {
-  version: 1;
-  necessary: true;
-  analytics: boolean;
-  marketing: boolean;
-  updatedAt: string;
-};
-
-function persistConsent(analytics: boolean, marketing: boolean) {
-  const consent: Consent = {
-    version: 1,
-    necessary: true,
-    analytics,
-    marketing,
-    updatedAt: new Date().toISOString(),
-  };
-  localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
-  window.dispatchEvent(new CustomEvent("scrum-poker:cookie-consent-changed", { detail: consent }));
-}
 
 export function CookieConsent() {
   const t = useTranslations("Cookies");
-  const [visible, setVisible] = useState(false);
-  const [settings, setSettings] = useState(false);
-  const [hasDecision, setHasDecision] = useState(false);
-  const [analytics, setAnalytics] = useState(false);
-  const [marketing, setMarketing] = useState(false);
-
-  useEffect(() => {
-    const timeout = window.setTimeout(() => {
-      const saved = localStorage.getItem(CONSENT_KEY);
-      if (!saved) setVisible(true);
-      else {
-        setHasDecision(true);
-        try {
-          const consent = JSON.parse(saved) as Consent;
-          setAnalytics(Boolean(consent.analytics));
-          setMarketing(Boolean(consent.marketing));
-        } catch {
-          setVisible(true);
-        }
-      }
-    }, 0);
-
-    const open = () => {
-      setSettings(true);
-      setVisible(true);
-    };
-    window.addEventListener(OPEN_COOKIE_SETTINGS_EVENT, open);
-    return () => {
-      window.clearTimeout(timeout);
-      window.removeEventListener(OPEN_COOKIE_SETTINGS_EVENT, open);
-    };
-  }, []);
-
-  function save(nextAnalytics: boolean, nextMarketing: boolean) {
-    persistConsent(nextAnalytics, nextMarketing);
-    setHasDecision(true);
-    setAnalytics(nextAnalytics);
-    setMarketing(nextMarketing);
-    setVisible(false);
-    setSettings(false);
-  }
-
-  if (!visible) return null;
+  const consent = useCookieConsent();
+  if (!consent.visible) return null;
 
   return (
     <div className="fixed inset-x-4 bottom-4 z-[100] mx-auto max-w-3xl rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-5 shadow-2xl backdrop-blur-xl sm:p-6">
@@ -90,45 +26,45 @@ export function CookieConsent() {
                 </Link>
               </p>
             </div>
-            {hasDecision && (
-              <button aria-label={t("close")} onClick={() => setVisible(false)} type="button">
+            {consent.hasDecision && (
+              <button aria-label={t("close")} onClick={() => consent.setVisible(false)} type="button">
                 <X className="size-5" />
               </button>
             )}
           </div>
 
-          {settings && (
+          {consent.settings && (
             <div className="mt-5 grid gap-3">
               <ConsentOption checked disabled label={t("necessary")} description={t("necessaryBody")} />
               <ConsentOption
-                checked={analytics}
+                checked={consent.analytics}
                 label={t("analytics")}
                 description={t("analyticsBody")}
-                onChange={setAnalytics}
+                onChange={consent.setAnalytics}
               />
               <ConsentOption
-                checked={marketing}
+                checked={consent.marketing}
                 label={t("marketing")}
                 description={t("marketingBody")}
-                onChange={setMarketing}
+                onChange={consent.setMarketing}
               />
             </div>
           )}
 
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
-            <Button variant="secondary" onClick={() => save(false, false)}>
+            <Button variant="secondary" onClick={() => consent.save(false, false)}>
               {t("reject")}
             </Button>
-            {settings ? (
-              <Button variant="secondary" onClick={() => save(analytics, marketing)}>
+            {consent.settings ? (
+              <Button variant="secondary" onClick={() => consent.save(consent.analytics, consent.marketing)}>
                 {t("save")}
               </Button>
             ) : (
-              <Button variant="secondary" onClick={() => setSettings(true)}>
+              <Button variant="secondary" onClick={() => consent.setSettings(true)}>
                 {t("customize")}
               </Button>
             )}
-            <Button onClick={() => save(true, true)}>{t("accept")}</Button>
+            <Button onClick={() => consent.save(true, true)}>{t("accept")}</Button>
           </div>
         </div>
       </div>

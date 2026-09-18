@@ -37,7 +37,10 @@ export function LanguageSwitcher() {
     if (pathname === "/room/[code]" && params.code) {
       router.replace({ pathname, params: { code: params.code } }, { locale: nextLocale });
     } else {
-      router.replace(pathname as "/" | "/privacy" | "/cookies", { locale: nextLocale });
+      router.replace(
+        pathname as "/" | "/privacy" | "/cookies" | "/planning-poker" | "/story-points" | "/agile-estimation",
+        { locale: nextLocale },
+      );
     }
     setOpen(false);
   }

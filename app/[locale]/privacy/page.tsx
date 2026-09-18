@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { LegalPage } from "@/components/legal-page";
+import { LegalPage } from "@/components/shared/legal-page";
 import type { Locale } from "@/i18n/routing";
+import { buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata({
   params,
@@ -10,7 +11,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Privacy" });
-  return { title: t("title") };
+  return buildPageMetadata({
+    locale,
+    href: "/privacy",
+    title: `${t("title")} | ScrumPoker`,
+    description: t("s1Body"),
+    noIndex: true,
+  });
 }
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: Locale }> }) {

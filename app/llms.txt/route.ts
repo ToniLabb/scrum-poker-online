@@ -1,5 +1,8 @@
 import { siteUrl } from "@/lib/site";
 
+/** Public discovery doc: always expose the production origin, never localhost. */
+const publicSiteUrl = siteUrl.includes("localhost") ? "https://scrumpokerapp.online" : siteUrl;
+
 export function GET() {
   const content = `# ScrumPoker
 
@@ -9,12 +12,12 @@ ScrumPoker permite crear una sala, compartir un enlace, votar en secreto y revel
 
 ## Versiones públicas
 
-- [ScrumPoker online gratis y sin registro](${siteUrl}/es): herramienta y guía en español.
-- [Free online ScrumPoker with no sign-up](${siteUrl}): English tool and guide.
-- [ScrumPoker online grátis e sem registo](${siteUrl}/pt): ferramenta e guia em português.
-- [ScrumPoker online kostenlos ohne Anmeldung](${siteUrl}/de): Tool und Leitfaden auf Deutsch.
-- [ScrumPoker online gratis senza registrazione](${siteUrl}/it): strumento e guida in italiano.
-- [ScrumPoker en ligne gratuit sans inscription](${siteUrl}/fr): outil et guide en français.
+- [ScrumPoker online gratis y sin registro](${publicSiteUrl}/es): herramienta y guía en español.
+- [Free online ScrumPoker with no sign-up](${publicSiteUrl}): English tool and guide.
+- [ScrumPoker online grátis e sem registo](${publicSiteUrl}/pt): ferramenta e guia em português.
+- [ScrumPoker online kostenlos ohne Anmeldung](${publicSiteUrl}/de): Tool und Leitfaden auf Deutsch.
+- [ScrumPoker online gratis senza registrazione](${publicSiteUrl}/it): strumento e guida in italiano.
+- [ScrumPoker en ligne gratuit sans inscription](${publicSiteUrl}/fr): outil et guide en français.
 
 ## Funciones principales
 
