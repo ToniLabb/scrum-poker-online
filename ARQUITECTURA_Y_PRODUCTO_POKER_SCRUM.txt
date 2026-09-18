@@ -1,0 +1,761 @@
+POKER SCRUM ONLINE - STACK, ARQUITECTURA Y PLAN DE PRODUCTO
+Fecha del análisis: 18 de septiembre de 2026
+
+======================================================================
+1. OBJETIVO DEL PRODUCTO
+======================================================================
+
+Construir una aplicación web de Planning Poker útil para equipos Scrum:
+
+- Acceso inmediato, sin registro visible obligatorio.
+- Varias salas simultáneas y aisladas.
+- Votaciones y presencia en tiempo real.
+- Votos secretos hasta que el moderador los revele.
+- Buena experiencia en móvil y escritorio.
+- MVP gratuito, preparado para monetización futura mediante publicidad.
+- Base técnica definitiva: añadir funcionalidades sin reescribir el núcleo.
+- Todo el código, esquema, políticas, migraciones y pruebas en un repositorio.
+
+No se incluye Sentry en esta fase.
+
+
+======================================================================
+2. DECISIONES DE STACK
+======================================================================
+
+Aplicación:
+
+- Next.js con App Router.
+- TypeScript en modo estricto.
+- React.
+- Tailwind CSS.
+- Componentes accesibles propios o shadcn/ui cuando reduzca trabajo sin
+  convertir la interfaz en una colección de componentes genéricos.
+- Zod para validar entradas en los límites de la aplicación.
+
+Datos e identidad:
+
+- Supabase PostgreSQL como fuente única de verdad.
+- Supabase Auth con usuarios anónimos. El visitante solo introduce su nombre;
+  no ve una pantalla de login.
+- Supabase Realtime para notificaciones de sala y Presence para indicar quién
+  está conectado.
+- Row Level Security (RLS) en todas las tablas expuestas.
+- Funciones PostgreSQL (RPC) para operaciones críticas y atómicas.
+
+Despliegue:
+
+- Vercel para Next.js.
+- Supabase administrado para base de datos, Auth y Realtime.
+- Un proyecto Supabase separado para staging y otro para producción cuando la
+  aplicación vaya a publicarse. En local se usa Supabase CLI.
+
+Calidad:
+
+- ESLint y TypeScript.
+- Vitest para lógica pura y componentes donde aporte valor.
+- Playwright para los recorridos multijugador críticos.
+- Pruebas SQL/RLS para autorización y aislamiento entre salas.
+- Logs de Vercel y Supabase al principio; no Sentry.
+
+No se incorpora inicialmente:
+
+- Servidor WebSocket propio.
+- Redis.
+- Microservicios.
+- Backend separado de Next.js.
+- Login tradicional.
+- Sentry.
+
+Estas piezas solo se añadirán al demostrar una limitación real. PostgreSQL y
+Realtime son suficientes para la primera etapa y mantienen baja la complejidad.
+
+
+======================================================================
+3. ARQUITECTURA GENERAL
+======================================================================
+
+                         +--------------------------+
+                         |       Navegador          |
+                         |--------------------------|
+                         | UI React                 |
+                         | suscripción Realtime     |
+                         | Presence                 |
+                         +------------+-------------+
+                                      |
+                    comandos          |          eventos
+                    HTTPS             |          Realtime
+                                      |
+                +---------------------+---------------------+
+                |                                           |
+                v                                           v
+     +-------------------------+               +-------------------------+
+     | Next.js / Vercel        |               | Supabase Realtime       |
+     |-------------------------|               |-------------------------|
+     | Server Components       |               | canales por sala        |
+     | Server Actions / Routes |               | broadcast + presence    |
+     | validación y cookies    |               +------------+------------+
+     +------------+------------+                            |
+                  |                                         |
+                  +------------------+----------------------+
+                                     v
+                         +--------------------------+
+                         | PostgreSQL / Supabase    |
+                         |--------------------------|
+                         | tablas e índices         |
+                         | RLS                      |
+                         | RPC/transacciones        |
+                         | fuente única de verdad   |
+                         +--------------------------+
+
+Principios:
+
+1. PostgreSQL es la fuente de verdad. Realtime solo notifica cambios.
+2. Si se pierde un evento o se reconecta un usuario, se vuelve a leer el estado.
+3. Todas las consultas y canales están acotados a una sala concreta.
+4. El cliente nunca recibe el valor de los votos antes de revelar.
+5. La service role de Supabase nunca llega al navegador.
+6. Las autorizaciones importantes se validan en base de datos, no solo en UI.
+7. Las transiciones de ronda son atómicas para evitar dobles rondas o revelados.
+
+
+======================================================================
+4. RESPONSABILIDADES DE SSR, NEXT.JS Y REALTIME
+======================================================================
+
+Server Components / SSR:
+
+- Landing y páginas públicas indexables.
+- Carga inicial de la sala.
+- Estado actual permitido: historia, ronda, miembros y quién ha votado.
+- Resultados únicamente cuando la ronda ya está revelada.
+- Metadatos SEO y marcado noindex para salas.
+
+Server Actions o Route Handlers:
+
+- Crear sala.
+- Unirse y cambiar el nombre visible.
+- Votar o cambiar voto.
+- Revelar, reiniciar y cerrar una ronda.
+- Crear, editar, ordenar y seleccionar historias.
+- Confirmar la estimación final.
+- Expulsar participantes y transferir moderación.
+
+Funciones RPC de PostgreSQL:
+
+- join_room
+- submit_vote
+- reveal_round
+- reset_round
+- start_next_round
+- set_active_story
+- finalize_estimate
+- get_room_state
+
+Las RPC bloquean las filas necesarias y comprueban rol, pertenencia, estado y
+número de ronda. Así dos clics simultáneos no producen estados incompatibles.
+
+Cliente y Realtime:
+
+- Suscripción a un canal por room_id interno, nunca a cambios globales.
+- Eventos pequeños: member_joined, vote_changed, round_revealed,
+  round_reset, active_story_changed y room_closed.
+- Presence para estado conectado/desconectado, tratado como dato efímero.
+- Tras eventos estructurales o una reconexión se solicita un snapshot autorizado.
+- Se puede actualizar localmente lo visual y revalidar el estado después.
+
+No se deben mantener WebSockets dentro de funciones serverless de Next.js.
+
+
+======================================================================
+5. MODELO DE DATOS PROPUESTO
+======================================================================
+
+rooms
+
+- id uuid primary key
+- code text unique (código compartible, aleatorio y no secuencial)
+- name text nullable
+- host_user_id uuid
+- active_story_id uuid nullable
+- current_round_id uuid nullable
+- deck_id uuid
+- status: open | closed
+- version bigint
+- created_at timestamptz
+- expires_at timestamptz
+
+room_members
+
+- id uuid primary key
+- room_id uuid foreign key
+- user_id uuid (auth.uid del usuario anónimo o permanente)
+- display_name text
+- role: host | moderator | voter | spectator
+- joined_at timestamptz
+- last_seen_at timestamptz
+- unique(room_id, user_id)
+
+stories
+
+- id uuid primary key
+- room_id uuid foreign key
+- external_key text nullable
+- title text
+- description text nullable
+- acceptance_criteria text nullable
+- position integer
+- final_estimate text nullable
+- status: pending | estimating | estimated | skipped
+- created_at timestamptz
+
+rounds
+
+- id uuid primary key
+- room_id uuid foreign key
+- story_id uuid nullable
+- sequence integer
+- status: voting | revealed | closed
+- started_at timestamptz
+- revealed_at timestamptz nullable
+- closed_at timestamptz nullable
+- unique(room_id, sequence)
+
+votes
+
+- round_id uuid foreign key
+- member_id uuid foreign key
+- card_key text
+- created_at timestamptz
+- updated_at timestamptz
+- primary key(round_id, member_id)
+
+decks
+
+- id uuid primary key
+- room_id uuid nullable (null para barajas del sistema)
+- name text
+- cards jsonb
+- is_system boolean
+
+room_events (opcional al finalizar el MVP, útil para auditoría limitada)
+
+- id bigint primary key
+- room_id uuid
+- event_type text
+- actor_member_id uuid nullable
+- payload jsonb mínimo, nunca secretos innecesarios
+- created_at timestamptz
+
+Índices esenciales:
+
+- rooms(code)
+- rooms(expires_at)
+- room_members(room_id)
+- stories(room_id, position)
+- rounds(room_id, sequence desc)
+- votes(round_id)
+
+Restricciones esenciales:
+
+- Un miembro por usuario y sala.
+- Un voto por miembro y ronda.
+- Solo una ronda abierta por sala.
+- Solo se vota si la ronda está en estado voting.
+- El miembro que vota debe pertenecer a la misma sala que la ronda.
+- Solo host/moderador puede revelar, reiniciar, seleccionar historia o cerrar.
+
+
+======================================================================
+6. IDENTIDAD SIN LOGIN VISIBLE
+======================================================================
+
+Flujo recomendado:
+
+1. En la primera visita se crea silenciosamente una sesión anónima de Supabase.
+2. Al entrar en una sala se pide únicamente un nombre visible.
+3. Se crea room_members vinculado a auth.uid().
+4. La sesión persiste al recargar y permite recuperar el asiento y voto.
+5. Si en el futuro hay cuentas, el usuario puede enlazar correo o proveedor sin
+   perder necesariamente su identidad o historial permitido.
+
+No se considera al código de sala una autorización suficiente. RLS comprueba que
+auth.uid() pertenece a la sala. El acceso inicial para join_room será una RPC muy
+limitada que valida código, estado, expiración, capacidad y nombre.
+
+
+======================================================================
+7. PRIVACIDAD DE LOS VOTOS Y RLS
+======================================================================
+
+No se permite SELECT directo del valor de votes desde el cliente. get_room_state
+devuelve una proyección segura:
+
+Durante votación:
+
+  member_id, display_name, has_voted=true/false, card_key=null
+
+Después de revelar:
+
+  member_id, display_name, has_voted=true/false, card_key=valor
+
+Ocultar un valor con CSS o React no es seguridad. El dato secreto no debe estar
+en HTML, props, respuestas de red ni payloads Realtime antes del revelado.
+
+Las pruebas RLS deben demostrar al menos:
+
+- Un usuario de la sala A no lee ni modifica la sala B.
+- Un voter no puede revelar.
+- Un spectator no puede votar.
+- No se ven valores antes del revelado.
+- Nadie vota por otra persona.
+- No se modifica una ronda cerrada.
+
+
+======================================================================
+8. ESCALABILIDAD Y OPERACIÓN
+======================================================================
+
+Escalar muchas salas no significa cargar todas las salas en una instancia. Cada
+petición, consulta y suscripción se particiona lógicamente por room_id. Las salas
+son independientes y las consultas usan índices por sala/ronda.
+
+Medidas desde el inicio:
+
+- Límite configurable de miembros por sala (por ejemplo, 50 inicialmente).
+- Límite de historias y longitud de textos.
+- Rate limit para crear/unirse/votar/revelar.
+- Idempotency key o comprobación de version en operaciones sensibles.
+- expires_at y proceso programado de limpieza de salas caducadas.
+- Retención limitada de sesiones anónimas y eventos.
+- Paginación para históricos; nunca cargar todo el historial de una sala.
+- Códigos suficientemente aleatorios y protección contra enumeración.
+- Content Security Policy y cabeceras de seguridad.
+- CAPTCHA/Turnstile solo si aparece abuso, no como fricción preventiva general.
+
+El campo rooms.version aumenta en cada cambio estructural. Los eventos pueden
+llevar esa versión. Si el cliente detecta un salto, solicita el snapshot completo.
+
+Redis se evaluará solo cuando sea necesario un rate limit distribuido de mucho
+volumen o Supabase/PostgreSQL deje de cubrir un caso medido. Un proveedor Realtime
+distinto se evaluará por límites medidos de conexiones o mensajes, no por intuición.
+
+
+======================================================================
+9. INVESTIGACIÓN DE COMPETIDORES Y RESULTADOS DE BÚSQUEDA
+======================================================================
+
+Metodología:
+
+- Se revisaron resultados actuales de búsqueda y, siempre que fue posible, las
+  páginas oficiales de producto y documentación.
+- Las tablas comparativas escritas por un competidor pueden contener sesgo; se
+  usaron para descubrir productos, no como única evidencia.
+- Los precios y límites cambian. No deben convertirse en requisitos sin volver a
+  comprobarlos antes del lanzamiento.
+
+9.1 PlanningPoker.com
+
+Funciones observadas en su documentación oficial:
+
+- Votos ocultos y revelado.
+- Lista de historias/tareas.
+- Escalas predefinidas y barajas personalizadas.
+- Temporizador.
+- Media automática y posibilidad de editar el resultado final.
+- Reinicio/revoto.
+- Espectadores.
+- Detalles y criterios de aceptación.
+- Importación/exportación e integración con Jira y otras herramientas.
+- Resultados imprimibles, exportación CSV y seguimiento de velocidad.
+- Acceso gratuito limitado y organizador con cuenta; jugadores invitados.
+
+Lectura de producto: es una referencia para el flujo completo de una sesión, pero
+la cuenta del organizador y los límites crean una oportunidad para ganar por
+menor fricción.
+
+Fuentes:
+https://www.planningpoker.com/
+https://www.planningpoker.com/about/
+https://www.planningpoker.com/answer/how-do-you-play-planning-poker/
+https://www.planningpoker.com/answer/using-the-deck-builder/
+https://play.planningpoker.com/plans/
+
+9.2 PointingPoker
+
+Funciones observadas en su página oficial:
+
+- Sin cuenta, instalación ni preparación; enlace directo.
+- Votación en tiempo real.
+- Roles voter y observer.
+- Fibonacci, Fibonacci modificada, tallas, potencias de dos y valores propios.
+- Indica quién ya votó sin enseñar su carta.
+- Revelado manual, limpieza de votos y revoto.
+- Estadísticas de duración, distribución y consenso.
+- Invitación por enlace o correo.
+- Sesiones temporales y orientación a privacidad.
+- Herramienta de retrospectivas además del poker.
+
+Lectura de producto: demuestra que la sencillez, privacidad y cero registro son
+atributos competitivos por sí mismos. Sus estadísticas de sesión aportan utilidad
+sin requerir una plataforma compleja.
+
+Fuente:
+https://www.pointingpoker.com/About
+
+9.3 Parabol Sprint Poker
+
+Funciones observadas en páginas oficiales:
+
+- Backlog/agenda de historias y detalle de la historia activa.
+- Importación y sincronización bidireccional con Jira, GitHub y GitLab.
+- Voto secreto, indicador de quién votó y revelado del facilitador.
+- Distribución, moda, voto individual y selección del resultado definitivo.
+- Revoto.
+- Hilos de discusión y reacciones.
+- Uso síncrono y asíncrono.
+- Fibonacci, tallas, cinco dedos, escala personalizada y varias dimensiones.
+- Tarjetas Question y Pass.
+- Método Weighted Shortest Job First (valor y esfuerzo).
+- Temporizador, icebreaker y cambio de facilitador.
+- Resumen automático con asistencia, historias y estimaciones.
+- CSV, historial, puntos totales y contexto de velocidad.
+- Navegador móvil y otras ceremonias: retrospectivas y check-ins.
+
+Lectura de producto: representa el extremo completo. No conviene copiar todo en el
+MVP, pero confirma que el backlog interno, el resultado final, el resumen y las
+integraciones son el camino de evolución con mayor valor profesional.
+
+Fuentes:
+https://www.parabol.co/agile/sprint-poker/
+https://www.parabol.co/resources/sprint-poker-meetings/
+https://www.parabol.co/features/
+
+9.4 Scrum Poker Online, PlanITPoker y herramientas ligeras
+
+Los resultados de búsqueda actuales repiten como atributos relevantes:
+
+- Entrada sin registro para participantes.
+- Creación rápida de sala y enlace compartible.
+- Uso gratuito financiado mediante anuncios.
+- Escalas múltiples o personalizadas.
+- Diferenciación de pago mediante temporizador, estadísticas o integraciones.
+- Quejas recurrentes sobre límites pequeños de participantes/rondas y sobre una
+  interfaz recargada para una tarea que debería ser rápida.
+
+Esta evidencia es orientativa: varias comparativas pertenecen a los propios
+competidores. Las conclusiones incorporadas al roadmap también aparecen en las
+páginas oficiales anteriores.
+
+Fuentes secundarias consultadas:
+https://www.scrumpoker-online.org/en/blog/planning-poker-tools-comparison/
+https://scrumpoker.me/learn/best-free-scrum-poker-tools
+https://estimioo.com/free-planning-poker-tools
+
+9.5 RevealSprint
+
+Funciones y propuesta observadas en su página pública indexada:
+
+- Creación de sala y acceso mediante enlace, sin perseguir cuentas.
+- Votación Fibonacci en tiempo real.
+- Votos ocultos y revelado simultáneo.
+- Historia activa que el facilitador presenta al equipo.
+- Estadísticas visibles después del revelado.
+- Temporizador controlado por el host.
+- Enfoque explícito en equipos remotos e híbridos.
+- Sincronización peer-to-peer entre navegadores como argumento de privacidad:
+  las historias no abandonan el equipo según su descripción de producto.
+- Mensaje comercial muy concentrado: crear, compartir, votar y revelar.
+
+Lectura de producto: RevealSprint es una referencia importante para el tono y la
+simplicidad. Explica el beneficio antes que la tecnología y evita presentar al
+usuario una plataforma pesada. El temporizador, la historia activa y la lectura
+rápida de estadísticas forman un flujo compacto que merece conservarse.
+
+No se copiará su arquitectura peer-to-peer como base de este proyecto. P2P puede
+ser excelente para sesiones efímeras y privacidad, pero complica la continuidad
+si el host se desconecta, la reconexión, el estado autoritativo, la moderación y
+el futuro historial. Nuestro sistema mantendrá PostgreSQL como fuente de verdad,
+minimizará la información persistida y aplicará expiración automática. Así se
+obtiene una experiencia igualmente ligera con semántica más predecible.
+
+Decisiones incorporadas a partir de esta referencia:
+
+- El temporizador compartido sube de V1 a MVP.
+- La historia activa debe dominar visualmente la sala.
+- Tras revelar, la distribución y los extremos deben entenderse de inmediato.
+- La privacidad y la caducidad de datos deben explicarse en el producto, no solo
+  en la política legal.
+- La landing debe demostrar el flujo crear-compartir-votar-revelar en pocos pasos.
+- Se debe evitar que backlog, estadísticas o anuncios conviertan la mesa en un
+  panel denso.
+
+Fuente:
+https://revealsprint.com/remote-planning-poker
+
+
+======================================================================
+10. MATRIZ DE FUNCIONALIDADES Y DECISIÓN
+======================================================================
+
+Leyenda:
+MVP = imprescindible para publicar una herramienta realmente útil.
+V1  = siguiente mejora de alto valor.
+V2  = crecimiento/integraciones.
+NO  = no forma parte del foco actual.
+
+Acceso y sala
+
+- Crear sala en un clic........................................ MVP
+- Entrar con enlace/código y nombre, sin login visible......... MVP
+- Copiar enlace e invitar....................................... MVP
+- Varias salas simultáneas y aisladas........................... MVP
+- Reconexión y recuperación de asiento/voto..................... MVP
+- Host, moderador, voter y spectator............................ MVP
+- Transferir moderación......................................... V1
+- Sala protegida con contraseña opcional........................ V1
+- Configuración persistente por equipo.......................... V2
+
+Votación
+
+- Fibonacci modificada.......................................... MVP
+- Tallas de camiseta............................................ MVP
+- Cartas ?, pass y coffee....................................... MVP
+- Baraja personalizada.......................................... V1
+- Selección/cambio de carta instantáneo......................... MVP
+- Ver quién votó sin ver el valor............................... MVP
+- Revelado manual............................................... MVP
+- Revelado automático cuando todos votan, configurable.......... V1
+- Limpiar/revotar................................................ MVP
+- Resultado final elegido por moderador......................... MVP
+- Media, mediana, moda, rango y distribución.................... MVP
+- Detección visual de consenso y outliers....................... MVP
+- Temporizador compartido; sonido opcional...................... MVP
+- Votación asíncrona con fecha límite........................... V2
+- Estimación multidimensional / WSJF............................ V2
+
+Historias y sesión
+
+- Historia rápida: título y descripción opcional................ MVP
+- Cola ordenable de historias................................... MVP
+- Historia activa sincronizada................................. MVP
+- Criterios de aceptación....................................... V1
+- Marcar historia estimada, omitida o pendiente................. MVP
+- Avanzar automáticamente a la siguiente........................ V1
+- Notas breves por historia..................................... V1
+- Historial/resumen de la sesión................................ V1
+- Exportación CSV/JSON........................................... V1
+- Duplicar/reabrir una sesión................................... V2
+- Velocidad e históricos por equipo............................. V2
+
+Colaboración y experiencia
+
+- Presence: conectado/desconectado.............................. MVP
+- Responsive y controles táctiles............................... MVP
+- Accesibilidad por teclado, foco y lectores de pantalla........ MVP
+- Tema claro/oscuro según sistema............................... V1
+- Reacciones rápidas............................................. V1
+- Hilo de comentarios por historia.............................. V2
+- Icebreaker..................................................... NO
+- Video, voz o chat general...................................... NO
+- Retrospectivas completas...................................... NO
+
+Integraciones
+
+- Importar historias pegando texto multilínea................... V1
+- Importar/exportar CSV.......................................... V1
+- Jira........................................................... V2
+- GitHub Issues.................................................. V2
+- GitLab......................................................... V2
+- Slack/Teams para compartir inicio/resumen..................... V2
+
+Seguridad y operación
+
+- Auth anónima y RLS............................................. MVP
+- Votos no expuestos antes de revelar........................... MVP
+- Rate limiting y validación de entradas........................ MVP
+- Expiración y limpieza de salas................................ MVP
+- Límites de capacidad y tamaño................................. MVP
+- Moderación: expulsar participante............................. V1
+- Reporte de abuso............................................... V1
+- Panel operativo básico mediante consultas/admin............... V1
+
+
+======================================================================
+11. PROPUESTA DE EXPERIENCIA DIFERENCIADORA
+======================================================================
+
+Promesa principal:
+
+"Crea una sala, comparte el enlace y empieza a estimar en menos de 30 segundos,
+sin cuentas ni límites artificiales para un equipo Scrum normal."
+
+La interfaz debe enseñar una sola acción principal por estado:
+
+- Sin historia: añadir o seleccionar historia.
+- Votando: elegir carta; el host ve claramente "Revelar".
+- Revelado: entender desacuerdo, fijar estimación o revotar.
+- Estimado: pasar a la siguiente historia.
+
+La utilidad frente a alternativas simples vendrá de incluir desde el MVP una cola
+ligera de historias y un resultado final. La facilidad frente a herramientas
+completas vendrá de no exigir organización, workspace, onboarding ni cuenta.
+
+No se debe copiar diseño, textos, marca ni código de competidores. Se replican
+capacidades comunes y patrones funcionales, con implementación y experiencia
+propias.
+
+
+======================================================================
+12. ALCANCE CERRADO DEL MVP
+======================================================================
+
+Pantallas:
+
+1. Landing: crear sala, unirse por código y explicación breve.
+2. Entrada: nombre y elección voter/spectator.
+3. Sala: participantes, historia activa, cola, cartas, estado y controles host.
+4. Resumen básico al cerrar: historias y estimaciones finales.
+5. Páginas legales y de contenido necesarias para publicación responsable.
+
+Recorrido de aceptación:
+
+1. Un host anónimo crea una sala y recibe un enlace.
+2. Varios usuarios anónimos entran, incluso desde móvil.
+3. El host añade varias historias y selecciona una.
+4. Cada voter elige o cambia carta en secreto.
+5. Todos ven quién ha terminado, sin ver valores.
+6. El host revela y todos ven el mismo resultado y estadísticas.
+7. El equipo revota o fija el resultado definitivo.
+8. La siguiente historia comienza con votos limpios.
+9. Al recargar o reconectar se recupera el estado correcto.
+10. Un usuario de otra sala no puede observar ni modificar datos.
+
+Fuera del MVP: integraciones externas, cuentas permanentes, organizaciones,
+retrospectivas, chat, WSJF, analítica histórica avanzada y facturación.
+
+
+======================================================================
+13. ROADMAP DE IMPLEMENTACIÓN
+======================================================================
+
+Fase 0 - Base técnica
+
+- Crear Next.js, estilos, Supabase local y CI.
+- Esquema, migraciones, seeds y tipos generados.
+- Auth anónima, RLS y pruebas de aislamiento.
+- Contratos de comandos/eventos y máquina de estados de ronda.
+
+Fase 1 - Vertical multijugador
+
+- Crear/unirse a sala.
+- Participantes y Presence.
+- Crear una historia, votar, revelar y revotar.
+- Dos navegadores reales sincronizados.
+
+Fase 2 - Producto MVP
+
+- Cola de historias, orden, estados y resultado final.
+- Escalas MVP, estadísticas y resumen.
+- Reconexión, spectator, expulsión básica, expiración y límites.
+- Responsive, accesibilidad, estados vacíos y errores.
+
+Fase 3 - Robustez y publicación
+
+- Tests Playwright multicontexto y carga razonable de salas.
+- Rate limiting, cabeceras, política de privacidad y cookies.
+- SEO de páginas públicas y noindex de salas.
+- Analítica respetuosa con privacidad si se decide incorporarla.
+- Revisión de costes/límites reales de Vercel y Supabase.
+
+Fase 4 - Alto valor tras validar uso
+
+- Temporizador, barajas propias, importación pegada y CSV.
+- Historial y resumen compartible.
+- Integraciones Jira/GitHub solo si los usuarios las demandan.
+
+
+======================================================================
+14. SEO Y MONETIZACIÓN FUTURA CON ADSENSE
+======================================================================
+
+Las salas se marcarán noindex y no serán la base del SEO. Son contenido privado,
+temporal y repetitivo. El tráfico orgánico debe proceder de contenido público útil:
+
+- Qué es Planning Poker y cómo usarlo.
+- Guía de story points.
+- Fibonacci frente a tallas de camiseta.
+- Cómo facilitar una sesión remota.
+- Calculadoras, ejemplos y plantillas de historias.
+- Comparativas honestas y páginas localizadas por idioma.
+
+Ubicaciones futuras de anuncios:
+
+- Landing y artículos.
+- Pantalla previa o resumen, sin bloquear tareas.
+- Lateral de escritorio si no reduce el espacio de la mesa.
+
+Evitar:
+
+- Anuncios cerca de cartas o botones que provoquen clics accidentales.
+- Interstitials durante la votación.
+- Cambios de layout al cargar publicidad.
+- Mostrar anuncios sensibles durante pantalla compartida sin control.
+
+Debe existir un modo visual limpio durante la sesión. La investigación muestra
+que los anuncios intrusivos son una razón por la que algunos usuarios cambian de
+herramienta; monetizar no debe destruir la principal ventaja del producto.
+
+Antes de activar publicidad se revisarán las políticas vigentes de AdSense,
+consentimiento, privacidad y cookies para los países objetivo.
+
+
+======================================================================
+15. MÉTRICAS PARA DECIDIR QUÉ CONSTRUIR DESPUÉS
+======================================================================
+
+Sin guardar el contenido privado de los votos más tiempo del necesario:
+
+- Salas creadas y salas con al menos dos participantes.
+- Tiempo desde landing hasta primer voto.
+- Participantes por sala.
+- Historias estimadas por sesión.
+- Porcentaje de sesiones que terminan una historia.
+- Revotos por historia.
+- Reconexiones y errores de comandos.
+- Latencia de voto, revelado y sincronización.
+- Uso de móvil frente a escritorio.
+- Uso de escalas y spectator.
+
+No medir por defecto nombres, títulos, descripciones ni valores individuales para
+analítica comercial. Recoger el mínimo necesario y documentarlo claramente.
+
+
+======================================================================
+16. CRITERIOS ARQUITECTÓNICOS DE ÉXITO
+======================================================================
+
+- Crear una sala no depende de una cuenta visible.
+- Dos salas activas no comparten datos, canales ni eventos.
+- El voto sigue oculto incluso inspeccionando red y HTML.
+- Las operaciones duplicadas no corrompen rondas.
+- Una reconexión recupera el estado sin depender del historial del WebSocket.
+- Añadir login permanente no obliga a cambiar el modelo de participación.
+- Añadir Jira no obliga a cambiar stories, rounds ni votes.
+- Cambiar de proveedor Realtime no obliga a cambiar la fuente de verdad.
+- La aplicación sigue siendo usable si Presence está temporalmente desfasado.
+- Toda la infraestructura lógica es reproducible desde el repositorio.
+
+
+======================================================================
+17. CONCLUSIÓN
+======================================================================
+
+El producto debe combinar la entrada instantánea de PointingPoker y herramientas
+ligeras con una parte seleccionada del flujo profesional de PlanningPoker.com y
+Parabol: cola de historias, resultado consensuado, estadísticas y resumen.
+
+La arquitectura definitiva es Next.js + Supabase PostgreSQL/Auth/Realtime, con
+Next.js para comandos y SSR, PostgreSQL/RPC/RLS para consistencia y seguridad, y
+Realtime para sincronización acotada por sala. Es suficientemente simple para un
+MVP y deja crecer salas, historiales e integraciones sin reescribir el núcleo.

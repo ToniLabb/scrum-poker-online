@@ -1,0 +1,32 @@
+export type MemberRole = "host" | "moderator" | "voter" | "spectator";
+export type RoundStatus = "voting" | "revealed" | "closed";
+
+export interface RoomMember {
+  id: string;
+  displayName: string;
+  role: MemberRole;
+  hasVoted: boolean;
+  vote: string | null;
+}
+
+export interface RoomStory {
+  id: string;
+  title: string;
+  description: string | null;
+  finalEstimate: string | null;
+  status: "estimating" | "estimated" | "skipped";
+}
+
+export interface RoomState {
+  id: string;
+  code: string;
+  name: string;
+  version: number;
+  currentUserId: string;
+  currentMemberId: string;
+  currentRole: MemberRole;
+  deck: string[];
+  round: { id: string; status: RoundStatus; startedAt: string } | null;
+  story: RoomStory | null;
+  members: RoomMember[];
+}

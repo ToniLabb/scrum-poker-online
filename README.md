@@ -1,0 +1,35 @@
+# RevealAce
+
+Planning Poker online para equipos Scrum. Permite crear salas sin registro visible, votar en secreto y revelar las estimaciones en tiempo real.
+
+## Stack
+
+- Next.js, React y TypeScript
+- Tailwind CSS y componentes estilo shadcn/ui
+- Supabase: PostgreSQL, Anonymous Auth, RLS y Realtime
+
+## Desarrollo local
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+Configura estas variables en `.env`:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+```
+
+Activa **Anonymous Sign-Ins** en Supabase y ejecuta, en orden, los archivos de `supabase/migrations/` desde el SQL Editor.
+
+## Comprobaciones
+
+```bash
+npm run check
+npm run build
+```
+
+Incluye votación libre, tickets opcionales, roles, revelado simultáneo, estadísticas, temas claro/oscuro y una interfaz inspirada en una mesa de póker.
