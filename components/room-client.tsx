@@ -223,15 +223,17 @@ export function RoomClient({ code }: { code: string }) {
 
       <div className="mx-auto grid max-w-[1500px] gap-5 px-4 py-5 sm:px-7 lg:grid-cols-[minmax(0,1fr)_300px]">
         <section className="min-w-0">
-          <Card className="relative min-h-[680px] overflow-hidden border-emerald-400/15 bg-[#071411]/75 p-4 sm:p-7">
+          <Card className="poker-room relative min-h-[680px] overflow-hidden border-emerald-400/20 bg-[#071411] p-4 text-slate-100 sm:p-7">
             <div className="absolute top-1/4 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-emerald-400/8 blur-[100px]" />
             <div className="relative flex min-h-[630px] flex-col">
               <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-sm text-slate-400">
+                <div className="flex items-center gap-2 text-sm text-emerald-100/70">
                   <Users className="size-4 text-emerald-400" />
                   {room.members.length} en la mesa
                 </div>
-                <Badge>{room.story ? "Ticket activo" : "Votación libre"}</Badge>
+                <Badge className="border-white/15 bg-white/10 text-slate-100">
+                  {room.story ? "Ticket activo" : "Votación libre"}
+                </Badge>
               </div>
 
               {room.round ? (
@@ -240,13 +242,13 @@ export function RoomClient({ code }: { code: string }) {
                     <div className="absolute inset-[12%_8%] rounded-[50%] border-[10px] border-[#281d16] bg-[radial-gradient(circle_at_50%_35%,#17684c,#0b3b2d_72%)] shadow-[inset_0_0_0_2px_rgba(255,255,255,.11),inset_0_0_70px_rgba(0,0,0,.45),0_30px_70px_rgba(0,0,0,.45)]">
                       <div className="absolute inset-5 rounded-[50%] border border-emerald-200/10" />
                       <div className="absolute inset-0 flex flex-col items-center justify-center px-[18%] text-center">
-                        <span className="text-[10px] font-bold tracking-[.25em] text-emerald-200/50 uppercase">
+                        <span className="text-[10px] font-bold tracking-[.25em] text-emerald-100/75 uppercase">
                           {room.round.status === "revealed" ? "Resultados" : "Sobre la mesa"}
                         </span>
                         <h1 className="mt-2 max-w-md text-xl font-bold tracking-tight text-white sm:text-3xl">
                           {room.story?.title || "Votación libre"}
                         </h1>
-                        <p className="mt-2 text-xs text-emerald-100/55">
+                        <p className="mt-2 text-xs text-emerald-50/75">
                           {votedCount} de {votersCount} han votado
                         </p>
                         {room.round.status === "revealed" && (
@@ -280,7 +282,7 @@ export function RoomClient({ code }: { code: string }) {
                           "group grid h-20 w-14 place-items-center rounded-xl border text-xl font-black transition-all sm:h-24 sm:w-16",
                           selectedVote === card
                             ? "-translate-y-3 rotate-[-2deg] border-emerald-200 bg-emerald-300 text-slate-950 shadow-xl shadow-emerald-400/25"
-                            : "border-white/14 bg-slate-900/90 hover:-translate-y-2 hover:border-emerald-400/60 hover:bg-slate-800",
+                            : "border-white/20 bg-slate-900 text-slate-100 hover:-translate-y-2 hover:border-emerald-300/70 hover:bg-slate-800",
                           !canVote && "cursor-not-allowed opacity-45",
                         )}
                       >
@@ -410,7 +412,7 @@ function PokerSeat({
           "grid h-14 w-10 place-items-center rounded-lg border text-lg font-black shadow-lg transition-all",
           member.hasVoted
             ? "border-emerald-200/50 bg-emerald-300 text-slate-950"
-            : "border-white/15 bg-slate-900 text-slate-600",
+            : "border-white/25 bg-[#111a2e] text-slate-300",
         )}
       >
         {revealed && member.vote ? (

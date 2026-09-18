@@ -60,8 +60,8 @@ export function HomeClient() {
 
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pt-12 pb-20 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pt-24 lg:pb-28">
         <div>
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/8 px-3 py-1.5 text-sm text-emerald-300">
-            <Sparkles className="size-4" /> Planning poker sin fricción
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3.5 py-2 text-sm font-semibold text-[var(--accent-strong)]">
+            <Sparkles className="size-4" strokeWidth={2.4} /> Planning poker sin fricción
           </div>
           <h1 className="max-w-3xl text-5xl leading-[.98] font-black tracking-[-.045em] sm:text-6xl lg:text-7xl">
             Estimad juntos.
@@ -76,7 +76,9 @@ export function HomeClient() {
           <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-300">
             {["Sin cuentas", "Votos privados", "Móvil y escritorio"].map((item) => (
               <span className="flex items-center gap-2" key={item}>
-                <Check className="size-4 text-emerald-400" />
+                <span className="grid size-5 place-items-center rounded-full bg-[var(--accent-soft)] text-[var(--accent-strong)]">
+                  <Check className="size-3.5" strokeWidth={2.8} />
+                </span>
                 {item}
               </span>
             ))}
@@ -131,7 +133,7 @@ export function HomeClient() {
         </Card>
       </section>
 
-      <section className="border-y border-white/7 bg-black/10">
+      <section className="border-y border-[var(--border)] bg-[var(--feature-band)]">
         <div className="mx-auto grid max-w-7xl gap-px px-6 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-10">
           {[
             [Link2, "Comparte", "Una URL y todo el equipo dentro."],
@@ -142,7 +144,9 @@ export function HomeClient() {
             const FeatureIcon = Icon as typeof Link2;
             return (
               <div className="p-5" key={String(title)}>
-                <FeatureIcon className="mb-4 size-5 text-emerald-400" />
+                <span className="mb-4 grid size-11 place-items-center rounded-xl border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-strong)] shadow-sm">
+                  <FeatureIcon className="size-5" strokeWidth={2.4} />
+                </span>
                 <h3 className="font-semibold">{String(title)}</h3>
                 <p className="mt-1 text-sm leading-6 text-slate-500">{String(body)}</p>
               </div>

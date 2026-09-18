@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "RevealAce — Planning Poker sin fricción",
+  title: "PokerScrum — Planning Poker sin fricción",
   description: "Crea una sala, comparte el enlace y estima historias con tu equipo en tiempo real.",
+  applicationName: "PokerScrum",
 };
 
 const themeScript = `

@@ -1,4 +1,6 @@
-# RevealAce
+# PokerScrum
+
+![PokerScrum — Planning Poker made simple](./public/brand/readme-hero.png)
 
 Planning Poker online para equipos Scrum. Permite crear salas sin registro visible, votar en secreto y revelar las estimaciones en tiempo real.
 
