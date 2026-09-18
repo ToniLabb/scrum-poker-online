@@ -1,19 +1,22 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
+import { routing, type Locale } from "@/i18n/routing";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const languages = {
-    es: `${siteUrl}/es`,
-    en: siteUrl,
-    "x-default": siteUrl,
-  };
+  const urlFor = (locale: Locale, path = "") => `${siteUrl}${locale === "en" ? "" : `/${locale}`}${path}`;
+  const entries: MetadataRoute.Sitemap = [];
 
-  return [
-    { url: siteUrl, changeFrequency: "weekly" as const, priority: 1, alternates: { languages } },
-    { url: `${siteUrl}/es`, changeFrequency: "weekly" as const, priority: 1, alternates: { languages } },
-    { url: `${siteUrl}/privacy`, changeFrequency: "yearly" as const, priority: 0.2 },
-    { url: `${siteUrl}/cookies`, changeFrequency: "yearly" as const, priority: 0.2 },
-    { url: `${siteUrl}/es/privacy`, changeFrequency: "yearly" as const, priority: 0.2 },
-    { url: `${siteUrl}/es/cookies`, changeFrequency: "yearly" as const, priority: 0.2 },
-  ];
+  for (const path of ["", "/privacy", "/cookies"] as const) {
+    const languages = Object.fromEntries(routing.locales.map((locale) => [locale, urlFor(locale, path)]));
+    languages["x-default"] = urlFor("en", path);
+    for (const locale of routing.locales) {
+      entries.push({
+        url: urlFor(locale, path),
+        changeFrequency: path ? "yearly" : "weekly",
+        priority: path ? 0.2 : 1,
+        alternates: { languages },
+      });
+    }
+  }
+  return entries;
 }

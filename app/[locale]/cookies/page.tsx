@@ -3,7 +3,15 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LegalPage } from "@/components/legal-page";
 import type { Locale } from "@/i18n/routing";
 
-export const metadata: Metadata = { title: "Cookie policy" };
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "CookiePolicy" });
+  return { title: t("title") };
+}
 
 export default async function CookiesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

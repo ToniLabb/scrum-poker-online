@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowRight, Check, Clock3, Link2, ShieldCheck, Sparkles, Users } from "lucide-react";
+import { ArrowRight, Check, Clock3, Coffee, Link2, ShieldCheck, Sparkles, Users } from "lucide-react";
 import { ensureAnonymousSession } from "@/lib/auth";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -89,10 +89,10 @@ export function HomeClient() {
             aria-hidden="true"
             className="pointer-events-none absolute -top-16 left-1/2 z-0 flex -translate-x-1/2 items-end"
           >
-            {["3", "5", "8", "13", "21"].map((value, index) => (
+            {["3", "5", "coffee", "13", "21"].map((value, index) => (
               <span
                 className={`-mx-1 grid h-20 w-14 place-items-center rounded-t-xl border border-[var(--border)] text-lg font-black shadow-lg ${
-                  value === "8"
+                  value === "coffee"
                     ? "z-10 -translate-y-2 bg-indigo-500 text-white"
                     : "bg-[var(--panel)] text-[var(--foreground)]"
                 }`}
@@ -101,7 +101,7 @@ export function HomeClient() {
                   transform: `rotate(${(index - 2) * 8}deg) translateY(${Math.abs(index - 2) * 4}px)`,
                 }}
               >
-                {value}
+                {value === "coffee" ? <Coffee className="size-6" strokeWidth={2.5} /> : value}
               </span>
             ))}
           </div>

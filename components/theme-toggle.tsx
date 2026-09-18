@@ -7,20 +7,29 @@ import { Button } from "@/components/ui/button";
 
 type Theme = "dark" | "light";
 
+function persistTheme(theme: Theme) {
+  localStorage.setItem("reveal-theme", theme);
+  document.cookie = `scrum-poker-theme=${theme}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
+}
+
 export function ThemeToggle() {
   const locale = useLocale();
   const [theme, setTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem("reveal-theme");
+    const serverTheme = document.documentElement.dataset.theme;
     const active: Theme =
       saved === "light" || saved === "dark"
         ? saved
-        : window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
+        : serverTheme === "light" || serverTheme === "dark"
+          ? serverTheme
+          : window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
     document.documentElement.dataset.theme = active;
     document.documentElement.style.colorScheme = active;
+    persistTheme(active);
     const timeout = window.setTimeout(() => setTheme(active), 0);
     return () => window.clearTimeout(timeout);
   }, [locale]);
@@ -29,7 +38,7 @@ export function ThemeToggle() {
     const next: Theme = theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = next;
     document.documentElement.style.colorScheme = next;
-    localStorage.setItem("reveal-theme", next);
+    persistTheme(next);
     setTheme(next);
   }
 

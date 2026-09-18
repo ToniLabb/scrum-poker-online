@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { RoomClient } from "@/components/room-client";
 import type { Locale } from "@/i18n/routing";
 
@@ -9,8 +9,9 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "Room" });
   return {
-    title: locale === "es" ? "Sala de estimación" : "Estimation room",
+    title: t("joinTitle"),
     robots: { index: false, follow: false },
   };
 }

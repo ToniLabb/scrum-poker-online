@@ -9,6 +9,10 @@ import type { Locale } from "@/i18n/routing";
 const languages: Array<{ locale: Locale; flag: string; label: string }> = [
   { locale: "en", flag: "🇬🇧", label: "English" },
   { locale: "es", flag: "🇪🇸", label: "Español" },
+  { locale: "pt", flag: "🇵🇹", label: "Português" },
+  { locale: "de", flag: "🇩🇪", label: "Deutsch" },
+  { locale: "it", flag: "🇮🇹", label: "Italiano" },
+  { locale: "fr", flag: "🇫🇷", label: "Français" },
 ];
 
 export function LanguageSwitcher() {

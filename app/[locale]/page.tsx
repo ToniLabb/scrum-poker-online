@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { HomeClient } from "@/components/home-client";
 import { siteUrl } from "@/lib/site";
 import type { Locale } from "@/i18n/routing";
@@ -19,6 +19,44 @@ const seo = {
     ogTitle: "Free online ScrumPoker with no sign-up",
     ogDescription: "Create a free room, share the link and estimate with your team in real time.",
   },
+  pt: {
+    title: "ScrumPoker Online Grátis e Sem Registo | Planning Poker",
+    description:
+      "ScrumPoker online grátis e sem registo. Crie uma sala de Planning Poker, partilhe a ligação e revele estimativas em tempo real.",
+    ogTitle: "ScrumPoker online grátis e sem registo",
+    ogDescription: "Crie uma sala grátis, partilhe a ligação e estime com a sua equipa em tempo real.",
+  },
+  de: {
+    title: "ScrumPoker Online Kostenlos Ohne Anmeldung | Planning Poker",
+    description:
+      "Kostenloses Online-ScrumPoker ohne Anmeldung. Erstelle einen Planning-Poker-Raum, teile den Link und decke Schätzungen in Echtzeit auf.",
+    ogTitle: "Kostenloses Online-ScrumPoker ohne Anmeldung",
+    ogDescription: "Erstelle einen kostenlosen Raum und schätze mit deinem Team in Echtzeit.",
+  },
+  it: {
+    title: "ScrumPoker Online Gratis Senza Registrazione | Planning Poker",
+    description:
+      "ScrumPoker online gratis e senza registrazione. Crea una stanza di Planning Poker, condividi il link e rivela le stime in tempo reale.",
+    ogTitle: "ScrumPoker online gratis e senza registrazione",
+    ogDescription: "Crea una stanza gratuita e stima con il tuo team in tempo reale.",
+  },
+  fr: {
+    title: "ScrumPoker en Ligne Gratuit Sans Inscription | Planning Poker",
+    description:
+      "ScrumPoker en ligne gratuit et sans inscription. Créez une salle de Planning Poker, partagez le lien et révélez les estimations en temps réel.",
+    ogTitle: "ScrumPoker en ligne gratuit sans inscription",
+    ogDescription: "Créez une salle gratuite et estimez avec votre équipe en temps réel.",
+  },
+} as const;
+
+const localePaths = { en: "/", es: "/es", pt: "/pt", de: "/de", it: "/it", fr: "/fr" } as const;
+const openGraphLocales = {
+  en: "en_US",
+  es: "es_ES",
+  pt: "pt_PT",
+  de: "de_DE",
+  it: "it_IT",
+  fr: "fr_FR",
 } as const;
 
 export async function generateMetadata({
@@ -28,17 +66,17 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const content = seo[locale];
-  const pathname = locale === "en" ? "/" : "/es";
+  const pathname = localePaths[locale];
   return {
     title: { absolute: content.title },
     description: content.description,
     alternates: {
       canonical: pathname,
-      languages: { es: "/es", en: "/", "x-default": "/" },
+      languages: { ...localePaths, "x-default": "/" },
     },
     openGraph: {
       type: "website",
-      locale: locale === "es" ? "es_ES" : "en_US",
+      locale: openGraphLocales[locale],
       url: pathname,
       siteName: "ScrumPoker",
       title: content.ogTitle,
@@ -61,40 +99,61 @@ export async function generateMetadata({
   };
 }
 
-function getStructuredData(locale: Locale) {
-  const isSpanish = locale === "es";
+type FaqItem = { question: string; answer: string };
+
+function getStructuredData(locale: Locale, faqItems: FaqItem[], features: string[]) {
+  const pageUrl = `${siteUrl}${localePaths[locale] === "/" ? "" : localePaths[locale]}`;
   return {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: "ScrumPoker",
-    url: isSpanish ? `${siteUrl}/es` : siteUrl,
-    inLanguage: locale,
-    description: isSpanish
-      ? "ScrumPoker online gratis y sin registro para estimar en tiempo real."
-      : "Free online ScrumPoker with no sign-up for real-time estimation.",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    browserRequirements: "JavaScript and a modern web browser",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "EUR",
-    },
-    featureList: isSpanish
-      ? [
-          "Planning Poker en tiempo real",
-          "Votos secretos",
-          "Gratis y sin registro",
-          "Roles de votante y observador",
-        ]
-      : ["Real-time Planning Poker", "Private voting", "Free with no sign-up", "Voter and observer roles"],
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${pageUrl}#app`,
+        name: "ScrumPoker",
+        url: pageUrl,
+        inLanguage: locale,
+        description: seo[locale].description,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        browserRequirements: "JavaScript and a modern web browser",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "EUR",
+        },
+        featureList: features,
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        inLanguage: locale,
+        mainEntity: faqItems.map(({ question, answer }) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: answer,
+          },
+        })),
+      },
+    ],
   };
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const structuredData = getStructuredData(locale);
+  const t = await getTranslations("Home");
+  const faqItems = [1, 2, 3, 4, 5].map((number) => ({
+    question: t(`faq${number}Q`),
+    answer: t(`faq${number}A`),
+  }));
+  const structuredData = getStructuredData(locale, faqItems, [
+    t("featureShareBody"),
+    t("featureVoteBody"),
+    t("value1Title"),
+    t("value3Body"),
+  ]);
   return (
     <>
       <script
