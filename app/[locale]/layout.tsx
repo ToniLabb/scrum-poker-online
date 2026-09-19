@@ -7,6 +7,13 @@ import "../globals.css";
 import { routing } from "@/i18n/routing";
 import { siteName, siteUrl } from "@/lib/site";
 import { CookieConsent } from "@/components/cookie-consent";
+import { Manrope } from "next/font/google";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-manrope",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,7 +62,7 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head />
-      <body suppressHydrationWarning>
+      <body className={manrope.variable} suppressHydrationWarning>
         <NextIntlClientProvider messages={messages}>
           {children}
           <CookieConsent />
