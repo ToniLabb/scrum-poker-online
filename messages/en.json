@@ -126,6 +126,8 @@
     "featureRoles": "Voter and observer roles",
     "featureTickets": "Optional tickets or instant free voting",
     "featureAutoReveal": "Optional automatic reveal when everyone has voted",
+    "featureTimer": "Built-in synchronized round timer",
+    "featureHistory": "Estimation history for your session",
     "featureStats": "Average, mode, range and consensus results",
     "featureThemes": "Classic casino and minimal table themes",
     "featureResponsive": "Works on desktop, tablet and mobile",

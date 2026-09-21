@@ -124,6 +124,8 @@
     "featureRoles": "Rôles de votant et d’observateur",
     "featureTickets": "Tickets facultatifs ou vote libre immédiat",
     "featureAutoReveal": "Révélation automatique facultative après tous les votes",
+    "featureTimer": "Minuteur de tour intégré et synchronisé",
+    "featureHistory": "Historique des estimations de la session",
     "featureStats": "Résultats avec moyenne, mode, étendue et consensus",
     "featureThemes": "Thèmes de table casino classique et minimaliste",
     "featureResponsive": "Fonctionne sur ordinateur, tablette et mobile",

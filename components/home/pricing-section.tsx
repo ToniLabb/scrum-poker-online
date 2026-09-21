@@ -13,6 +13,8 @@ const FEATURES = [
   "featureRoles",
   "featureTickets",
   "featureAutoReveal",
+  "featureTimer",
+  "featureHistory",
   "featureStats",
   "featureThemes",
   "featureResponsive",

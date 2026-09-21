@@ -124,6 +124,8 @@
     "featureRoles": "Rollen für Abstimmende und Beobachtende",
     "featureTickets": "Optionale Tickets oder sofortige freie Abstimmung",
     "featureAutoReveal": "Optionales automatisches Aufdecken nach allen Stimmen",
+    "featureTimer": "Integrierter synchronisierter Rundentimer",
+    "featureHistory": "Schätzverlauf der Sitzung",
     "featureStats": "Ergebnisse mit Mittelwert, Modus, Spanne und Konsens",
     "featureThemes": "Klassisches Casino- und minimalistisches Tischdesign",
     "featureResponsive": "Für Desktop, Tablet und Mobilgeräte",
