@@ -44,6 +44,7 @@ export function RoomClient({ code }: { code: string }) {
           busy={busy}
           error={error}
           onVote={roomState.vote}
+          onAutoReveal={(enabled) => command({ action: "autoReveal", enabled })}
           onCommand={(action) => command({ action })}
         />
         <TicketPanel

@@ -185,6 +185,8 @@
     "yes": "Ja",
     "no": "Nein",
     "reveal": "Karten aufdecken",
+    "settings": "Raumeinstellungen",
+    "autoReveal": "Aufdecken, wenn alle abgestimmt haben",
     "voteAgain": "Erneut abstimmen",
     "tableReady": "Der Tisch ist bereit",
     "startFree": "Freie Abstimmung starten",

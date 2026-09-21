@@ -15,6 +15,7 @@ const actionSchema = z.discriminatedUnion("action", [
     description: z.string().trim().max(2000).optional(),
   }),
   z.object({ action: z.literal("reveal") }),
+  z.object({ action: z.literal("autoReveal"), enabled: z.boolean() }),
   z.object({ action: z.literal("reset") }),
   z.object({ action: z.literal("quick") }),
   z.object({ action: z.literal("heartbeat") }),
@@ -75,6 +76,12 @@ export async function POST(request: Request, context: Context) {
         break;
       case "reveal":
         result = await supabase.rpc("reveal_round", { room_code_input: code.toUpperCase() });
+        break;
+      case "autoReveal":
+        result = await supabase.rpc("set_auto_reveal", {
+          room_code_input: code.toUpperCase(),
+          enabled_input: body.enabled,
+        });
         break;
       case "reset":
         result = await supabase.rpc("reset_round", { room_code_input: code.toUpperCase() });

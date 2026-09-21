@@ -1,6 +1,7 @@
 "use client";
 
-import { Coffee, Eye, RotateCcw, Users } from "lucide-react";
+import { useState } from "react";
+import { Coffee, Eye, RotateCcw, Settings, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { RoomState } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -25,6 +26,7 @@ export function PokerTable({
   busy,
   error,
   onVote,
+  onAutoReveal,
   onCommand,
 }: {
   room: RoomState;
@@ -35,6 +37,7 @@ export function PokerTable({
   busy: boolean;
   error: string;
   onVote: (card: string) => Promise<void>;
+  onAutoReveal: (enabled: boolean) => Promise<unknown>;
   onCommand: (action: "reveal" | "reset" | "quick") => Promise<unknown>;
 }) {
   const t = useTranslations("Room");
@@ -49,9 +52,14 @@ export function PokerTable({
               <Users className="size-4 text-cyan-400" />
               {t("atTable", { count: room.members.length })}
             </div>
-            <Badge className="border-white/15 bg-white/10 text-slate-100">
-              {room.story ? t("activeTicket") : t("freeVote")}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Badge className="border-white/15 bg-white/10 text-slate-100">
+                {room.story ? t("activeTicket") : t("freeVote")}
+              </Badge>
+              {canFacilitate && (
+                <RoomSettings autoReveal={room.autoReveal} busy={busy} onAutoReveal={onAutoReveal} />
+              )}
+            </div>
           </div>
 
           {room.round ? (
@@ -157,7 +165,7 @@ function ActiveRound({
         ))}
       </div>
 
-      <div className="mt-7 flex flex-wrap justify-center gap-3">
+      <div className="mt-7 flex justify-center">
         {canFacilitate && round.status === "voting" && (
           <Button size="lg" onClick={() => void onCommand("reveal")} disabled={!stats.votedCount || busy}>
             <Eye className="size-4" /> {t("reveal")}
@@ -170,6 +178,55 @@ function ActiveRound({
         )}
       </div>
     </>
+  );
+}
+
+function RoomSettings({
+  autoReveal,
+  busy,
+  onAutoReveal,
+}: {
+  autoReveal: boolean;
+  busy: boolean;
+  onAutoReveal: (enabled: boolean) => Promise<unknown>;
+}) {
+  const t = useTranslations("Room");
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        aria-label={t("settings")}
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+        className={cn(
+          "flex size-8 items-center justify-center rounded-lg border transition-colors",
+          open
+            ? "border-white/70 bg-white/20 text-white"
+            : "border-white/40 bg-white/10 text-white hover:border-white/70 hover:bg-white/20",
+        )}
+      >
+        <Settings className="size-5 stroke-[2.4]" />
+      </button>
+      {open && (
+        <div className="absolute top-10 right-0 z-20 w-72 rounded-xl border border-white/15 bg-[#11172a] p-3 shadow-2xl shadow-black/50">
+          <p className="mb-2 px-1 text-xs font-bold tracking-wider text-slate-400 uppercase">
+            {t("settings")}
+          </p>
+          <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-300/30 hover:bg-white/10">
+            <input
+              type="checkbox"
+              checked={autoReveal}
+              disabled={busy}
+              onChange={(event) => void onAutoReveal(event.target.checked)}
+              className="size-5 shrink-0 accent-cyan-400"
+            />
+            <span>{t("autoReveal")}</span>
+          </label>
+        </div>
+      )}
+    </div>
   );
 }
 

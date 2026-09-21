@@ -185,6 +185,8 @@
     "yes": "Sì",
     "no": "No",
     "reveal": "Rivela le carte",
+    "settings": "Impostazioni della stanza",
+    "autoReveal": "Rivela quando tutti hanno votato",
     "voteAgain": "Vota di nuovo",
     "tableReady": "Il tavolo è pronto",
     "startFree": "Avvia voto libero",

@@ -10,6 +10,7 @@ export type RoomScreen = "loading" | "join" | "room" | "missing";
 export type RoomCommand =
   | { action: "join"; displayName: string; role: Extract<MemberRole, "voter" | "spectator"> }
   | { action: "story"; title: string }
+  | { action: "autoReveal"; enabled: boolean }
   | { action: "reveal" | "reset" | "quick" };
 
 const fallbackError = "Ha ocurrido un error";

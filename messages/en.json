@@ -185,6 +185,8 @@
     "yes": "Yes",
     "no": "No",
     "reveal": "Reveal cards",
+    "settings": "Room settings",
+    "autoReveal": "Reveal when everyone has voted",
     "voteAgain": "Vote again",
     "tableReady": "The table is ready",
     "startFree": "Start free voting",

@@ -185,6 +185,8 @@
     "yes": "Oui",
     "no": "Non",
     "reveal": "Révéler les cartes",
+    "settings": "Paramètres de la salle",
+    "autoReveal": "Révéler quand tout le monde a voté",
     "voteAgain": "Revoter",
     "tableReady": "La table est prête",
     "startFree": "Démarrer le vote libre",

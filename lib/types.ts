@@ -25,6 +25,7 @@ export interface RoomState {
   currentUserId: string;
   currentMemberId: string;
   currentRole: MemberRole;
+  autoReveal: boolean;
   deck: string[];
   round: { id: string; status: RoundStatus; startedAt: string } | null;
   story: RoomStory | null;
