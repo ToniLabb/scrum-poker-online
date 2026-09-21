@@ -290,13 +290,17 @@ section:hover > .cta-card-back {
 }
 
 .poker-card-back {
-  background-color: #4338ca;
+  background-color: var(--room-card-back, #4338ca);
   background-image:
     linear-gradient(45deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%),
     linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 25%, transparent 25%),
     linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.12) 75%),
     linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.12) 75%),
-    radial-gradient(circle at 50% 35%, #6366f1, #312e81 72%);
+    radial-gradient(
+      circle at 50% 35%,
+      var(--room-card-back-highlight, #6366f1),
+      var(--room-card-back, #312e81) 72%
+    );
   background-position:
     0 0,
     0 6px,
@@ -359,4 +363,162 @@ section:hover > .cta-card-back {
 [data-theme="light"] .bg-white\/7,
 [data-theme="light"] .bg-white\/8 {
   background-color: var(--subtle) !important;
+}
+
+/* Room themes are scoped to the game window, never the surrounding page. */
+.room-theme {
+  --room-panel: #151c32;
+  --room-panel-border: rgba(129, 140, 248, 0.25);
+  --room-glow: rgba(99, 102, 241, 0.16);
+  --room-felt-top: #17684c;
+  --room-felt-bottom: #0b3b2d;
+  --room-rail: #281d16;
+  --room-accent: #4f46e5;
+  --room-accent-hover: #6366f1;
+  --room-card-top: #ffffff;
+  --room-card-mid: #eef2ff;
+  --room-card-bottom: #c7d2fe;
+  --room-card-ink: #1e1b4b;
+  --room-card-border: #c7d2fe;
+  --room-card-selected: #67e8f9;
+  --room-card-back: #312e81;
+  --room-card-back-highlight: #6366f1;
+}
+
+.room-theme[data-room-theme="minimal"] {
+  --room-panel: #1e293b;
+  --room-panel-border: rgba(148, 163, 184, 0.2);
+  --room-glow: transparent;
+  --room-felt-top: transparent;
+  --room-felt-bottom: transparent;
+  --room-rail: transparent;
+  --room-accent: #334155;
+  --room-accent-hover: #475569;
+  --room-card-top: #ffffff;
+  --room-card-mid: #f8fafc;
+  --room-card-bottom: #e2e8f0;
+  --room-card-ink: #0f172a;
+  --room-card-border: #cbd5e1;
+  --room-card-selected: #38bdf8;
+  --room-card-back: #334155;
+  --room-card-back-highlight: #475569;
+}
+
+.room-theme .poker-room {
+  border-color: var(--room-panel-border);
+  background: var(--room-panel);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease;
+}
+
+:root[data-theme="light"] .room-theme .poker-room .text-slate-300,
+:root[data-theme="light"] .room-theme .poker-room .text-slate-400,
+:root:not([data-theme="dark"]) .room-theme .poker-room .text-slate-300,
+:root:not([data-theme="dark"]) .room-theme .poker-room .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+.room-theme .poker-room-glow {
+  background: var(--room-glow);
+}
+
+.room-theme .poker-table-surface {
+  border-color: var(--room-rail);
+  background: radial-gradient(circle at 50% 35%, var(--room-felt-top), var(--room-felt-bottom) 72%);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.11),
+    inset 0 0 70px rgba(0, 0, 0, 0.45),
+    0 30px 70px rgba(0, 0, 0, 0.45);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease;
+}
+
+.room-theme[data-room-theme="minimal"] .poker-room {
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18);
+}
+
+.room-theme[data-room-theme="minimal"] .poker-room-glow {
+  display: none;
+}
+
+.room-theme[data-room-theme="minimal"] .poker-table-surface {
+  inset: 15% 10%;
+  border: 1px solid rgba(165, 180, 252, 0.38);
+  border-radius: 1.25rem;
+  background: linear-gradient(145deg, #4338ca, #312e81);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 16px 32px rgba(30, 27, 75, 0.2);
+}
+
+.room-theme[data-room-theme="minimal"] .poker-table-surface > div:first-child {
+  display: none;
+}
+
+.room-theme .poker-vote-card,
+.room-theme .poker-player-card--revealed {
+  border-color: var(--room-card-border);
+  background: linear-gradient(145deg, var(--room-card-top), var(--room-card-mid), var(--room-card-bottom));
+  color: var(--room-card-ink);
+}
+
+.room-theme .poker-vote-card[aria-pressed="true"] {
+  border-color: var(--room-card-selected);
+  box-shadow:
+    0 18px 35px color-mix(in srgb, var(--room-card-selected) 42%, transparent),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+.room-theme .poker-vote-card:not(:disabled):hover {
+  border-color: var(--room-card-selected);
+  background: linear-gradient(145deg, var(--room-card-top), var(--room-card-bottom));
+}
+
+.room-theme[data-room-theme="minimal"] .poker-vote-card {
+  border-radius: 0.65rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.room-theme[data-room-theme="minimal"] .poker-vote-card:not(:disabled):hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.room-theme[data-room-theme="minimal"] .poker-vote-card[aria-pressed="true"] {
+  transform: translateY(-0.4rem);
+  box-shadow: 0 0 0 2px var(--room-card-selected);
+}
+
+.room-theme .poker-player-card--empty {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--room-panel) 70%, #334155), var(--room-panel));
+}
+
+.room-theme .poker-primary-action {
+  background: var(--room-accent);
+  color: white;
+}
+
+.room-theme .poker-primary-action:hover:not(:disabled) {
+  background: var(--room-accent-hover);
+}
+
+.room-theme .ticket-panel {
+  border-color: var(--room-panel-border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+}
+
+.theme-swatch {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.theme-swatch--casino {
+  background: radial-gradient(ellipse at center, #17684c 0 47%, #281d16 49% 58%, #0b1020 60%);
+}
+
+.theme-swatch--minimal {
+  background: linear-gradient(145deg, #f8fafc 0 18%, #4338ca 19% 58%, #1e293b 59%);
 }

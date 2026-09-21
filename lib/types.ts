@@ -1,5 +1,6 @@
 export type MemberRole = "host" | "moderator" | "voter" | "spectator";
 export type RoundStatus = "voting" | "revealed" | "closed";
+export type RoomTheme = "casino" | "minimal";
 
 export interface RoomMember {
   id: string;

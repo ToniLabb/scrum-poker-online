@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Coffee, Eye, RotateCcw, Settings, Users } from "lucide-react";
 import { useTranslations } from "next-intl";
-import type { RoomState } from "@/lib/types";
+import type { RoomState, RoomTheme } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -25,8 +25,10 @@ export function PokerTable({
   canFacilitate,
   busy,
   error,
+  theme,
   onVote,
   onAutoReveal,
+  onThemeChange,
   onCommand,
 }: {
   room: RoomState;
@@ -36,16 +38,18 @@ export function PokerTable({
   canFacilitate: boolean;
   busy: boolean;
   error: string;
+  theme: RoomTheme;
   onVote: (card: string) => Promise<void>;
   onAutoReveal: (enabled: boolean) => Promise<unknown>;
+  onThemeChange: (theme: RoomTheme) => void;
   onCommand: (action: "reveal" | "reset" | "quick") => Promise<unknown>;
 }) {
   const t = useTranslations("Room");
 
   return (
-    <section className="min-w-0">
-      <Card className="poker-room relative min-h-[680px] overflow-hidden border-indigo-400/20 bg-[#0b1020] p-4 text-slate-100 sm:p-7">
-        <div className="absolute top-1/4 left-1/2 size-[520px] -translate-x-1/2 rounded-full bg-indigo-500/10 blur-[100px]" />
+    <section className="room-theme min-w-0" data-room-theme={theme}>
+      <Card className="poker-room relative min-h-[680px] overflow-hidden p-4 text-slate-100 sm:p-7">
+        <div className="poker-room-glow absolute top-1/4 left-1/2 size-[520px] -translate-x-1/2 rounded-full blur-[100px]" />
         <div className="relative flex min-h-[630px] flex-col">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-sm text-cyan-100/75">
@@ -56,9 +60,14 @@ export function PokerTable({
               <Badge className="border-white/15 bg-white/10 text-slate-100">
                 {room.story ? t("activeTicket") : t("freeVote")}
               </Badge>
-              {canFacilitate && (
-                <RoomSettings autoReveal={room.autoReveal} busy={busy} onAutoReveal={onAutoReveal} />
-              )}
+              <RoomSettings
+                autoReveal={room.autoReveal}
+                busy={busy}
+                canFacilitate={canFacilitate}
+                theme={theme}
+                onAutoReveal={onAutoReveal}
+                onThemeChange={onThemeChange}
+              />
             </div>
           </div>
 
@@ -78,7 +87,7 @@ export function PokerTable({
             <div className="m-auto text-center">
               <h1 className="text-3xl font-bold">{t("tableReady")}</h1>
               {canFacilitate ? (
-                <Button className="mt-5" onClick={() => void onCommand("quick")}>
+                <Button className="poker-primary-action mt-5" onClick={() => void onCommand("quick")}>
                   {t("startFree")}
                 </Button>
               ) : (
@@ -121,7 +130,7 @@ function ActiveRound({
     <>
       <ParticipantRail members={visibleMembers} revealed={revealed} />
       <div className="relative mx-auto mt-5 h-[260px] w-full max-w-[900px] sm:mt-9 sm:h-[440px]">
-        <div className="absolute inset-[10%_2%] rounded-[50%] border-[8px] border-[#281d16] bg-[radial-gradient(circle_at_50%_35%,#17684c,#0b3b2d_72%)] shadow-[inset_0_0_0_2px_rgba(255,255,255,.11),inset_0_0_70px_rgba(0,0,0,.45),0_30px_70px_rgba(0,0,0,.45)] sm:inset-[13%_8%] sm:border-[10px]">
+        <div className="poker-table-surface absolute inset-[10%_2%] rounded-[50%] border-[8px] sm:inset-[13%_8%] sm:border-[10px]">
           <div className="absolute inset-5 rounded-[50%] border border-white/12" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-[18%] text-center">
             <span className="text-[10px] font-bold tracking-[.25em] text-cyan-100/80 uppercase">
@@ -167,12 +176,22 @@ function ActiveRound({
 
       <div className="mt-7 flex justify-center">
         {canFacilitate && round.status === "voting" && (
-          <Button size="lg" onClick={() => void onCommand("reveal")} disabled={!stats.votedCount || busy}>
+          <Button
+            className="poker-primary-action"
+            size="lg"
+            onClick={() => void onCommand("reveal")}
+            disabled={!stats.votedCount || busy}
+          >
             <Eye className="size-4" /> {t("reveal")}
           </Button>
         )}
         {canFacilitate && revealed && (
-          <Button size="lg" onClick={() => void onCommand("reset")} disabled={busy}>
+          <Button
+            className="poker-primary-action"
+            size="lg"
+            onClick={() => void onCommand("reset")}
+            disabled={busy}
+          >
             <RotateCcw className="size-4" /> {t("voteAgain")}
           </Button>
         )}
@@ -184,11 +203,17 @@ function ActiveRound({
 function RoomSettings({
   autoReveal,
   busy,
+  canFacilitate,
+  theme,
   onAutoReveal,
+  onThemeChange,
 }: {
   autoReveal: boolean;
   busy: boolean;
+  canFacilitate: boolean;
+  theme: RoomTheme;
   onAutoReveal: (enabled: boolean) => Promise<unknown>;
+  onThemeChange: (theme: RoomTheme) => void;
 }) {
   const t = useTranslations("Room");
   const [open, setOpen] = useState(false);
@@ -214,16 +239,43 @@ function RoomSettings({
           <p className="mb-2 px-1 text-xs font-bold tracking-wider text-slate-400 uppercase">
             {t("settings")}
           </p>
-          <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-300/30 hover:bg-white/10">
-            <input
-              type="checkbox"
-              checked={autoReveal}
-              disabled={busy}
-              onChange={(event) => void onAutoReveal(event.target.checked)}
-              className="size-5 shrink-0 accent-cyan-400"
-            />
-            <span>{t("autoReveal")}</span>
-          </label>
+          {canFacilitate && (
+            <>
+              <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-white/10 bg-white/5 p-3 text-sm font-medium text-slate-100 transition-colors hover:border-cyan-300/30 hover:bg-white/10">
+                <input
+                  type="checkbox"
+                  checked={autoReveal}
+                  disabled={busy}
+                  onChange={(event) => void onAutoReveal(event.target.checked)}
+                  className="size-5 shrink-0 accent-cyan-400"
+                />
+                <span>{t("autoReveal")}</span>
+              </label>
+              <div className="my-3 h-px bg-white/10" />
+            </>
+          )}
+          <p className="mb-2 px-1 text-xs font-bold tracking-wider text-slate-400 uppercase">
+            {t("appearance")}
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {(["casino", "minimal"] as const).map((option) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={theme === option}
+                onClick={() => onThemeChange(option)}
+                className={cn(
+                  "rounded-lg border p-2 text-left text-xs font-semibold transition-colors",
+                  theme === option
+                    ? "border-white/70 bg-white/15 text-white"
+                    : "border-white/10 bg-white/5 text-slate-300 hover:border-white/30 hover:text-white",
+                )}
+              >
+                <span className={cn("theme-swatch mb-2 block h-8 rounded-md", `theme-swatch--${option}`)} />
+                {t(`theme${option[0].toUpperCase()}${option.slice(1)}`)}
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>
@@ -249,7 +301,7 @@ function VoteCard({
       type="button"
       onClick={() => void onVote(card)}
       className={cn(
-        "group relative flex h-20 w-14 items-center justify-center overflow-hidden rounded-[14px] border text-xl font-black transition-transform duration-150 ease-out will-change-transform sm:h-24 sm:w-16 sm:text-2xl",
+        "poker-vote-card group relative flex h-20 w-14 items-center justify-center overflow-hidden rounded-[14px] border text-xl font-black transition-transform duration-150 ease-out will-change-transform sm:h-24 sm:w-16 sm:text-2xl",
         selected
           ? "-translate-y-3 scale-105 rotate-[-2deg] border-cyan-200 bg-gradient-to-br from-cyan-100 via-white to-indigo-200 text-indigo-950 shadow-[0_18px_35px_rgba(34,211,238,.32),inset_0_0_0_2px_rgba(255,255,255,.8)]"
           : "border-indigo-200/80 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_22px_rgba(0,0,0,.28),inset_0_0_0_1px_rgba(255,255,255,.9)] hover:-translate-y-2 hover:border-cyan-200 hover:from-white hover:to-cyan-100 hover:shadow-[0_16px_30px_rgba(99,102,241,.3)] active:scale-95",
@@ -320,12 +372,12 @@ function PlayerCard({ member, revealed }: { member: RoomState["members"][number]
   return (
     <div
       className={cn(
-        "relative grid h-16 w-11 place-items-center overflow-hidden rounded-[9px] border text-lg font-black shadow-xl transition-all",
+        "poker-player-card relative grid h-16 w-11 place-items-center overflow-hidden rounded-[9px] border text-lg font-black shadow-xl transition-all",
         revealed && member.vote
-          ? "border-white/90 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_24px_rgba(0,0,0,.35)]"
+          ? "poker-player-card--revealed border-white/90 bg-gradient-to-br from-white via-indigo-50 to-indigo-200 text-indigo-950 shadow-[0_10px_24px_rgba(0,0,0,.35)]"
           : member.hasVoted
-            ? "poker-card-back border-indigo-200/80 text-white shadow-[0_10px_24px_rgba(49,46,129,.55)]"
-            : "border-white/25 bg-gradient-to-br from-[#1b2540] to-[#0f172a] text-slate-300",
+            ? "poker-card-back poker-player-card--hidden border-indigo-200/80 text-white shadow-[0_10px_24px_rgba(49,46,129,.55)]"
+            : "poker-player-card--empty border-white/25 bg-gradient-to-br from-[#1b2540] to-[#0f172a] text-slate-300",
       )}
     >
       {revealed && member.vote ? (

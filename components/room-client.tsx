@@ -1,16 +1,32 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { useRoom } from "@/hooks/use-room";
 import { JoinRoom, LoadingRoom, MissingRoom } from "@/components/room/room-states";
 import { PokerTable } from "@/components/room/poker-table";
 import { RoomHeader } from "@/components/room/room-header";
 import { TicketPanel } from "@/components/room/ticket-panel";
+import type { RoomTheme } from "@/lib/types";
 
 export function RoomClient({ code }: { code: string }) {
   const router = useRouter();
   const roomState = useRoom(code);
   const { screen, room, busy, error, command } = roomState;
+  const [roomTheme, setRoomTheme] = useState<RoomTheme>("casino");
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("scrum-poker-room-theme");
+    if (["casino", "minimal"].includes(savedTheme ?? "")) {
+      const timeout = window.setTimeout(() => setRoomTheme(savedTheme as RoomTheme), 0);
+      return () => window.clearTimeout(timeout);
+    }
+  }, []);
+
+  const changeRoomTheme = (theme: RoomTheme) => {
+    setRoomTheme(theme);
+    localStorage.setItem("scrum-poker-room-theme", theme);
+  };
   const goHome = () => router.push("/");
   const leaveRoom = async () => {
     await roomState.leave();
@@ -43,8 +59,10 @@ export function RoomClient({ code }: { code: string }) {
           canFacilitate={roomState.canFacilitate}
           busy={busy}
           error={error}
+          theme={roomTheme}
           onVote={roomState.vote}
           onAutoReveal={(enabled) => command({ action: "autoReveal", enabled })}
+          onThemeChange={changeRoomTheme}
           onCommand={(action) => command({ action })}
         />
         <TicketPanel
