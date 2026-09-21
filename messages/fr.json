@@ -24,6 +24,12 @@
     "orJoin": "ou rejoindre",
     "roomCode": "Code de la salle",
     "join": "Rejoindre",
+    "estimationMethod": "Méthode d’estimation",
+    "deck_fibonacci": "Fibonacci (Recommandé)",
+    "deck_modified_fibonacci": "Fibonacci modifié",
+    "deck_tshirt": "Tailles de T-shirt",
+    "deck_powers_of_two": "Puissances de 2",
+    "deck_linear": "Linéaire 1–10",
     "featureShare": "Partagez",
     "featureShareBody": "Un lien suffit pour réunir toute l'équipe.",
     "featureVote": "Votez",
@@ -94,7 +100,13 @@
     "resourceStory": "Story Points expliqués",
     "resourceStoryBody": "Relative sizing, Fibonacci meaning, velocity and common mistakes.",
     "resourceAgile": "Techniques d’estimation agile",
-    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more."
+    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more.",
+    "scalesEyebrow": "Choisissez votre échelle d’estimation",
+    "scalesTitle": "Cinq decks, une salle partagée",
+    "scalesBody": "Utilisez Fibonacci, Fibonacci modifié, les tailles de T-shirt, les puissances de 2 ou Linéaire 1–10. Toute la salle utilise le même deck.",
+    "scalesLink": "Comparer toutes les échelles",
+    "resourceScales": "Échelles d’estimation",
+    "resourceScalesBody": "Comparez cinq decks et choisissez le bon niveau de précision."
   },
   "Footer": {
     "legalNavigation": "Informations légales",
@@ -104,7 +116,8 @@
     "resourcesNavigation": "Guides d’estimation",
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
-    "agileEstimation": "Estimation agile"
+    "agileEstimation": "Estimation agile",
+    "estimationScales": "Échelles d’estimation"
   },
   "Cookies": {
     "title": "Vos choix de confidentialité",
@@ -180,6 +193,13 @@
     "onTable": "Sur la table",
     "voted": "{current} sur {total} ont voté",
     "average": "Moyenne",
+    "mode": "Mode",
+    "spread": "Étendue",
+    "deck_fibonacci": "Fibonacci",
+    "deck_modified_fibonacci": "Fibonacci modifié",
+    "deck_tshirt": "Tailles de T-shirt",
+    "deck_powers_of_two": "Puissances de 2",
+    "deck_linear": "Linéaire 1–10",
     "votes": "Votes",
     "consensus": "Consensus",
     "yes": "Oui",

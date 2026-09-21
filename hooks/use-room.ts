@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ensureAnonymousSession } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/browser";
 import type { MemberRole, RoomState } from "@/lib/types";
+import { isSpecialCard } from "@/lib/estimation-decks";
 
 export type RoomScreen = "loading" | "join" | "room" | "missing";
 export type RoomCommand =
@@ -207,14 +208,33 @@ export function useRoom(code: string) {
   const stats = useMemo(() => {
     const votes =
       room?.members.map((member) => member.vote).filter((value): value is string => Boolean(value)) ?? [];
-    const numericVotes = votes.map(Number).filter(Number.isFinite);
+    const estimations = votes.filter((value) => !isSpecialCard(value));
+    const numericVotes = estimations.map(Number).filter(Number.isFinite);
+    const frequencies = estimations.reduce<Record<string, number>>((counts, value) => {
+      counts[value] = (counts[value] ?? 0) + 1;
+      return counts;
+    }, {});
+    const highestFrequency = Math.max(0, ...Object.values(frequencies));
+    const modes = Object.entries(frequencies)
+      .filter(([, count]) => count === highestFrequency)
+      .map(([value]) => value);
+    const ordinalValues = room?.deck.filter((value) => !isSpecialCard(value)) ?? [];
+    const indexes = estimations.map((value) => ordinalValues.indexOf(value)).filter((value) => value >= 0);
     return {
       revealedVotes: votes,
-      average: numericVotes.length
-        ? (numericVotes.reduce((total, value) => total + value, 0) / numericVotes.length)
-            .toFixed(1)
-            .replace(".0", "")
-        : "—",
+      average:
+        room?.estimationMethod !== "tshirt" && numericVotes.length
+          ? (numericVotes.reduce((total, value) => total + value, 0) / numericVotes.length)
+              .toFixed(1)
+              .replace(".0", "")
+          : null,
+      mode: modes.length === 1 ? modes[0] : "—",
+      spread:
+        indexes.length > 1
+          ? `${ordinalValues[Math.min(...indexes)]}–${ordinalValues[Math.max(...indexes)]}`
+          : indexes.length === 1
+            ? ordinalValues[indexes[0]]
+            : "—",
       consensus: votes.length > 1 && new Set(votes).size === 1,
       votedCount: room?.members.filter((member) => member.hasVoted).length ?? 0,
       votersCount: room?.members.filter((member) => member.role !== "spectator").length ?? 0,

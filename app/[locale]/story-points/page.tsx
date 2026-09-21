@@ -84,6 +84,11 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
           { href: "/", label: t("relatedHome"), description: t("relatedHomeBody") },
           { href: "/planning-poker", label: t("relatedPlanning"), description: t("relatedPlanningBody") },
           { href: "/agile-estimation", label: t("relatedAgile"), description: t("relatedAgileBody") },
+          {
+            href: "/estimation-scales",
+            label: "Story Point scales",
+            description: "Choose between Fibonacci, T-Shirt Sizes and other relative scales.",
+          },
         ]}
 
         finalCtaTitle={t("finalCtaTitle")}

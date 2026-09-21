@@ -1,3 +1,5 @@
+import type { EstimationMethod } from "@/lib/estimation-decks";
+
 export type MemberRole = "host" | "moderator" | "voter" | "spectator";
 export type RoundStatus = "voting" | "revealed" | "closed";
 export type RoomTheme = "casino" | "minimal";
@@ -27,6 +29,7 @@ export interface RoomState {
   currentMemberId: string;
   currentRole: MemberRole;
   autoReveal: boolean;
+  estimationMethod: EstimationMethod;
   deck: string[];
   round: { id: string; status: RoundStatus; startedAt: string } | null;
   story: RoomStory | null;

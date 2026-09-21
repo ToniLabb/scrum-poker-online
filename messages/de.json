@@ -24,6 +24,12 @@
     "orJoin": "oder beitreten",
     "roomCode": "Raumcode",
     "join": "Beitreten",
+    "estimationMethod": "Schätzmethode",
+    "deck_fibonacci": "Fibonacci (Empfohlen)",
+    "deck_modified_fibonacci": "Modifiziertes Fibonacci",
+    "deck_tshirt": "T-Shirt-Größen",
+    "deck_powers_of_two": "Zweierpotenzen",
+    "deck_linear": "Linear 1–10",
     "featureShare": "Teilen",
     "featureShareBody": "Ein Link bringt das ganze Team zusammen.",
     "featureVote": "Abstimmen",
@@ -94,7 +100,13 @@
     "resourceStory": "Story Points erklärt",
     "resourceStoryBody": "Relative sizing, Fibonacci meaning, velocity and common mistakes.",
     "resourceAgile": "Agile Schätztechniken",
-    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more."
+    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more.",
+    "scalesEyebrow": "Schätzskala auswählen",
+    "scalesTitle": "Fünf Decks, ein gemeinsamer Raum",
+    "scalesBody": "Nutze Fibonacci, modifiziertes Fibonacci, T-Shirt-Größen, Zweierpotenzen oder Linear 1–10. Der ganze Raum nutzt dasselbe Deck.",
+    "scalesLink": "Alle Schätzskalen vergleichen",
+    "resourceScales": "Schätzskalen",
+    "resourceScalesBody": "Vergleiche fünf Decks und wähle die passende Genauigkeit."
   },
   "Footer": {
     "legalNavigation": "Rechtliche Informationen",
@@ -104,7 +116,8 @@
     "resourcesNavigation": "Schätz-Leitfäden",
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
-    "agileEstimation": "Agile Schätzung"
+    "agileEstimation": "Agile Schätzung",
+    "estimationScales": "Schätzskalen"
   },
   "Cookies": {
     "title": "Deine Datenschutzeinstellungen",
@@ -180,6 +193,13 @@
     "onTable": "Auf dem Tisch",
     "voted": "{current} von {total} haben abgestimmt",
     "average": "Mittelwert",
+    "mode": "Modalwert",
+    "spread": "Spanne",
+    "deck_fibonacci": "Fibonacci",
+    "deck_modified_fibonacci": "Modifiziertes Fibonacci",
+    "deck_tshirt": "T-Shirt-Größen",
+    "deck_powers_of_two": "Zweierpotenzen",
+    "deck_linear": "Linear 1–10",
     "votes": "Stimmen",
     "consensus": "Konsens",
     "yes": "Ja",

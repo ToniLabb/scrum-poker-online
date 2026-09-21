@@ -84,6 +84,11 @@ export default async function Page({ params }: { params: Promise<{ locale: Local
           { href: "/", label: t("relatedHome"), description: t("relatedHomeBody") },
           { href: "/planning-poker", label: t("relatedPlanning"), description: t("relatedPlanningBody") },
           { href: "/story-points", label: t("relatedStoryPoints"), description: t("relatedStoryPointsBody") },
+          {
+            href: "/estimation-scales",
+            label: "Estimation scales",
+            description: "Compare the decks used inside each estimation technique.",
+          },
         ]}
 
         finalCtaTitle={t("finalCtaTitle")}

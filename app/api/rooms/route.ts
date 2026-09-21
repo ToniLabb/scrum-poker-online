@@ -1,9 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { ESTIMATION_METHODS } from "@/lib/estimation-decks";
 
 const createRoomSchema = z.object({
   displayName: z.string().trim().min(1).max(40),
+  estimationMethod: z.enum(ESTIMATION_METHODS).default("fibonacci"),
 });
 
 export async function POST(request: Request) {
@@ -16,6 +18,7 @@ export async function POST(request: Request) {
     const { data, error } = await supabase.rpc("create_room", {
       display_name_input: body.displayName,
       room_name_input: "Planning session",
+      estimation_method_input: body.estimationMethod,
     });
     if (error) throw error;
     return NextResponse.json({ code: data });

@@ -24,6 +24,12 @@
     "orJoin": "or join",
     "roomCode": "Room code",
     "join": "Join",
+    "estimationMethod": "Estimation method",
+    "deck_fibonacci": "Fibonacci (Recommended)",
+    "deck_modified_fibonacci": "Modified Fibonacci",
+    "deck_tshirt": "T-Shirt Sizes",
+    "deck_powers_of_two": "Powers of 2",
+    "deck_linear": "Linear 1–10",
     "featureShare": "Share",
     "featureShareBody": "One URL gets the whole team in.",
     "featureVote": "Vote",
@@ -94,7 +100,13 @@
     "resourceStory": "Story Points explained",
     "resourceStoryBody": "Relative sizing, Fibonacci meaning, velocity and common mistakes.",
     "resourceAgile": "Agile estimation techniques",
-    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more."
+    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more.",
+    "scalesEyebrow": "Choose your estimation scale",
+    "scalesTitle": "Five decks, one shared room",
+    "scalesBody": "Use Fibonacci, Modified Fibonacci, T-Shirt Sizes, Powers of 2 or Linear 1–10. The whole room always estimates with the same deck.",
+    "scalesLink": "Compare all estimation scales",
+    "resourceScales": "Estimation scales",
+    "resourceScalesBody": "Compare five decks and choose the right level of precision."
   },
   "Footer": {
     "legalNavigation": "Legal information",
@@ -104,7 +116,8 @@
     "resourcesNavigation": "Estimation guides",
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
-    "agileEstimation": "Agile estimation"
+    "agileEstimation": "Agile estimation",
+    "estimationScales": "Estimation scales"
   },
   "Cookies": {
     "title": "Your privacy choices",
@@ -180,6 +193,13 @@
     "onTable": "On the table",
     "voted": "{current} of {total} have voted",
     "average": "Average",
+    "mode": "Mode",
+    "spread": "Range",
+    "deck_fibonacci": "Fibonacci",
+    "deck_modified_fibonacci": "Modified Fibonacci",
+    "deck_tshirt": "T-Shirt Sizes",
+    "deck_powers_of_two": "Powers of 2",
+    "deck_linear": "Linear 1–10",
     "votes": "Votes",
     "consensus": "Consensus",
     "yes": "Yes",

@@ -11,7 +11,9 @@ import { Card } from "@/components/ui/card";
 
 interface RoomStats {
   revealedVotes: string[];
-  average: string;
+  average: string | null;
+  mode: string;
+  spread: string;
   consensus: boolean;
   votedCount: number;
   votersCount: number;
@@ -57,6 +59,9 @@ export function PokerTable({
               {t("atTable", { count: room.members.length })}
             </div>
             <div className="flex items-center gap-2">
+              <Badge className="hidden border-white/15 bg-white/10 text-slate-100 sm:inline-flex">
+                {t(`deck_${room.estimationMethod}`)}
+              </Badge>
               <Badge className="border-white/15 bg-white/10 text-slate-100">
                 {room.story ? t("activeTicket") : t("freeVote")}
               </Badge>
@@ -144,8 +149,11 @@ function ActiveRound({
             </p>
             {revealed && (
               <div className="mt-5 flex gap-2 sm:gap-4">
-                <TableStat label={t("average")} value={stats.average} />
-                <TableStat label={t("votes")} value={String(stats.revealedVotes.length)} />
+                <TableStat
+                  label={stats.average === null ? t("mode") : t("average")}
+                  value={stats.average ?? stats.mode}
+                />
+                <TableStat label={t("spread")} value={stats.spread} />
                 <TableStat label={t("consensus")} value={stats.consensus ? t("yes") : t("no")} />
               </div>
             )}

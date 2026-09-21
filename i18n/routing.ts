@@ -47,6 +47,14 @@ export const routing = defineRouting({
       it: "/stima-agile",
       fr: "/estimation-agile",
     },
+    "/estimation-scales": {
+      en: "/estimation-scales",
+      es: "/escalas-de-estimacion",
+      pt: "/escalas-de-estimativa",
+      de: "/schaetzskalen",
+      it: "/scale-di-stima",
+      fr: "/echelles-estimation",
+    },
     "/room/[code]": {
       en: "/room/[code]",
       es: "/sala/[code]",

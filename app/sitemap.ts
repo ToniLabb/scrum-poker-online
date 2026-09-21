@@ -37,6 +37,12 @@ const publicPages: Array<{
     priority: 0.85,
   },
   {
+    pathname: "/estimation-scales",
+    lastModified: "2026-09-21",
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
     pathname: "/privacy",
     lastModified: "2026-09-18",
     changeFrequency: "yearly",

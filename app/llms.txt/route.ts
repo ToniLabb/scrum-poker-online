@@ -18,6 +18,7 @@ ScrumPoker permite crear una sala, compartir un enlace, votar en secreto y revel
 - [ScrumPoker online kostenlos ohne Anmeldung](${publicSiteUrl}/de): Tool und Leitfaden auf Deutsch.
 - [ScrumPoker online gratis senza registrazione](${publicSiteUrl}/it): strumento e guida in italiano.
 - [ScrumPoker en ligne gratuit sans inscription](${publicSiteUrl}/fr): outil et guide en français.
+- [Agile estimation scales](${publicSiteUrl}/estimation-scales): comparison of Fibonacci, Modified Fibonacci, T-Shirt Sizes, Powers of 2 and Linear 1–10 decks.
 
 ## Funciones principales
 
@@ -26,6 +27,7 @@ ScrumPoker permite crear una sala, compartir un enlace, votar en secreto y revel
 - Votos ocultos hasta el revelado.
 - Roles de facilitador, votante y observador.
 - Actualización en tiempo real y diseño adaptable a móvil.
+- Cinco escalas de estimación compartidas por toda la sala.
 
 ## Privacidad e indexación
 

@@ -24,6 +24,12 @@
     "orJoin": "oppure entra",
     "roomCode": "Codice stanza",
     "join": "Entra",
+    "estimationMethod": "Metodo di stima",
+    "deck_fibonacci": "Fibonacci (Consigliato)",
+    "deck_modified_fibonacci": "Fibonacci modificato",
+    "deck_tshirt": "Taglie T-shirt",
+    "deck_powers_of_two": "Potenze di 2",
+    "deck_linear": "Lineare 1–10",
     "featureShare": "Condividi",
     "featureShareBody": "Un link porta dentro tutto il team.",
     "featureVote": "Vota",
@@ -94,7 +100,13 @@
     "resourceStory": "Story Point spiegati",
     "resourceStoryBody": "Relative sizing, Fibonacci meaning, velocity and common mistakes.",
     "resourceAgile": "Tecniche di stima agile",
-    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more."
+    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more.",
+    "scalesEyebrow": "Scegli la scala di stima",
+    "scalesTitle": "Cinque deck, una stanza condivisa",
+    "scalesBody": "Usa Fibonacci, Fibonacci modificato, taglie T-shirt, potenze di 2 o Lineare 1–10. Tutta la stanza stima con lo stesso deck.",
+    "scalesLink": "Confronta tutte le scale",
+    "resourceScales": "Scale di stima",
+    "resourceScalesBody": "Confronta cinque deck e scegli il livello di precisione adatto."
   },
   "Footer": {
     "legalNavigation": "Informazioni legali",
@@ -104,7 +116,8 @@
     "resourcesNavigation": "Guide di stima",
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Point",
-    "agileEstimation": "Stima agile"
+    "agileEstimation": "Stima agile",
+    "estimationScales": "Scale di stima"
   },
   "Cookies": {
     "title": "Le tue scelte sulla privacy",
@@ -180,6 +193,13 @@
     "onTable": "Sul tavolo",
     "voted": "{current} di {total} hanno votato",
     "average": "Media",
+    "mode": "Moda",
+    "spread": "Intervallo",
+    "deck_fibonacci": "Fibonacci",
+    "deck_modified_fibonacci": "Fibonacci modificato",
+    "deck_tshirt": "Taglie T-shirt",
+    "deck_powers_of_two": "Potenze di 2",
+    "deck_linear": "Lineare 1–10",
     "votes": "Voti",
     "consensus": "Consenso",
     "yes": "Sì",

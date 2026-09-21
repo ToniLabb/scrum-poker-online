@@ -20,10 +20,43 @@ export function HomeContent() {
         </div>
       </section>
       <HowItWorks />
+      <EstimationScales />
       <TopicCards />
       <Audience />
       <Resources />
     </>
+  );
+}
+
+function EstimationScales() {
+  const t = useTranslations("Home");
+  const scales = ["Fibonacci", "Modified Fibonacci", "T-Shirt Sizes", "Powers of 2", "Linear 1–10"];
+  return (
+    <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+      <div className="grid items-end gap-6 lg:grid-cols-[1fr_auto]">
+        <div>
+          <Eyebrow>{t("scalesEyebrow")}</Eyebrow>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">{t("scalesTitle")}</h2>
+          <p className="mt-4 max-w-2xl leading-8 text-[var(--muted)]">{t("scalesBody")}</p>
+        </div>
+        <Link
+          className="inline-flex items-center gap-2 font-semibold text-[var(--accent-strong)] hover:underline"
+          href="/estimation-scales"
+        >
+          {t("scalesLink")} <ArrowRight className="size-4" />
+        </Link>
+      </div>
+      <div className="mt-8 flex flex-wrap gap-3">
+        {scales.map((scale) => (
+          <span
+            className="surface-card rounded-xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-sm font-semibold"
+            key={scale}
+          >
+            {scale}
+          </span>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -154,6 +187,7 @@ function Resources() {
     ["/planning-poker", t("resourcePlanning"), t("resourcePlanningBody")],
     ["/story-points", t("resourceStory"), t("resourceStoryBody")],
     ["/agile-estimation", t("resourceAgile"), t("resourceAgileBody")],
+    ["/estimation-scales", t("resourceScales"), t("resourceScalesBody")],
   ] as const;
   return (
     <section className="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-28">
@@ -161,7 +195,7 @@ function Resources() {
         <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("resourcesTitle")}</h2>
         <p className="mt-4 leading-8 text-[var(--muted)]">{t("resourcesBody")}</p>
       </div>
-      <div className="mt-10 grid gap-4 md:grid-cols-3">
+      <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {resources.map(([href, title, body]) => (
           <Link
             className="resource-fold surface-card relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--panel)] p-6 transition hover:-translate-y-0.5 hover:border-[var(--accent-border)]"

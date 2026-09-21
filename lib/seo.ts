@@ -4,7 +4,13 @@ import { routing, type Locale } from "@/i18n/routing";
 import { siteName, siteUrl } from "@/lib/site";
 
 export type PublicPathname =
-  "/" | "/privacy" | "/cookies" | "/planning-poker" | "/story-points" | "/agile-estimation";
+  | "/"
+  | "/privacy"
+  | "/cookies"
+  | "/planning-poker"
+  | "/story-points"
+  | "/agile-estimation"
+  | "/estimation-scales";
 
 export const openGraphLocales = {
   en: "en_US",

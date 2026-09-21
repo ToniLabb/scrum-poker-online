@@ -3,11 +3,13 @@
 import { useState } from "react";
 import { ensureAnonymousSession } from "@/lib/auth";
 import { useRouter } from "@/i18n/navigation";
+import type { EstimationMethod } from "@/lib/estimation-decks";
 
 export function useRoomEntry() {
   const router = useRouter();
   const [name, setName] = useState("");
   const [roomCode, setRoomCode] = useState("");
+  const [estimationMethod, setEstimationMethod] = useState<EstimationMethod>("fibonacci");
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState("");
 
@@ -19,7 +21,7 @@ export function useRoomEntry() {
       const response = await fetch("/api/rooms", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ displayName: name.trim() || "Facilitator" }),
+        body: JSON.stringify({ displayName: name.trim() || "Facilitator", estimationMethod }),
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "No se pudo crear la sala");
@@ -38,5 +40,16 @@ export function useRoomEntry() {
     if (code) router.push({ pathname: "/room/[code]", params: { code } });
   }
 
-  return { name, setName, roomCode, setRoomCode, creating, error, createRoom, joinRoom };
+  return {
+    name,
+    setName,
+    roomCode,
+    setRoomCode,
+    estimationMethod,
+    setEstimationMethod,
+    creating,
+    error,
+    createRoom,
+    joinRoom,
+  };
 }

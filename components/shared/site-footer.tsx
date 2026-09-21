@@ -47,6 +47,9 @@ export function SiteFooter() {
               <Link className="hover:text-[var(--accent-strong)]" href="/agile-estimation">
                 {t("agileEstimation")}
               </Link>
+              <Link className="hover:text-[var(--accent-strong)]" href="/estimation-scales">
+                {t("estimationScales")}
+              </Link>
             </nav>
             <nav className="flex flex-col gap-2" aria-label={t("legalNavigation")}>
               <p className="text-xs font-bold tracking-[.14em] text-[var(--foreground)] uppercase">

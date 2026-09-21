@@ -24,6 +24,12 @@
     "orJoin": "ou entre",
     "roomCode": "Código da sala",
     "join": "Entrar",
+    "estimationMethod": "Método de estimativa",
+    "deck_fibonacci": "Fibonacci (Recomendado)",
+    "deck_modified_fibonacci": "Fibonacci modificado",
+    "deck_tshirt": "Tamanhos de camiseta",
+    "deck_powers_of_two": "Potências de 2",
+    "deck_linear": "Linear 1–10",
     "featureShare": "Partilhe",
     "featureShareBody": "Uma ligação coloca toda a equipa na sala.",
     "featureVote": "Vote",
@@ -94,7 +100,13 @@
     "resourceStory": "Story Points explicados",
     "resourceStoryBody": "Relative sizing, Fibonacci meaning, velocity and common mistakes.",
     "resourceAgile": "Técnicas de estimativa ágil",
-    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more."
+    "resourceAgileBody": "Planning Poker, T-shirt sizing, affinity estimation and more.",
+    "scalesEyebrow": "Escolha sua escala de estimativa",
+    "scalesTitle": "Cinco decks, uma sala compartilhada",
+    "scalesBody": "Use Fibonacci, Fibonacci modificado, tamanhos de camiseta, potências de 2 ou Linear 1–10. Toda a sala estima sempre com o mesmo deck.",
+    "scalesLink": "Comparar todas as escalas",
+    "resourceScales": "Escalas de estimativa",
+    "resourceScalesBody": "Compare cinco decks e escolha o nível de precisão adequado."
   },
   "Footer": {
     "legalNavigation": "Informação legal",
@@ -104,7 +116,8 @@
     "resourcesNavigation": "Guias de estimativa",
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
-    "agileEstimation": "Estimativa ágil"
+    "agileEstimation": "Estimativa ágil",
+    "estimationScales": "Escalas de estimativa"
   },
   "Cookies": {
     "title": "As suas opções de privacidade",
@@ -180,6 +193,13 @@
     "onTable": "Na mesa",
     "voted": "{current} de {total} votaram",
     "average": "Média",
+    "mode": "Moda",
+    "spread": "Intervalo",
+    "deck_fibonacci": "Fibonacci",
+    "deck_modified_fibonacci": "Fibonacci modificado",
+    "deck_tshirt": "Tamanhos de camiseta",
+    "deck_powers_of_two": "Potências de 2",
+    "deck_linear": "Linear 1–10",
     "votes": "Votos",
     "consensus": "Consenso",
     "yes": "Sim",

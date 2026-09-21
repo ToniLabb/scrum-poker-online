@@ -1,0 +1,331 @@
+PokerScrum — Plan de implementación de features + estrategia SEO
+
+Fecha: 2026-09-21 Dominio: https://scrumpokerapp.online/
+
+OBJETIVO
+
+Ampliar PokerScrum con cinco escalas de estimación y usar la
+funcionalidad para crecer orgánicamente sin multiplicar URLs que
+compitan por la misma intención.
+
+PRINCIPIO SEO
+
+-   Pocas URLs, cada una cubriendo una intención/cluster amplio.
+-   No crear una landing por cada variante de keyword.
+-   Producto y contenido deben estar conectados.
+-   Crear nuevas URLs solo cuando la intención sea realmente distinta o
+    Search Console aporte evidencia suficiente.
+
+1. NUEVAS ESCALAS
+
+Implementar: 1) Fibonacci (Recommended): 0, 1, 2, 3, 5, 8, 13, 21 2)
+Modified Fibonacci: 0, 0.5, 1, 2, 3, 5, 8, 13, 20, 40, 100 3) T-Shirt
+Sizes: XS, S, M, L, XL, XXL 4) Powers of 2: 1, 2, 4, 8, 16, 32, 64 5)
+Linear 1–10: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+
+Fibonacci sigue siendo default y Recommended.
+
+La escala pertenece a la SALA, no al usuario. Todos los participantes
+deben usar el mismo deck.
+
+2. MODELO DE DATOS
+
+Auditar primero la implementación actual.
+
+Objetivo conceptual: rooms.estimation_method
+
+Claves sugeridas: fibonacci modified_fibonacci tshirt powers_of_two
+linear
+
+Centralizar las definiciones en TypeScript, por ejemplo
+ESTIMATION_DECKS. No duplicar arrays/configuración en varios
+componentes.
+
+Los votos deben soportar valores numéricos y categóricos. Evitar asumir
+vote.value:number. Una representación string permite “5”, “13”, “XS”,
+“L”, etc.
+
+Validar server-side/DB/RPC que el valor votado pertenece al deck de la
+sala. No depender solo de la UI.
+
+Mantener: - votos secretos hasta reveal - PostgreSQL como source of
+truth - RLS/RPC para autorización - canales aislados por sala - service
+role nunca en cliente
+
+3. ESTADÍSTICAS
+
+Para Fibonacci, Modified Fibonacci, Powers of 2 y Linear, mantener
+cuando corresponda: average, median, mode, range, distribution,
+consensus y outliers.
+
+Para T-Shirt Sizes: orden XS < S < M < L < XL < XXL. Mostrar
+distribution, mode, consensus y, si encaja, spread ordinal. NO calcular
+una media numérica artificial.
+
+Buscar código existente con Number(vote), parseInt(vote) o supuestos
+numéricos que puedan romper T-Shirt Sizes.
+
+Una estimación final debe conservar suficiente contexto para saber qué
+escala se utilizó.
+
+4. UX
+
+En Create Room añadir “Estimation method”: - Fibonacci (Recommended) -
+Modified Fibonacci - T-Shirt Sizes - Powers of 2 - Linear 1–10
+
+Mostrar preview compacto de valores.
+
+No saturar el formulario. Responsive y sin overflow horizontal.
+
+Dentro de la sala mostrar discretamente el método activo.
+
+Mantener las cartas especiales existentes si ya están implementadas (? /
+coffee / pass, según el estado actual del proyecto).
+
+5. ARQUITECTURA SEO
+
+Mantener:
+
+/ ├── /planning-poker ├── /story-points ├── /agile-estimation └──
+/estimation-scales <– NUEVA
+
+NO crear inicialmente: /fibonacci-planning-poker
+/planning-poker-fibonacci /fibonacci-story-points
+/story-points-fibonacci /modified-fibonacci
+/modified-fibonacci-story-points /t-shirt-sizing-agile
+/t-shirt-sizing-scrum /t-shirt-sizing-vs-story-points
+/powers-of-two-planning-poker /powers-of-two-story-points
+/linear-planning-poker
+
+Solo separar subclusters posteriormente si la intención es distinta o
+Search Console lo justifica.
+
+6. HOME
+
+Mantener intención transaccional principal.
+
+Cluster: scrum poker scrum poker online online scrum poker free scrum
+poker scrum poker tool scrum poker app scrum poker cards scrum poker
+fibonacci scrum poker story points
+
+H1: Free Scrum Poker Online
+
+Title: Free Scrum Poker Online – Planning Poker for Agile Teams |
+PokerScrum
+
+Description: Free online Scrum Poker for Agile teams. Estimate story
+points together with private voting, Fibonacci cards and real-time
+reveals. No registration required.
+
+Añadir sección breve “Choose Your Estimation Scale” con las cinco
+escalas y CTA a /estimation-scales. No convertir la home en artículo.
+
+7. /planning-poker
+
+Intención: técnica/proceso Planning Poker.
+
+Cubrir ampliamente: - What is Planning Poker? - How Planning Poker
+works - Planning Poker rules - Planning Poker cards - Secret voting and
+simultaneous reveal - Discussing disagreements - Re-voting - Planning
+Poker example - Remote Planning Poker - Common mistakes - Planning Poker
+and Story Points - Estimation scales used in Planning Poker - FAQ
+
+Enlaces contextuales: /story-points /estimation-scales /agile-estimation
+CTA producto.
+
+No convertir esta URL en una landing específica de Fibonacci.
+
+8. /story-points
+
+Página pilar para: story points agile story points scrum story points
+story point estimation how to estimate story points story points
+examples fibonacci story points story points fibonacci story point scale
+story points vs hours story points velocity
+
+Reforzar sección “Fibonacci Story Points”: - secuencia - por qué se
+utiliza - 1,2,3,5,8,13,21 - incertidumbre creciente - ejemplos
+prácticos - cuándo una story es demasiado grande - relación con Planning
+Poker - diferencia con Modified Fibonacci
+
+Otras secciones: - What are Story Points? - What Story Points measure -
+Complexity, effort and uncertainty - Story Point examples - How to
+estimate Story Points - Story Points vs Hours - Story Points and
+Velocity - Common mistakes - Story Point scales - FAQ
+
+NO crear /fibonacci-story-points inicialmente.
+
+9. /agile-estimation
+
+Intención amplia: métodos/técnicas de estimación Agile.
+
+Cubrir: - What is Agile Estimation? - Why Agile teams estimate -
+Planning Poker - Story Points - T-Shirt Sizing - Affinity Estimation -
+Bucket System - Three-Point Estimation - Relative estimation - When to
+use each technique - Comparison table - Common estimation mistakes - FAQ
+
+Diferenciación: /agile-estimation = MÉTODOS/TÉCNICAS /estimation-scales
+= ESCALAS/DECKS
+
+10. NUEVA /estimation-scales
+
+Slug: /estimation-scales
+
+Objetivo: agile estimation scales story point scales planning poker
+scales planning poker cards/decks fibonacci estimation modified
+fibonacci estimation t shirt sizing powers of 2 estimation linear
+estimation scale
+
+Title: Agile Estimation Scales: Fibonacci, T-Shirt Sizes & More |
+PokerScrum
+
+H1: Agile Estimation Scales: Fibonacci, T-Shirt Sizes, Powers of 2 &
+More
+
+Meta: Compare Fibonacci, Modified Fibonacci, T-Shirt Sizes, Powers of 2
+and Linear scales for Agile estimation and Planning Poker.
+
+Estructura: - What Is an Agile Estimation Scale? - Agile Estimation
+Scales Compared - Fibonacci - Modified Fibonacci - T-Shirt Sizes -
+Powers of 2 - Linear 1–10 - Fibonacci vs Modified Fibonacci - Fibonacci
+vs T-Shirt Sizes - Fibonacci vs Powers of 2 - Which Estimation Scale
+Should Your Team Use? - How to Use These Scales in PokerScrum - FAQ -
+CTA Create a free Scrum Poker room
+
+Añadir tabla Scale | Values | Best for | Main characteristic.
+
+No declarar una escala universalmente mejor. Explicar escenarios.
+
+Para Linear, evitar usar “Linear Planning Poker” como slug/keyword
+principal porque Linear también es un producto de software.
+
+INTERACTIVIDAD: Mostrar cartas reales y un selector entre los cinco
+decks. Reutilizar la misma configuración del producto cuando sea
+razonable. Esto conecta contenido SEO con producto real.
+
+11. ENLAZADO INTERNO
+
+HOME → Planning Poker / Story Points / Estimation Scales / Agile
+Estimation
+
+/planning-poker → /story-points, /estimation-scales, /agile-estimation
+/story-points → /planning-poker, /estimation-scales /agile-estimation →
+/planning-poker, /story-points, /estimation-scales /estimation-scales →
+/story-points, /planning-poker, /agile-estimation + CTA producto
+
+Anchors descriptivos y naturales. No repetir exact-match
+artificialmente.
+
+12. SEO TÉCNICO
+
+Para todas las páginas: - canonical correcto - title único - meta
+description única - un H1 - OG - sitemap - robots/indexabilidad -
+BreadcrumbList cuando corresponda - contenido principal accesible a
+crawlers - schema solo cuando represente contenido visible
+
+FAQ debe existir por utilidad, no depender de rich results.
+
+13. ROADMAP: STORY POINT CALCULATOR / CONVERTER
+
+No obligatorio en este release.
+
+Posible futura URL: /story-point-calculator o /story-point-converter
+
+Validar primero queries reales.
+
+Puede comparar orientativamente Fibonacci, Modified Fibonacci, T-Shirt,
+Powers of 2 y Linear, pero NO presentar equivalencias como universales.
+Cada equipo calibra su escala.
+
+Priorizar esta herramienta útil frente a crear varios artículos
+pequeños.
+
+14. CONTENIDO FUTURO
+
+No publicar artículos automáticamente.
+
+Posibles clusters a validar: - T-Shirt Sizing - Sprint Planning - Story
+Point Calculator / Converter - Fibonacci Story Points (solo si Search
+Console justifica separarlo)
+
+15. MEDICIÓN
+
+Después del deploy, medir en Search Console por URL: / /planning-poker
+/story-points /agile-estimation /estimation-scales
+
+Analizar queries, impressions, clicks, CTR, average position, indexación
+y overlap de queries.
+
+Si dos URLs aparecen para las mismas queries, NO crear una tercera.
+Revisar intención, headings, contenido, enlazado y consolidación.
+
+16. ORDEN DE IMPLEMENTACIÓN
+
+SPRINT A — Producto 1. Auditar decks/votes actuales. 2. Centralizar
+decks. 3. Añadir estimation_method. 4. Migración Supabase si procede. 5.
+Create Room. 6. UI de cartas. 7. Validación server-side. 8.
+Estadísticas. 9. T-Shirt. 10. RPC/RLS/Realtime. 11. Tests. 12. Mobile.
+
+SPRINT B — SEO existente 1. Auditar el contenido REAL de
+/planning-poker. 2. Auditar /story-points. 3. Auditar /agile-estimation.
+4. No reescribir contenido útil sin motivo. 5. Detectar gaps. 6. Ampliar
+manteniendo intención. 7. Internal linking.
+
+SPRINT C — /estimation-scales 1. Crear página. 2. Reutilizar decks
+reales. 3. Demo/selector visual. 4. Contenido completo. 5. Metadata. 6.
+Internal links. 7. Sitemap. 8. Responsive/accesibilidad.
+
+SPRINT D — Home Añadir sección breve de escalas y enlace. Mantener foco
+transaccional.
+
+SPRINT E — QA Producto: cada deck, create/join, secret vote, reveal,
+revote, reset, next round, reconnect, estadísticas, mobile. SEO: 200,
+canonical, title, description, H1, indexability, sitemap, links,
+structured data y ausencia de duplicados.
+
+17. TESTS MÍNIMOS
+
+Fibonacci: cartas, vote, reveal y estadísticas. Modified: 0.5/valores
+altos, persistencia y estadísticas. T-Shirt: XS–XXL, sin NaN ni average
+artificial; mode/distribution/reveal/persistencia. Powers of 2: valores
+y estadísticas. Linear: 1–10 y estadísticas.
+
+Seguridad: room=fibonacci + vote=999 debe rechazarse server-side/DB/RPC.
+
+18. REGLAS PARA CODEX
+
+ANTES: - inspeccionar arquitectura - schema Supabase - RPC/RLS -
+componentes/estilos - tests
+
+NO: - segunda arquitectura - lógica de decks duplicada - rediseño
+global - romper URLs - páginas SEO casi idénticas - keyword stuffing -
+contenido oculto - conversiones universales entre escalas - refactors
+fuera del scope
+
+SÍ: - tipos estrictos - validación server-side - accesibilidad -
+responsive - metadata - contenido útil - ejemplos concretos - internal
+linking - reutilizar configuración real del producto
+
+19. DEFINITION OF DONE
+
+PRODUCTO: - cinco escalas funcionan - Fibonacci default/recommended -
+deck común a toda la sala - votos secretos siguen seguros - T-Shirt no
+rompe estadísticas - votos inválidos rechazados server-side - mobile
+correcto
+
+SEO: - /planning-poker = Planning Poker - /story-points = Story Points +
+Fibonacci Story Points - /agile-estimation = métodos/técnicas -
+/estimation-scales = las cinco escalas - home enlaza
+/estimation-scales - internal linking correcto - sin landings
+canibalizadoras - metadata/canonical/sitemap correctos
+
+CALIDAD: - lint - typecheck - tests - production build
+
+20. ENTREGA FINAL DE CODEX
+
+Devolver: 1. resumen 2. archivos creados 3. archivos modificados 4.
+migraciones Supabase 5. cambios RPC/RLS 6. definición final de decks 7.
+estadísticas por deck 8. tests 9. cambios SEO por URL 10. enlaces
+internos 11. metadata 12. lint 13. typecheck 14. tests 15. build 16.
+riesgos/deuda técnica detectada
+
+No realizar cambios adicionales fuera de este scope.
