@@ -108,6 +108,39 @@
     "resourceScales": "Estimation scales",
     "resourceScalesBody": "Compare five decks and choose the right level of precision."
   },
+  "Navigation": {
+    "pricing": "Pricing"
+  },
+  "Pricing": {
+    "metaTitle": "Pricing — ScrumPoker",
+    "metaDescription": "ScrumPoker is free to use. Get all features for €0 and optionally support the project.",
+    "eyebrow": "Transparent pricing",
+    "title": "Simple pricing. Everything is free.",
+    "intro": "Run planning poker sessions with your team without subscriptions, trials, or locked features.",
+    "plan": "Free",
+    "forever": "forever",
+    "featureRooms": "Shareable rooms with a link or room code",
+    "featureRealtime": "Real-time multiplayer collaboration",
+    "featureVoting": "Private votes with simultaneous reveals",
+    "featureDecks": "Five decks: Fibonacci, Modified Fibonacci, T-Shirt Sizes, Powers of 2 and Linear",
+    "featureRoles": "Voter and observer roles",
+    "featureTickets": "Optional tickets or instant free voting",
+    "featureAutoReveal": "Optional automatic reveal when everyone has voted",
+    "featureStats": "Average, mode, range and consensus results",
+    "featureThemes": "Classic casino and minimal table themes",
+    "featureResponsive": "Works on desktop, tablet and mobile",
+    "featureNoCard": "No sign-up or credit card required",
+    "cta": "Create a free room",
+    "supportTitle": "Support ScrumPokerApp",
+    "supportBody": "ScrumPokerApp is free for everyone. If it saves your team time and you’d like to support its development, you can contribute any amount you want.",
+    "supportAmountLabel": "Support ScrumPokerApp with €{amount} on PayPal (opens in a new tab)",
+    "supportCoffee": "Buy me a coffee",
+    "supportSlice": "Buy me a slice",
+    "supportProject": "Support the project",
+    "custom": "Choose amount",
+    "customLabel": "Choose an amount to support ScrumPokerApp on PayPal (opens in a new tab)",
+    "supportNote": "Supporting the project is completely optional and does not unlock additional features."
+  },
   "Footer": {
     "legalNavigation": "Legal information",
     "privacy": "Privacy",
@@ -117,7 +150,8 @@
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
     "agileEstimation": "Agile estimation",
-    "estimationScales": "Estimation scales"
+    "estimationScales": "Estimation scales",
+    "pricing": "Pricing"
   },
   "Cookies": {
     "title": "Your privacy choices",

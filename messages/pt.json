@@ -108,6 +108,37 @@
     "resourceScales": "Escalas de estimativa",
     "resourceScalesBody": "Compare cinco decks e escolha o nível de precisão adequado."
   },
+  "Navigation": { "pricing": "Preços" },
+  "Pricing": {
+    "metaTitle": "Preços — ScrumPoker",
+    "metaDescription": "O ScrumPoker é gratuito. Use todas as funcionalidades por 0 € e apoie o projeto opcionalmente.",
+    "eyebrow": "Preços transparentes",
+    "title": "Preços simples. Tudo é gratuito.",
+    "intro": "Faça sessões de planning poker sem subscrições, testes ou funcionalidades bloqueadas.",
+    "plan": "Grátis",
+    "forever": "para sempre",
+    "featureRooms": "Salas partilháveis por ligação ou código",
+    "featureRealtime": "Colaboração multijogador em tempo real",
+    "featureVoting": "Votos privados com revelação simultânea",
+    "featureDecks": "Cinco baralhos para diferentes métodos de estimativa",
+    "featureRoles": "Funções de votante e observador",
+    "featureTickets": "Tickets opcionais ou votação livre imediata",
+    "featureAutoReveal": "Revelação automática opcional após todos votarem",
+    "featureStats": "Resultados com média, moda, intervalo e consenso",
+    "featureThemes": "Temas de mesa casino clássico e minimalista",
+    "featureResponsive": "Funciona em computador, tablet e telemóvel",
+    "featureNoCard": "Sem registo nem cartão de crédito",
+    "cta": "Criar uma sala grátis",
+    "supportTitle": "Apoie o ScrumPokerApp",
+    "supportBody": "O ScrumPokerApp é gratuito para todos. Se poupa tempo à sua equipa, pode apoiar o desenvolvimento com qualquer valor.",
+    "supportAmountLabel": "Apoiar o ScrumPokerApp com {amount} € no PayPal (abre num novo separador)",
+    "supportCoffee": "Pague-me um café",
+    "supportSlice": "Pague-me uma fatia",
+    "supportProject": "Apoie o projeto",
+    "custom": "Escolher valor",
+    "customLabel": "Escolher um valor para apoiar no PayPal (abre num novo separador)",
+    "supportNote": "O apoio é totalmente opcional e não desbloqueia funcionalidades."
+  },
   "Footer": {
     "legalNavigation": "Informação legal",
     "privacy": "Privacidade",
@@ -117,7 +148,8 @@
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
     "agileEstimation": "Estimativa ágil",
-    "estimationScales": "Escalas de estimativa"
+    "estimationScales": "Escalas de estimativa",
+    "pricing": "Preços"
   },
   "Cookies": {
     "title": "As suas opções de privacidade",

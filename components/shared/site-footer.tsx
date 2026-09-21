@@ -1,12 +1,15 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { getPathname, Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/routing";
 import { Logo } from "@/components/shared/logo";
 import { OPEN_COOKIE_SETTINGS_EVENT } from "@/hooks/use-cookie-consent";
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
+  const locale = useLocale() as Locale;
+  const homePath = getPathname({ locale, href: "/" });
   return (
     <footer className="border-t border-[var(--border)]">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 px-6 py-8 text-sm text-[var(--muted)] lg:px-10">
@@ -50,6 +53,12 @@ export function SiteFooter() {
               <Link className="hover:text-[var(--accent-strong)]" href="/estimation-scales">
                 {t("estimationScales")}
               </Link>
+              <a
+                className="hover:text-[var(--accent-strong)]"
+                href={`${homePath === "/" ? "/" : homePath}#pricing`}
+              >
+                {t("pricing")}
+              </a>
             </nav>
             <nav className="flex flex-col gap-2" aria-label={t("legalNavigation")}>
               <p className="text-xs font-bold tracking-[.14em] text-[var(--foreground)] uppercase">

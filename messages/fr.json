@@ -108,6 +108,37 @@
     "resourceScales": "Échelles d’estimation",
     "resourceScalesBody": "Comparez cinq decks et choisissez le bon niveau de précision."
   },
+  "Navigation": { "pricing": "Tarifs" },
+  "Pricing": {
+    "metaTitle": "Tarifs — ScrumPoker",
+    "metaDescription": "ScrumPoker est gratuit. Profitez de toutes les fonctionnalités pour 0 € et soutenez éventuellement le projet.",
+    "eyebrow": "Tarifs transparents",
+    "title": "Une tarification simple. Tout est gratuit.",
+    "intro": "Organisez des sessions de planning poker sans abonnement, essai ni fonctionnalité verrouillée.",
+    "plan": "Gratuit",
+    "forever": "pour toujours",
+    "featureRooms": "Salles partageables par lien ou code",
+    "featureRealtime": "Collaboration multijoueur en temps réel",
+    "featureVoting": "Votes privés avec révélation simultanée",
+    "featureDecks": "Cinq jeux pour différentes méthodes d’estimation",
+    "featureRoles": "Rôles de votant et d’observateur",
+    "featureTickets": "Tickets facultatifs ou vote libre immédiat",
+    "featureAutoReveal": "Révélation automatique facultative après tous les votes",
+    "featureStats": "Résultats avec moyenne, mode, étendue et consensus",
+    "featureThemes": "Thèmes de table casino classique et minimaliste",
+    "featureResponsive": "Fonctionne sur ordinateur, tablette et mobile",
+    "featureNoCard": "Sans inscription ni carte bancaire",
+    "cta": "Créer une salle gratuite",
+    "supportTitle": "Soutenir ScrumPokerApp",
+    "supportBody": "ScrumPokerApp est gratuit pour tous. S’il fait gagner du temps à votre équipe, vous pouvez soutenir son développement avec le montant de votre choix.",
+    "supportAmountLabel": "Soutenir ScrumPokerApp avec {amount} € sur PayPal (nouvel onglet)",
+    "supportCoffee": "Offrez-moi un café",
+    "supportSlice": "Offrez-moi une part",
+    "supportProject": "Soutenir le projet",
+    "custom": "Choisir le montant",
+    "customLabel": "Choisir un montant sur PayPal (nouvel onglet)",
+    "supportNote": "Le soutien est entièrement facultatif et ne débloque aucune fonctionnalité."
+  },
   "Footer": {
     "legalNavigation": "Informations légales",
     "privacy": "Confidentialité",
@@ -117,7 +148,8 @@
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
     "agileEstimation": "Estimation agile",
-    "estimationScales": "Échelles d’estimation"
+    "estimationScales": "Échelles d’estimation",
+    "pricing": "Tarifs"
   },
   "Cookies": {
     "title": "Vos choix de confidentialité",

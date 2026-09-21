@@ -108,6 +108,37 @@
     "resourceScales": "Schätzskalen",
     "resourceScalesBody": "Vergleiche fünf Decks und wähle die passende Genauigkeit."
   },
+  "Navigation": { "pricing": "Preise" },
+  "Pricing": {
+    "metaTitle": "Preise — ScrumPoker",
+    "metaDescription": "ScrumPoker ist kostenlos. Nutze alle Funktionen für 0 € und unterstütze das Projekt optional.",
+    "eyebrow": "Transparente Preise",
+    "title": "Einfache Preise. Alles ist kostenlos.",
+    "intro": "Führt Planning-Poker-Sitzungen ohne Abos, Testphasen oder gesperrte Funktionen durch.",
+    "plan": "Kostenlos",
+    "forever": "für immer",
+    "featureRooms": "Teilbare Räume per Link oder Raumcode",
+    "featureRealtime": "Mehrspieler-Zusammenarbeit in Echtzeit",
+    "featureVoting": "Private Stimmen mit gleichzeitigem Aufdecken",
+    "featureDecks": "Fünf Kartensätze für unterschiedliche Schätzmethoden",
+    "featureRoles": "Rollen für Abstimmende und Beobachtende",
+    "featureTickets": "Optionale Tickets oder sofortige freie Abstimmung",
+    "featureAutoReveal": "Optionales automatisches Aufdecken nach allen Stimmen",
+    "featureStats": "Ergebnisse mit Mittelwert, Modus, Spanne und Konsens",
+    "featureThemes": "Klassisches Casino- und minimalistisches Tischdesign",
+    "featureResponsive": "Für Desktop, Tablet und Mobilgeräte",
+    "featureNoCard": "Keine Anmeldung oder Kreditkarte erforderlich",
+    "cta": "Kostenlosen Raum erstellen",
+    "supportTitle": "ScrumPokerApp unterstützen",
+    "supportBody": "ScrumPokerApp ist für alle kostenlos. Wenn es eurem Team Zeit spart, könnt ihr die Entwicklung mit einem beliebigen Betrag unterstützen.",
+    "supportAmountLabel": "ScrumPokerApp mit {amount} € über PayPal unterstützen (öffnet einen neuen Tab)",
+    "supportCoffee": "Spendiere mir einen Kaffee",
+    "supportSlice": "Spendiere mir ein Stück Pizza",
+    "supportProject": "Projekt unterstützen",
+    "custom": "Betrag wählen",
+    "customLabel": "Betrag zur Unterstützung über PayPal wählen (öffnet einen neuen Tab)",
+    "supportNote": "Die Unterstützung ist völlig freiwillig und schaltet keine zusätzlichen Funktionen frei."
+  },
   "Footer": {
     "legalNavigation": "Rechtliche Informationen",
     "privacy": "Datenschutz",
@@ -117,7 +148,8 @@
     "planningPoker": "Planning Poker",
     "storyPoints": "Story Points",
     "agileEstimation": "Agile Schätzung",
-    "estimationScales": "Schätzskalen"
+    "estimationScales": "Schätzskalen",
+    "pricing": "Preise"
   },
   "Cookies": {
     "title": "Deine Datenschutzeinstellungen",

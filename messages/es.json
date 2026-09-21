@@ -108,6 +108,39 @@
     "resourceScales": "Escalas de estimación",
     "resourceScalesBody": "Compara cinco decks y elige el nivel de precisión adecuado."
   },
+  "Navigation": {
+    "pricing": "Precios"
+  },
+  "Pricing": {
+    "metaTitle": "Precios — ScrumPoker",
+    "metaDescription": "ScrumPoker es gratis. Disfruta de todas las funciones por 0 € y, si quieres, apoya el proyecto.",
+    "eyebrow": "Precios transparentes",
+    "title": "Precios sencillos. Todo es gratis.",
+    "intro": "Organiza sesiones de planning poker con tu equipo sin suscripciones, pruebas ni funciones bloqueadas.",
+    "plan": "Gratis",
+    "forever": "para siempre",
+    "featureRooms": "Salas compartibles mediante enlace o código",
+    "featureRealtime": "Colaboración multijugador en tiempo real",
+    "featureVoting": "Votos privados con revelado simultáneo",
+    "featureDecks": "Cinco barajas: Fibonacci, Fibonacci modificado, tallas, potencias de 2 y lineal",
+    "featureRoles": "Roles de votante y observador",
+    "featureTickets": "Tickets opcionales o votación libre inmediata",
+    "featureAutoReveal": "Revelado automático opcional cuando todos han votado",
+    "featureStats": "Resultados con media, moda, rango y consenso",
+    "featureThemes": "Temas de mesa casino clásico y minimalista",
+    "featureResponsive": "Funciona en ordenador, tablet y móvil",
+    "featureNoCard": "Sin registro ni tarjeta de crédito",
+    "cta": "Crear una sala gratis",
+    "supportTitle": "Apoya ScrumPokerApp",
+    "supportBody": "ScrumPokerApp es gratis para todo el mundo. Si ahorra tiempo a tu equipo y quieres apoyar su desarrollo, puedes aportar la cantidad que prefieras.",
+    "supportAmountLabel": "Apoyar ScrumPokerApp con {amount} € en PayPal (se abre en una pestaña nueva)",
+    "supportCoffee": "Invítame a un café",
+    "supportSlice": "Invítame a una porción",
+    "supportProject": "Apoya el proyecto",
+    "custom": "Elegir cantidad",
+    "customLabel": "Elegir una cantidad para apoyar ScrumPokerApp en PayPal (se abre en una pestaña nueva)",
+    "supportNote": "El apoyo es completamente opcional y no desbloquea funciones adicionales."
+  },
   "Footer": {
     "legalNavigation": "Información legal",
     "privacy": "Privacidad",
@@ -117,7 +150,8 @@
     "planningPoker": "Planning Poker",
     "storyPoints": "Puntos de historia",
     "agileEstimation": "Estimación ágil",
-    "estimationScales": "Escalas de estimación"
+    "estimationScales": "Escalas de estimación",
+    "pricing": "Precios"
   },
   "Cookies": {
     "title": "Tus opciones de privacidad",

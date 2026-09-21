@@ -1,0 +1,293 @@
+IMPLEMENTATION PLAN — PRICING / SUPPORT
+
+Project: ScrumPokerApp Goal: Add a Pricing/Support section that clearly
+communicates that the product is free and all features are included,
+while giving users an optional way to support the project financially.
+
+1. Product decision
+
+ScrumPokerApp remains completely free.
+
+There are no paid tiers, feature gates, trials, usage limits, or premium
+functionality.
+
+The Pricing section should communicate:
+
+-   €0 forever.
+-   All current product features are included.
+-   No credit card required to use ScrumPokerApp.
+-   Supporting the project is completely optional.
+-   Users who support the project do not unlock additional product
+    functionality.
+
+The purpose of the page is transparency first and monetization second.
+
+2. UX / page structure
+
+Add a /pricing route/page.
+
+Also add a Pricing link to the main navigation and footer where
+appropriate.
+
+The page should contain two primary sections.
+
+Section A — Free plan
+
+Headline:
+
+“Simple pricing. Everything is free.”
+
+Suggested supporting copy:
+
+“Run planning poker sessions with your team without subscriptions,
+trials, or locked features.”
+
+Display one pricing card:
+
+FREE €0 / forever
+
+Inside the card, list the actual features already supported by
+ScrumPokerApp. Do not invent features. Inspect the existing
+codebase/product and derive the list from implemented functionality.
+
+Possible presentation:
+
+-   All existing planning poker functionality
+-   All currently supported voting modes
+-   Real-time collaboration
+-   No credit card required
+-   No paid feature gates
+
+Only include items verified in the current application.
+
+Primary CTA should reuse the application’s existing CTA for
+starting/creating a session.
+
+Section B — Support the project
+
+Headline:
+
+“Support ScrumPokerApp”
+
+Copy:
+
+“ScrumPokerApp is free for everyone. If it saves your team time and
+you’d like to support its development, you can contribute any amount you
+want.”
+
+Provide four support options:
+
+[ €3 ] [ €5 ] [ €10 ] [ Choose amount ]
+
+Use PayPal.Me links.
+
+The first three links should prefill their respective amounts.
+
+The “Choose amount” option should open the base PayPal.Me URL without a
+predefined amount.
+
+IMPORTANT: Do not hardcode a fake PayPal.Me username.
+
+Introduce a configuration/environment value for the PayPal.Me URL if the
+project already has an appropriate configuration pattern. Otherwise
+centralize the URL in one clearly named constant so it can be replaced
+easily.
+
+Example conceptual URLs:
+
+BASE_PAYPAL_ME_URL/3 BASE_PAYPAL_ME_URL/5 BASE_PAYPAL_ME_URL/10
+BASE_PAYPAL_ME_URL
+
+Open external payment links safely in a new tab when consistent with the
+project’s UX and security conventions.
+
+3. Design requirements
+
+Before implementing, inspect the existing project and reuse:
+
+-   typography
+-   spacing system
+-   colors/tokens
+-   buttons
+-   cards
+-   breakpoints
+-   container widths
+-   icons
+-   shared layout components
+
+Do not introduce a new visual language specifically for Pricing.
+
+The page should feel native to the existing ScrumPokerApp landing page.
+
+Keep the page intentionally simple. Avoid a traditional multi-tier SaaS
+pricing table because there is only one product tier.
+
+The hierarchy should make €0 / forever the dominant message.
+
+The donation/support section should be visually secondary so users never
+get the impression that payment is required.
+
+Make the layout responsive and accessible.
+
+4. Components
+
+Prefer existing shared components when possible.
+
+If new components improve reuse/readability, consider a structure
+similar to:
+
+-   PricingPage
+-   FreePlanCard
+-   SupportProject
+-   SupportAmountButton
+
+Do not create abstractions solely to match these names. Follow the
+architecture and conventions already present in the repository.
+
+Keep PayPal URL generation in one place.
+
+For example, conceptually:
+
+getSupportUrl(amount?: number)
+
+This should return either the base PayPal.Me URL or the URL containing
+the selected amount.
+
+5. Analytics
+
+If the application already has analytics/event tracking, instrument
+support clicks using the existing analytics abstraction.
+
+Suggested event:
+
+support_clicked
+
+Useful properties:
+
+-   provider: “paypal”
+-   amount: 3 | 5 | 10 | “custom”
+-   location: “pricing”
+
+Do NOT introduce a new analytics provider just for this feature.
+
+Do not send unnecessary personal/payment information to analytics.
+
+6. SEO / metadata
+
+Follow the existing metadata/SEO approach.
+
+Suggested page title:
+
+“Pricing — ScrumPokerApp”
+
+Suggested description:
+
+“ScrumPokerApp is free to use. Get all features for €0 and optionally
+support the project.”
+
+If the project has Open Graph/canonical metadata infrastructure, use it
+consistently.
+
+7. Accessibility
+
+Ensure:
+
+-   Support options are keyboard accessible.
+-   Buttons/links have descriptive accessible names.
+-   Focus states follow the existing design system.
+-   Text has sufficient contrast.
+-   External-link behavior is understandable.
+-   The page works correctly on mobile widths.
+
+Do not communicate payment options using color alone.
+
+8. Tests
+
+Follow the repository’s existing testing strategy rather than
+introducing a new framework.
+
+At minimum, where applicable, verify:
+
+1.  Pricing page renders.
+2.  Free price is displayed as €0 / forever.
+3.  Existing product features shown on the page are accurate.
+4.  €3 support option generates the correct PayPal.Me URL.
+5.  €5 support option generates the correct PayPal.Me URL.
+6.  €10 support option generates the correct PayPal.Me URL.
+7.  Custom amount points to the base PayPal.Me URL.
+8.  Navigation to /pricing works.
+9.  External links use the project’s expected security attributes.
+10. Analytics events are emitted correctly if analytics already exists.
+
+9. Implementation constraints
+
+Do not:
+
+-   Add authentication requirements.
+-   Add Stripe.
+-   Add subscriptions.
+-   Add a payment backend.
+-   Store payment information.
+-   Implement webhooks.
+-   Add premium feature flags.
+-   Create fake testimonials.
+-   Invent product features.
+-   Add unnecessary dependencies.
+
+This feature should remain essentially static frontend functionality
+plus external PayPal.Me links.
+
+10. Implementation process for Codex
+
+Before modifying code:
+
+1.  Inspect the repository structure.
+2.  Identify the framework/router being used.
+3.  Locate the landing page and navigation.
+4.  Identify existing UI components and design tokens.
+5.  Identify the actual currently implemented product features.
+6.  Check whether analytics exists.
+7.  Check how environment/configuration values are handled.
+8.  Check the current test setup.
+
+Then produce a short implementation summary before making changes.
+
+Implement the smallest coherent change that fits the existing
+architecture.
+
+After implementation:
+
+1.  Run formatting/linting.
+2.  Run type checking.
+3.  Run relevant tests.
+4.  Run/build the production application if the repository provides a
+    build command.
+5.  Fix regressions caused by the change.
+6.  Summarize files changed and key implementation decisions.
+
+11. Acceptance criteria
+
+The task is complete when:
+
+-   /pricing exists and matches the current application design.
+-   The page clearly states that ScrumPokerApp costs €0 forever.
+-   The page lists only real, currently available features.
+-   There is no implication that payment unlocks functionality.
+-   Users can optionally support the project with €3, €5, €10, or a
+    custom amount through PayPal.Me.
+-   The PayPal.Me base URL is easy to configure and is not duplicated
+    throughout the code.
+-   Pricing is reachable from the appropriate existing navigation.
+-   The implementation is responsive and accessible.
+-   Existing lint/typecheck/tests/build pass.
+-   No unnecessary payment infrastructure or dependencies have been
+    added.
+
+12. Important clarification
+
+If the actual PayPal.Me URL cannot be determined from the repository, do
+not guess it.
+
+Use an obvious configuration placeholder following the project’s
+existing configuration conventions and explicitly report what value the
+developer needs to provide.
