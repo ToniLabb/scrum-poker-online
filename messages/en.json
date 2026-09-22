@@ -139,6 +139,7 @@
     "supportCoffee": "Buy me a coffee",
     "supportSlice": "Buy me a slice",
     "supportProject": "Support the project",
+    "supportAction": "Support with PayPal",
     "custom": "Choose amount",
     "customLabel": "Choose an amount to support ScrumPokerApp on PayPal (opens in a new tab)",
     "supportNote": "Supporting the project is completely optional and does not unlock additional features."
